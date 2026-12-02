@@ -1,0 +1,54 @@
+# RoboMaster 哨兵定位导航上位机
+
+方案：MID-360 → Point-LIO → small_gicp 重定位 → 三维地形分析 → Nav2 → 速度门控 → 底盘接口。基于现有 Ubuntu 22.04 / ROS 2 Humble。Gazebo Fortress 为已有参考环境；不在此轮强制迁移 Jazzy/Harmonic。此仓库不包含 STM32 固件和自瞄。
+
+自有 ROS 包 rm_sentry_control 包含速度限制、超时停止、急停/使能、串口编解码、运动学 mock、Nav2 航点任务（取消/超时/有界重试）及实车导航装配入口。上游导航算法通过锁定提交的 dependencies.repos 获取，未重新实现 LIO。串口协议、雷达安装参数和地图需要实车对接。
+
+## 本机构建与测试
+
+在 WSL Ubuntu 22.04 中：
+```bash
+cd /mnt/e/rm/sentry
+bash scripts/build_local.sh
+source install/setup.bash
+ros2 launch rm_sentry_control control.launch.py
+```
+
+默认 mock 仅验证接口、运动学及停止逻辑，不产生雷达、地图、障碍物或 Nav2，不等于 Gazebo 验证。
+另一个已 source 的终端：
+```bash
+ros2 topic pub --once /safety/estop std_msgs/msg/Bool '{data: false}'
+ros2 service call /safety/enable std_srvs/srv/SetBool '{data: true}'
+ros2 topic pub -r 20 /cmd_vel geometry_msgs/msg/Twist '{linear: {x: 0.2}}'
+# Ctrl+C 停止发布后，300ms 内目标归零；/chassis/feedback 可观察结果。
+```
+
+## 获取完整导航依赖
+
+```bash
+sudo apt install python3-vcstool python3-rosdep python3-colcon-common-extensions python3-serial
+bash scripts/bootstrap.sh
+source install/setup.bash
+```
+
+bootstrap 会递归获取上游子模块，用 rosdep 安装依赖再构建。small_gicp 和 Livox-SDK2 等系统源码依赖请遵循上游 README；本轮未在干净系统验证全栈安装。不要在另一个终端同时启动旧 MID360 驱动，避免重复驱动与 UDP 端口冲突。
+
+## 实车定位导航
+
+先准备自己的地图 YAML、先验 PCD，复制 config/navigation.yaml 到独立部署目录，填写 MID360 网络 JSON 路径，校准重力、LIO 外参、雷达到车体 TF、底盘轮廓、初始位姿。上游默认参数来自参考车，不能直接驱动车辆。由单独机器人描述节点发布静态/关节 TF。
+```bash
+ros2 launch rm_sentry_control navigation.launch.py map:=/absolute/arena.yaml prior_pcd_file:=/absolute/arena.pcd params_file:=/absolute/calibrated.yaml calibration_confirmed:=true
+# 待双方确认协议后，单独启动串口；默认不会连接电机。
+ros2 run rm_sentry_control serial_bridge --ros-args -p protocol_confirmed:=true -p port:=/dev/ttyACM0
+```
+
+导航入口启动真实 Livox 驱动、LIO、重定位、地形分析、Nav2 和门控。Nav2 输出不会直接发串口。确认定位后才释放急停并使能。任务入口：
+```bash
+ros2 run rm_sentry_control patrol --ros-args --params-file src/hardware/rm_sentry_control/config/control.yaml
+ros2 topic pub --once /mission/run std_msgs/msg/Bool '{data: true}'
+ros2 topic pub --once /mission/run std_msgs/msg/Bool '{data: false}'
+```
+
+任务取消使用 Nav2 cancel；需要立即停止请发布 safety/estop=true。尚未实现比赛裁判接入及3v3行为树，此轮完成定位导航和基础航点调度。
+
+参见 [接口与联调](docs/接口与联调.md)、[验证记录](docs/验证记录.md)、[第三方来源](THIRD_PARTY.md)。原有各模块目录保留，避免和参考源码混放。大地图、数据包、构建输出不进入 Git。

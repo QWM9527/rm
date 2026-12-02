@@ -1,0 +1,12 @@
+chassis_guard:
+  ros__parameters:
+    timeout: 0.3
+    feedback_timeout: 0.5
+    max_v: 0.5
+    max_w: 0.8
+    accel: 0.5
+patrol:
+  ros__parameters:
+    waypoints: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    goal_timeout: 60.0
+    max_retries: 2
