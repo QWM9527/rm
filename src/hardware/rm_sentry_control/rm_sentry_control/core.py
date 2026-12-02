@@ -4,11 +4,12 @@ import struct
 import zlib
 
 class Guard:
-    def __init__(self, timeout=0.3, feedback_timeout=0.5, max_v=0.5, max_w=0.8, accel=0.5):
-        if min(timeout, feedback_timeout, max_v, max_w, accel) <= 0:
+    def __init__(self, timeout=0.3, feedback_timeout=0.5, max_v=0.5, max_w=0.8, accel=0.5, angular_accel=0.8):
+        if min(timeout, feedback_timeout, max_v, max_w, accel, angular_accel) <= 0:
             raise ValueError('limits must be positive')
         self.timeout, self.feedback_timeout = timeout, feedback_timeout
         self.max_v, self.max_w, self.accel = max_v, max_w, accel
+        self.angular_accel = angular_accel
         self.enabled = False
         self.estop = True
         self.command = (0., 0., 0.)
@@ -30,7 +31,10 @@ class Guard:
         scale = min(1., self.max_v / max(math.hypot(x,y), 1e-9))
         goal = (x*scale, y*scale, max(-self.max_w,min(self.max_w,w)))
         step = self.accel * max(0., min(dt, 0.1))
-        self.previous = tuple(p+max(-step,min(step,g-p)) for p,g in zip(self.previous,goal))
+        dx,dy=goal[0]-self.previous[0],goal[1]-self.previous[1]
+        factor=min(1.,step/max(math.hypot(dx,dy),1e-9))
+        dw=self.angular_accel*max(0.,min(dt,.1))
+        self.previous=(self.previous[0]+dx*factor,self.previous[1]+dy*factor,self.previous[2]+max(-dw,min(dw,goal[2]-self.previous[2])))
         return self.previous
 
 # Proposed protocol v1. Must be implemented and watchdog-tested on MCU before use.

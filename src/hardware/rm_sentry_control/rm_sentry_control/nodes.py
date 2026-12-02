@@ -8,6 +8,8 @@ from std_msgs.msg import Bool
 from std_srvs.srv import SetBool
 from tf2_ros import TransformBroadcaster, Buffer, TransformListener, TransformException
 from .core import Guard, Decoder, encode
+from .safety import OmniGeometry
+from sentry_interfaces.msg import SafetyStatus
 
 def values(msg): return (msg.linear.x,msg.linear.y,msg.angular.z)
 def twist(v):
@@ -16,8 +18,17 @@ def twist(v):
 class GuardNode(Node):
     def __init__(self):
         super().__init__('chassis_guard')
-        limits={k:self.declare_parameter(k,v).value for k,v in dict(timeout=0.3,feedback_timeout=0.5,max_v=0.5,max_w=0.8,accel=0.5).items()}
+        limits={k:self.declare_parameter(k,v).value for k,v in dict(timeout=0.3,feedback_timeout=0.5,max_v=0.5,max_w=0.8,accel=0.5,angular_accel=0.8).items()}
         self.policy=Guard(**limits)
+        self.require_safety=self.declare_parameter('require_safety',False).value
+        self.safety_at=float('-inf');self.safety_ok=False;self.safety_state='SAFE_STOP'
+        self.create_subscription(SafetyStatus,'safety/status',self.safety,10)
+        self.geometry=None
+        if self.declare_parameter('geometry_confirmed',False).value:
+            params=[self.declare_parameter(k,[0.,0.,0.,0.]).value for k in ('wheel_x','wheel_y','wheel_angles','wheel_radii','gear_ratios')]
+            self.geometry=OmniGeometry(*params,self.declare_parameter('max_motor_rad_s',0.).value)
+        if self.declare_parameter('require_geometry',False).value and self.geometry is None:
+            raise RuntimeError('Measured wheel geometry must be confirmed for real hardware')
         self.pub=self.create_publisher(Twist,'chassis/cmd_vel',10)
         self.create_subscription(Twist,'cmd_vel',lambda m:self.policy.command_update(values(m),time.monotonic()),10)
         self.create_subscription(Odometry,'chassis/feedback',self.feedback,10)
@@ -27,6 +38,8 @@ class GuardNode(Node):
         self.buffer=Buffer();self.listener=TransformListener(self.buffer,self)
         self.last=time.monotonic()
         self.create_timer(0.02,self.tick)
+    def safety(self,m):
+        self.safety_at=time.monotonic();self.safety_ok=m.source_version==1 and m.motion_permitted;self.safety_state=m.state
     def feedback(self,m):
         if all(math.isfinite(v) for v in values(m.twist.twist)):
             self.policy.feedback_at=time.monotonic()
@@ -47,11 +60,17 @@ class GuardNode(Node):
         valid=True
         if self.require_localization:
             try:
-                t=self.buffer.lookup_transform('map','base_footprint',rclpy.time.Time())
+                t=self.buffer.lookup_transform('map','base_link',rclpy.time.Time())
                 age=(self.get_clock().now()-rclpy.time.Time.from_msg(t.header.stamp)).nanoseconds/1e9
                 valid=0 <= age < 0.5
             except TransformException: valid=False
+        if self.require_safety:
+            valid=valid and self.safety_ok and now-self.safety_at<.3
         output=self.policy.sample(now,now-self.last) if valid else (0.,0.,0.)
+        if self.require_safety and self.safety_state!='NORMAL':
+            speed=math.hypot(*output[:2]);factor=min(1.,.15/max(speed,1e-9))
+            output=(output[0]*factor,output[1]*factor,max(-.2,min(.2,output[2])))
+        if self.geometry:output=self.geometry.constrain(output)
         if not valid:
             self.policy.enabled=False;self.policy.previous=(0.,0.,0.)
         self.pub.publish(twist(output));self.last=now
@@ -72,7 +91,7 @@ class Mock(Node):
         x,y,w=self.v if now-self.at<0.3 else (0.,0.,0.)
         self.x+=(x*math.cos(self.yaw)-y*math.sin(self.yaw))*dt
         self.y+=(x*math.sin(self.yaw)+y*math.cos(self.yaw))*dt;self.yaw+=w*dt
-        m=Odometry();m.header.stamp=self.get_clock().now().to_msg();m.header.frame_id='odom';m.child_frame_id='base_footprint'
+        m=Odometry();m.header.stamp=self.get_clock().now().to_msg();m.header.frame_id='odom';m.child_frame_id='base_link'
         m.pose.pose.position.x=self.x;m.pose.pose.position.y=self.y
         m.pose.pose.orientation.z=math.sin(self.yaw/2);m.pose.pose.orientation.w=math.cos(self.yaw/2)
         m.twist.twist=twist((x,y,w));self.pub.publish(m);self.odom.publish(m)
@@ -95,7 +114,7 @@ class SerialBridge(Node):
         self.port.write(encode(1,self.seq,self.v if time.monotonic()-self.at<0.3 else (0.,0.,0.)));self.seq+=1
         for kind,seq,v in self.decoder.feed(self.port.read(min(self.port.in_waiting,4096))):
             if kind==2:
-                m=Odometry();m.header.stamp=self.get_clock().now().to_msg();m.child_frame_id='base_footprint';m.twist.twist=twist(v);self.pub.publish(m)
+                m=Odometry();m.header.stamp=self.get_clock().now().to_msg();m.child_frame_id='base_link';m.twist.twist=twist(v);self.pub.publish(m)
     def destroy_node(self):
         if hasattr(self,'port') and self.port.is_open:
             try: self.port.write(encode(1,self.seq,(0.,0.,0.)))

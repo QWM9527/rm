@@ -1,0 +1,14 @@
+# Copy and fill with measurements; these zero values deliberately prevent real startup.
+chassis_guard:
+  ros__parameters:
+    geometry_confirmed: false
+    wheel_x: [0.0, 0.0, 0.0, 0.0]
+    wheel_y: [0.0, 0.0, 0.0, 0.0]
+    wheel_angles: [0.0, 0.0, 0.0, 0.0]
+    wheel_radii: [0.0, 0.0, 0.0, 0.0]
+    gear_ratios: [0.0, 0.0, 0.0, 0.0]
+    max_motor_rad_s: 0.0
+    max_v: 0.5
+    max_w: 0.8
+    accel: 0.5
+    angular_accel: 0.8

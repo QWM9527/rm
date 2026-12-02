@@ -6,6 +6,7 @@ from rclpy.node import Node
 from rclpy.action import ActionClient
 from nav2_msgs.action import NavigateToPose
 from std_msgs.msg import Bool
+from sentry_interfaces.msg import SafetyStatus
 from action_msgs.msg import GoalStatus
 
 class Patrol(Node):
@@ -19,7 +20,10 @@ class Patrol(Node):
         self.active=False;self.handle=None;self.pending=False;self.index=0;self.retries=0;self.epoch=0
         self.create_subscription(Bool,'mission/run',self.control,10)
         self.create_subscription(Bool,'safety/estop',self.estop,10)
+        self.create_subscription(SafetyStatus,'safety/status',self.safety,10)
         self.create_timer(0.2,self.tick)
+    def safety(self,msg):
+        if msg.source_version!=1 or msg.state!='NORMAL' or not msg.motion_permitted:self.stop()
     def estop(self,msg):
         if msg.data: self.stop()
     def stop(self):
