@@ -1,0 +1,9 @@
+repositories:
+  pb2025_robot_description:
+    type: git
+    url: https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_robot_description.git
+    version: a0541dddcbfe376f369a6345b532a10923ad9149
+  rmu_gazebo_simulator:
+    type: git
+    url: https://github.com/SMBU-PolarBear-Robotics-Team/rmu_gazebo_simulator.git
+    version: 867f45ca9f9056e9f36dee27e2c5efc9c859906f
