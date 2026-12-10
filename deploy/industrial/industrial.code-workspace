@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "name": "sentry - industrial PC",
+      "uri": "vscode-remote://ssh-remote+rm-industrial/home/rm/robomaster/sentry"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/build": true,
+      "**/install": true,
+      "**/log": true
+    },
+    "git.autofetch": false,
+    "terminal.integrated.cwd": "/home/rm/robomaster/sentry"
+  }
+}
