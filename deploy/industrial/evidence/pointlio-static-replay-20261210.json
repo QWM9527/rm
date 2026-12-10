@@ -1,0 +1,23 @@
+{
+  "reference_messages": 724,
+  "recomputed_messages": 721,
+  "matched_after_15s": 571,
+  "alignment": "SE3 from first paired pose after warmup; no scale or fitted trajectory transform",
+  "input_db_sha256": "2717d8f410ca5f2d73ca1aae8a53554f37ed957eda7ab02b30f19d5294b446a3",
+  "position_rmse_m": 0.021677094660160975,
+  "position_max_m": 0.042046330103638584,
+  "rotation_max_deg": 0.4381264756597913,
+  "matched_duration_s": 56.999904156,
+  "errors": [],
+  "passed": true,
+  "not_established": [
+    "absolute accuracy",
+    "moving replay consistency",
+    "long-term stability"
+  ],
+  "timestamp_pairing_tolerance_s": 0.02,
+  "replay_directory": "/home/rm/robomaster/runtime/humble/pointlio-replay-20261210T121232Z",
+  "actual_max_pairing_error_s": 0.0,
+  "reference_stamps_strict": true,
+  "recomputed_stamps_strict": true
+}

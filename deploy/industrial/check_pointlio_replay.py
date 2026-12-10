@@ -51,6 +51,8 @@ def main():
         elif player.returncode:errors.append('bag player failed')
         end=time.monotonic()+2
         while time.monotonic()<end:rclpy.spin_once(node,timeout_sec=.05)
+        for label,states in [('reference',reference),('recomputed',recomputed)]:
+            if any(b[0]<=a[0] for a,b in zip(states,states[1:])):errors.append(label+' timestamps not strictly increasing')
         matches=[]
         for v in recomputed:
             i=bisect.bisect_left(reference_times,v[0]);choices=[j for j in (i-1,i) if 0<=j<len(reference)]
@@ -60,7 +62,7 @@ def main():
         if matches:
             begin=matches[0][0][0]+15000000000
             matches=[pair for pair in matches if pair[0][0]>=begin]
-        result={'reference_messages':len(reference),'recomputed_messages':len(recomputed),'matched_after_15s':len(matches),'alignment':'SE3 from first paired pose after warmup; no scale or fitted trajectory transform','max_timestamp_pairing_error_s':.02,'input_db_sha256':hashlib.sha256(db.read_bytes()).hexdigest()}
+        result={'reference_messages':len(reference),'recomputed_messages':len(recomputed),'matched_after_15s':len(matches),'alignment':'SE3 from first paired pose after warmup; no scale or fitted trajectory transform','timestamp_pairing_tolerance_s':.02,'input_db_sha256':hashlib.sha256(db.read_bytes()).hexdigest()}
         if len(recomputed)<.8*len(reference) or len(matches)<300:errors.append('insufficient recomputed coverage')
         if matches:
             ref0,new0=matches[0];R=rotation(ref0[2])@rotation(new0[2]).T;t=np.array(ref0[1])-R@np.array(new0[1])
@@ -69,7 +71,7 @@ def main():
                 distances.append(float(np.linalg.norm(R@np.array(new[1])+t-np.array(ref[1]))))
                 dR=rotation(ref[2]).T@R@rotation(new[2]);angles.append(math.degrees(math.acos(float(np.clip((np.trace(dR)-1)/2,-1,1)))))
             rmse=float(np.sqrt(np.mean(np.square(distances))))
-            result.update(position_rmse_m=rmse,position_max_m=max(distances),rotation_max_deg=max(angles),matched_duration_s=(matches[-1][0][0]-matches[0][0][0])/1e9)
+            result.update(actual_max_pairing_error_s=max(abs(ref[0]-new[0])/1e9 for ref,new in matches),position_rmse_m=rmse,position_max_m=max(distances),rotation_max_deg=max(angles),matched_duration_s=(matches[-1][0][0]-matches[0][0][0])/1e9)
             if rmse>.10 or max(distances)>.20 or max(angles)>3:errors.append('replay disagreement exceeds static screening thresholds')
         result.update(errors=errors,passed=not errors,not_established=['absolute accuracy','moving replay consistency','long-term stability'])
         Path('/artifacts/result.json').write_text(json.dumps(result,indent=2));Path('/artifacts/recomputed-poses.json').write_text(json.dumps(recomputed))

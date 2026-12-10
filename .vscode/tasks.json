@@ -51,6 +51,22 @@
         "reveal": "always",
         "panel": "dedicated"
       }
+    },
+    {
+      "label": "Point-LIO: replay verified static bag (no lidar)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "deploy/industrial/pointlio-replay.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
     }
   ]
 }
