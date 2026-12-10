@@ -1,0 +1,10 @@
+# Context must contain driver/ and sdk/ from the pinned official commits.
+FROM localhost/rm-sentry-humble:dev
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libpcl-dev libapr1-dev ros-humble-pcl-conversions && rm -rf /var/lib/apt/lists/*
+COPY sdk/ /opt/Livox-SDK2/
+RUN cmake -S /opt/Livox-SDK2 -B /tmp/sdk-build -DCMAKE_BUILD_TYPE=Release && cmake --build /tmp/sdk-build -j2 && cmake --install /tmp/sdk-build && ldconfig
+COPY driver/ /opt/livox_ws/src/livox_ros_driver2/
+RUN cp /opt/livox_ws/src/livox_ros_driver2/package_ROS2.xml /opt/livox_ws/src/livox_ros_driver2/package.xml && /bin/bash -c 'source /opt/ros/humble/setup.bash && cd /opt/livox_ws && colcon build --parallel-workers 1 --cmake-args -DROS_EDITION=ROS2 -DDISTRO_ROS=humble -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release'
+ENV LD_LIBRARY_PATH=/usr/local/lib
+WORKDIR /opt/livox_ws
+CMD ["bash"]
