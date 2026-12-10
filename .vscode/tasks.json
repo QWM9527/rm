@@ -67,6 +67,24 @@
         "reveal": "always",
         "panel": "dedicated"
       }
+    },
+    {
+      "label": "Point-LIO: replay captured motion (no lidar)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "deploy/industrial/pointlio-replay.sh",
+        "/home/rm/robomaster/runtime/humble/pointlio-motion-20261210T122600Z/raw_bag",
+        "motion"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
     }
   ]
 }

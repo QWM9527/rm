@@ -1,0 +1,34 @@
+{
+  "kind": "motion",
+  "recorded_duration_s": 148.980270662,
+  "reference_messages": 1487,
+  "recomputed_messages": 1485,
+  "matched_after_15s": 1335,
+  "alignment": "SE3 from first paired pose after warmup; no scale or fitted trajectory transform",
+  "timestamp_pairing_tolerance_s": 0.02,
+  "input_db_sha256": "efd80c45e5b7cd486b4738498ca1760614d25502cbfc444a33819132c33cac39",
+  "actual_max_pairing_error_s": 0.0,
+  "position_rmse_m": 0.01819725121629013,
+  "position_max_m": 0.049607051403583166,
+  "rotation_max_deg": 0.5424950950348313,
+  "matched_duration_s": 133.400280714,
+  "motion_window": {
+    "matched_poses": 604,
+    "source_capture_passed": false,
+    "source_capture_errors": [
+      "motion phase exceeded 60s; completion not confirmed"
+    ],
+    "position_rmse_m": 0.019201695422852574,
+    "position_max_m": 0.049607051403583166,
+    "rotation_max_deg": 0.522844620800004,
+    "duration_s": 60.299985409
+  },
+  "errors": [],
+  "passed": true,
+  "not_established": [
+    "absolute accuracy",
+    "general moving reliability",
+    "long-term stability",
+    "completion of original capture protocol"
+  ]
+}
