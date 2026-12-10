@@ -1,0 +1,25 @@
+{
+  "lidar": {
+    "messages": 200,
+    "rate_hz": 10.0,
+    "timestamps_strictly_increasing": true,
+    "median_stamp_interval_ms": 100.0,
+    "max_stamp_interval_ms": 100.417
+  },
+  "imu": {
+    "messages": 3989,
+    "rate_hz": 199.99,
+    "timestamps_strictly_increasing": true,
+    "median_stamp_interval_ms": 4.93,
+    "max_stamp_interval_ms": 6.212
+  },
+  "sample": {
+    "acceleration_norm": 0.9907751138271671,
+    "imu_frame": "livox_frame",
+    "points_per_message": 19968,
+    "lidar_frame": "front_mid360",
+    "timebase": 1796864935683154335
+  },
+  "errors": [],
+  "passed": true
+}
