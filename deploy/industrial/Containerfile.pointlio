@@ -1,0 +1,6 @@
+FROM localhost/rm-sentry-mid360s:dev
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ros-humble-pcl-ros libgoogle-glog-dev libunwind-dev python3-dev && rm -rf /var/lib/apt/lists/*
+COPY point_lio/ /opt/pointlio_ws/src/point_lio/
+RUN /bin/bash -c 'source /opt/ros/humble/setup.bash && source /opt/livox_ws/install/setup.bash && cd /opt/pointlio_ws && MAKEFLAGS=-j1 CMAKE_BUILD_PARALLEL_LEVEL=1 colcon build --parallel-workers 1 --cmake-args -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release'
+WORKDIR /opt/pointlio_ws
+CMD ["bash"]
