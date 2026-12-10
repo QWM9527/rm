@@ -1,0 +1,5 @@
+repositories:
+  point_lio:
+    type: git
+    url: https://github.com/SMBU-PolarBear-Robotics-Team/point_lio.git
+    version: e85e79558cf746f6699888a54285fe48b3b0ac71

@@ -1,0 +1,33 @@
+{
+  "test": "Point-LIO static bench, 15s warmup + 60s observation",
+  "duration_s": 75.0,
+  "streams": {
+    "odom": {
+      "messages": 719,
+      "rate_hz": 10.0,
+      "timestamps_strictly_increasing": true
+    },
+    "cloud": {
+      "messages": 719,
+      "rate_hz": 10.0,
+      "timestamps_strictly_increasing": true
+    },
+    "imu": {
+      "messages": 14666,
+      "rate_hz": 203.11,
+      "timestamps_strictly_increasing": true
+    }
+  },
+  "post_warmup_samples": 600,
+  "max_relative_excursion_m": 0.03379000682157899,
+  "max_relative_rotation_deg": 0.3009441700693043,
+  "frame": "camera_init / aft_mapped; not robot TF",
+  "errors": [],
+  "passed": true,
+  "not_established": [
+    "long-term stability",
+    "motion accuracy",
+    "map localization",
+    "chassis extrinsics"
+  ]
+}
