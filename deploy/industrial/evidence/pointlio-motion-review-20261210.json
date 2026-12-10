@@ -1,0 +1,10 @@
+{
+  "observed_move_seconds": 59.89990023700011,
+  "max_odom_interval_s": 0.11575941099999909,
+  "max_step_m": 0.08228866681259546,
+  "last10s_samples": 100,
+  "last10s_excursion_m": 0.03924261086008278,
+  "last10s_endpoint_shift_m": 0.030405545834972177,
+  "operator_confirmation": "received after acquisition timeout; not part of live result",
+  "live_result_passed": false
+}

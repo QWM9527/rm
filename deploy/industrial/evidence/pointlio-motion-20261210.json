@@ -1,0 +1,25 @@
+{
+  "test": "operator-marked slow-motion bench observation",
+  "phase": "MOVE",
+  "duration_s": 151.37,
+  "counts": {
+    "odom": 1483,
+    "imu": 29926,
+    "cloud": 1483
+  },
+  "max_estimated_excursion_m": 0.7273269820663444,
+  "estimated_return_offset_m": 0.042477710805969814,
+  "settle_position_excursion_m": null,
+  "operator_finished": false,
+  "errors": [
+    "motion phase exceeded 60s; completion not confirmed"
+  ],
+  "passed": false,
+  "not_established": [
+    "absolute accuracy",
+    "true return-to-origin error",
+    "long-term stability",
+    "map localization",
+    "chassis calibration"
+  ]
+}

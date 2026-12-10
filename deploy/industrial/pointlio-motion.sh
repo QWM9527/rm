@@ -10,6 +10,7 @@ recorder=sentry-pointlio-motion-recorder
 run_dir="$logs/pointlio-motion-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$run_dir"
 echo "MOTION_DIRECTORY=$run_dir"
+ip -4 addr show dev enp3s0 | grep -q "inet 192.168.1.50/" || { echo "Dedicated lidar network is not ready"; exit 1; }
 podman image exists "$image"
 test -f "$config"
 mkdir -p "$logs"
@@ -20,7 +21,7 @@ done
 options=(--network=host --userns=keep-id --cap-drop=all --security-opt=no-new-privileges -e HOME=/tmp/lio-home -e ROS_DOMAIN_ID=120 -e ROS_LOCALHOST_ONLY=1 -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp)
 cleanup() {
   for name in "$recorder" "$lio" "$driver"; do
-    podman logs "$name" > "$logs/$name.log" 2>&1 || true
+    podman logs "$name" > "$run_dir/$name.log" 2>&1 || true
     podman stop -t 10 "$name" >/dev/null 2>&1 || true
     podman rm "$name" >/dev/null 2>&1 || true
   done

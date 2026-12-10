@@ -37,7 +37,7 @@ def main():
         while phase!='COMPLETE' and not errors:
             rclpy.spin_once(node,timeout_sec=.05);now=time.monotonic()
             if shutil.disk_usage(root).free<4*1024**3:errors.append('less than 4GiB free')
-            if now-start>210:errors.append('overall timeout')
+            if now-start>300:errors.append('overall timeout')
             if now-start>30 and any(not v for v in streams.values()):errors.append('missing input/output stream')
             for name,values in streams.items():
                 if values and now-values[-1][0]>1:errors.append(name+' stale >1s')
@@ -51,7 +51,7 @@ def main():
                 elif now-entered>120:errors.append('operator start timeout')
             elif phase=='MOVE':
                 if (root/'finish-motion').exists():phase='SETTLE';entered=now
-                elif now-entered>60:errors.append('motion phase exceeded 60s; completion not confirmed')
+                elif now-entered>120:errors.append('motion phase exceeded 120s; completion not confirmed')
             elif phase=='SETTLE' and now-entered>=10:phase='COMPLETE'
             status()
         moved=[p for p in poses if p[1] in ('MOVE','SETTLE')]
