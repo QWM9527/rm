@@ -1,8 +1,16 @@
 {
   "folders": [
     {
-      "name": "sentry - industrial PC",
+      "name": "01 - Sentry source (Git)",
       "uri": "vscode-remote://ssh-remote+rm-industrial/home/rm/robomaster/sentry"
+    },
+    {
+      "name": "02 - Maps and calibration",
+      "uri": "vscode-remote://ssh-remote+rm-industrial/home/rm/robomaster/assets"
+    },
+    {
+      "name": "03 - Logs and bags",
+      "uri": "vscode-remote://ssh-remote+rm-industrial/home/rm/robomaster/runtime"
     }
   ],
   "settings": {

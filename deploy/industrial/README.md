@@ -20,4 +20,10 @@ VS Code 已有 Remote SSH 扩展，打开本目录 `industrial.code-workspace`�
 
 ## 首次验证状态（2026-12-10）
 
-本机已有 SSH 密钥与 VS Code Remote SSH。已添加别名并打开远程工作区；当时电脑地址 192.168.8.5，目标 IP ping 超时，TCP 22 和 SSH 均超时，因此尚未验证远端账户、主机指纹、SSH 授权及目录部署。网络恢复后需要更新此记录，不应将本文件视为已连接成功的证明。
+已验证 ping、SSH 密钥登录及远端账户 rm（HOME=/home/rm）；VS Code Server 的管理连接与扩展宿主连接均已建立。Git 2.43.0 已安装，正式 checkout 已建立，main 跟踪 origin/main。已设置仓库级提交身份、仅允许快进拉取及 fetch prune。
+
+工控机系统为 Ubuntu 24.04.5 LTS，尚无 ROS。当前导航工程面向 Ubuntu 22.04 / ROS 2 Humble，不能把本次远程连接验收视为 ROS 运行验收。后续单独决定容器隔离 Humble 或迁移系统/ROS 的路线。
+
+工控机直连 GitHub 的首次测试超时，代码先通过 Windows 的已验证 checkout 生成 Git bundle，经 SSH 上传后恢复。后续同步保留完整提交历史：Windows 先推送并确认 GitHub，再传 bundle；工控机检查工作区干净后 fetch bundle 并仅快进合并。不拷贝 Windows GitHub 登录凭据到工控机，不自动配置全局代理或特权免密。
+
+VS Code 工作区按源码、地图标定、运行数据分组。/home/rm/robomaster/README.md 为本说明的目录入口。需要系统安装时仍使用正常 sudo 验证；日常 SSH 与代码编辑使用普通用户密钥。
