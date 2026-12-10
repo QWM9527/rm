@@ -1,0 +1,24 @@
+{
+  "verified_date": "2026-12-10",
+  "host": "rm-industrial",
+  "host_os": "Ubuntu 24.04.5 LTS",
+  "architecture": "x86_64",
+  "podman": "4.9.3",
+  "rootless": true,
+  "ros_distro": "humble",
+  "container_os": "Ubuntu 22.04",
+  "base_ref": "docker.io/library/ros:humble-ros-base-jammy",
+  "base_digest": "sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c",
+  "image_ref": "localhost/rm-sentry-humble:dev",
+  "image_id": "3816d21b052cc4b139c00747a132afb2693a8c2046776c088daeadf2fee454e2",
+  "tested_source_commit": "6ddb3a0",
+  "checks": {
+    "own_packages_built": 2,
+    "tests_passed": 7,
+    "ros_motion": true,
+    "safety_supervisor": true,
+    "smac_mppi_configuration": true,
+    "real_lidar_navigation": false
+  },
+  "log_directory": "/home/rm/robomaster/runtime/humble"
+}
