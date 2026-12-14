@@ -1,0 +1,12 @@
+<root main_tree_to_execute="RMUL3v3"><BehaviorTree ID="RMUL3v3"><ReactiveFallback>
+  <ReactiveSequence><TransportBad/><Select task="SAFE_STOP"/></ReactiveSequence>
+  <ReactiveSequence><NotPlaying/><Select task="HOLD"/></ReactiveSequence>
+  <ReactiveSequence><LocalizationLost/><Select task="RELOCALIZE"/></ReactiveSequence>
+  <ReactiveSequence><Interlock/><Select task="WAIT_INTERLOCK"/></ReactiveSequence>
+  <ReactiveSequence><ResourcesLow/><Select task="RECOVER"/></ReactiveSequence>
+  <ReactiveSequence><OperatorGoal/><Select task="OPERATOR_GOAL"/></ReactiveSequence>
+  <ReactiveSequence><BaseThreat/><Select task="DEFEND"/></ReactiveSequence>
+  <ReactiveSequence><NeedsTunnel/><Select task="TUNNEL_APPROACH"/></ReactiveSequence>
+  <ReactiveSequence><EnemyValid/><Select task="ENGAGE"/></ReactiveSequence>
+  <ReactiveSequence><Always/><Select task="PATROL"/></ReactiveSequence>
+</ReactiveFallback></BehaviorTree></root>

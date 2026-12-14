@@ -9,6 +9,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/SafetyStatus.msg"
   "msg/ChassisHealth.msg"
   "msg/SentryMode.msg"
+  "msg/TacticalState.msg"
+  "msg/TacticalIntent.msg"
   DEPENDENCIES std_msgs)
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()

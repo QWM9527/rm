@@ -1,0 +1,9 @@
+std_msgs/Header header
+uint16 source_version
+uint64 sequence
+string task
+string route_key
+string reason
+float32 valid_for_s
+bool navigation_requested
+bool fire_permitted
