@@ -2,14 +2,16 @@
 import subprocess,time
 import rclpy
 from rclpy.node import Node
+from ament_index_python.packages import get_package_prefix
+from pathlib import Path
 from sentry_interfaces.msg import TacticalState,TacticalIntent,SafetyStatus,LocalizationStatus
 
 def main():
     rclpy.init();node=Node('tactical_scenario_source');result=[]
     pubs=[node.create_publisher(cls,topic,10) for cls,topic in [(TacticalState,'tactical/state'),(SafetyStatus,'safety/status'),(LocalizationStatus,'localization/status')]]
     node.create_subscription(TacticalIntent,'tactical/intent',lambda m:result.append(m),10)
-    process=subprocess.Popen(['ros2','run','sentry_decision','tactical_tree'])
-    state=TacticalState();state.source_version=1;state.valid=True;state.match_active=True;state.alive=True;state.hp_ratio=1.;state.ammo_remaining=100
+    process=subprocess.Popen([str(Path(get_package_prefix('sentry_decision'))/'lib/sentry_decision/tactical_tree')])
+    state=TacticalState();state.source_version=1;state.valid=True;state.match_active=True;state.alive=True;state.hp_ratio=1.;state.ammo_remaining=100;state.aim_ready=True;state.fire_solution_valid=True
     safety=SafetyStatus();safety.source_version=1;safety.state='NORMAL';safety.motion_permitted=True;safety.fire_permitted=True
     loc=LocalizationStatus();loc.source_version=1;loc.tracking_ok=True
     def spin(seconds,publish=True):

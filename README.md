@@ -49,7 +49,7 @@ ros2 topic pub --once /mission/run std_msgs/msg/Bool '{data: true}'
 ros2 topic pub --once /mission/run std_msgs/msg/Bool '{data: false}'
 ```
 
-任务取消使用 Nav2 cancel；需要立即停止请发布 safety/estop=true。尚未实现比赛裁判接入及3v3行为树，本轮交付导航基线配置、接口、安全策略与基础航点调度，完整算法闭环仍待验证。
+任务取消使用 Nav2 cancel；需要立即停止请发布 safety/estop=true。已增加三对三战术意图树 sentry_decision，详见 [战术任务树](docs/战术任务树.md)。它只发布任务/许可意图，真实裁判接入、语义地图和Nav2执行适配仍待联调，不自动运行旧patrol或执行射击。
 
 参见 [接口与联调](docs/接口与联调.md)、[验证记录](docs/验证记录.md)、[第三方来源](THIRD_PARTY.md)。原有各模块目录保留，避免和参考源码混放。大地图、数据包、构建输出不进入 Git。
 

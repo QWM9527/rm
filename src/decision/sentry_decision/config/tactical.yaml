@@ -1,0 +1,7 @@
+tactical_tree:
+  ros__parameters:
+    # Engineering defaults for bench simulation, NOT official competition limits.
+    hp_retreat_ratio: 0.30
+    hp_recover_ratio: 0.75
+    ammo_resupply: 20
+    ammo_recover: 50

@@ -13,6 +13,8 @@ float32 target_age_s
 float32 target_confidence
 float32 target_range_m
 bool ally_in_line_of_fire
+bool aim_ready
+bool fire_solution_valid
 bool heat_blocked
 bool operator_goal_valid
 float32 operator_goal_age_s

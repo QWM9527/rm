@@ -43,7 +43,7 @@ struct Engine {
     tree.tickRoot();
   }
   bool nav()const{return task=="PATROL"||task=="RESUPPLY"||task=="RETREAT"||task=="DEFEND"||task=="OPERATOR_GOAL"||task=="TUNNEL_APPROACH";}
-  bool fire_allowed()const{return fresh&&localized&&motion&&safety=="NORMAL"&&fire&&task=="ENGAGE"&&!input.heat_blocked&&!input.ally_in_line_of_fire&&input.ammo_remaining>0;}
+  bool fire_allowed()const{return fresh&&localized&&motion&&safety=="NORMAL"&&fire&&task=="ENGAGE"&&input.aim_ready&&input.fire_solution_valid&&!input.heat_blocked&&!input.ally_in_line_of_fire&&input.ammo_remaining>0;}
 };
 class Decision:public rclcpp::Node{
  Engine engine_;Input input_;sentry_interfaces::msg::SafetyStatus safety_;sentry_interfaces::msg::LocalizationStatus loc_;
@@ -75,7 +75,7 @@ int scenarios(const std::string& xml){
  expect("SAFE_STOP");e.fresh=true;e.input.valid=true;e.input.hp_ratio=1;e.input.ammo_remaining=100;e.localized=true;e.motion=true;e.safety="NORMAL";
  expect("HOLD");e.input.match_active=true;e.input.alive=true;expect("PATROL");
  e.input.target_tracking=true;e.input.target_age_s=.1;e.input.target_confidence=.9;e.input.target_range_m=2;expect("ENGAGE");
- e.fire=true;if(!e.fire_allowed())throw std::runtime_error("engagement permit missing");e.input.ally_in_line_of_fire=true;if(e.fire_allowed())throw std::runtime_error("friendly-fire interlock failed");e.input.ally_in_line_of_fire=false;
+ e.fire=true;if(e.fire_allowed())throw std::runtime_error("missing aim solution permitted fire");e.input.aim_ready=true;e.input.fire_solution_valid=true;if(!e.fire_allowed())throw std::runtime_error("engagement permit missing");e.input.ally_in_line_of_fire=true;if(e.fire_allowed())throw std::runtime_error("friendly-fire interlock failed");e.input.ally_in_line_of_fire=false;
  e.input.base_threat=true;expect("DEFEND");e.input.hp_ratio=.2;e.input.supply_available=true;expect("RESUPPLY");
  e.input.hp_ratio=.5;expect("RESUPPLY");e.input.at_supply=true;expect("SUPPLY_WAIT");e.input.hp_ratio=.8;expect("DEFEND");
  e.input.base_threat=false;e.input.operator_goal_valid=true;e.input.operator_goal_age_s=.1;expect("OPERATOR_GOAL");e.input.operator_goal_age_s=2;e.input.target_age_s=2;expect("PATROL");
