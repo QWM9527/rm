@@ -1,0 +1,12 @@
+strategy_adapter:
+  ros__parameters:
+    # Engineering defaults; route keys must exist in the navigation route map.
+    aggressive_enabled: true
+    aggressive_route_key: STRATEGY_GOAL
+    balanced_route_key: ""
+    defensive_route_key: ""
+    control_degree_lead_threshold: 0.0
+    perception_confidence_min: 0.7
+    perception_age_max_s: 0.5
+    local_superiority_margin: 0
+    input_timeout_s: 0.5

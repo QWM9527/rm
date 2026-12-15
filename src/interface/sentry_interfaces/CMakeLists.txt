@@ -13,6 +13,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/MatchState.msg"
   "msg/PerceptionContact.msg"
   "msg/PerceptionContacts.msg"
+  "msg/StrategyState.msg"
   "msg/TacticalState.msg"
   "msg/TacticalIntent.msg"
   DEPENDENCIES std_msgs)
