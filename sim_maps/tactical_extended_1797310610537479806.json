@@ -1,0 +1,103 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "passed",
+  "path_length_m": 9.438328205824137,
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.0757460594177246,
+        -2.1178090572357178
+      ],
+      "completed": false
+    },
+    {
+      "task": "DEFEND",
+      "pose": [
+        -4.719214916229248,
+        -2.108463764190674
+      ],
+      "completed": true
+    },
+    {
+      "task": "RESUPPLY",
+      "pose": [
+        -0.46029481291770935,
+        -1.9528414011001587
+      ],
+      "completed": true
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "pose": [
+        -0.46028250455856323,
+        -1.952775001525879
+      ],
+      "completed": false
+    },
+    {
+      "task": "PATROL",
+      "pose": [
+        0.1942043900489807,
+        -2.029025077819824
+      ],
+      "completed": true
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "pose": [
+        0.19993211328983307,
+        -2.0300333499908447
+      ],
+      "completed": false
+    },
+    {
+      "task": "RELOCALIZE",
+      "pose": [
+        0.19993308186531067,
+        -2.0300302505493164
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 2461.756198039
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 2464.338196095
+    },
+    {
+      "task": "RESUPPLY",
+      "route": "RESUPPLY",
+      "at": 2470.037643903
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "route": null,
+      "at": 2485.536396267
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 2485.637338578
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "route": null,
+      "at": 2487.93756838
+    }
+  ],
+  "start": [
+    -3.3664298057556152,
+    -2.1241557598114014
+  ],
+  "end": [
+    0.19993284344673157,
+    -2.0300090312957764
+  ]
+}

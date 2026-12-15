@@ -1,0 +1,36 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "failed",
+  "reason": "Navigation failed or cancelled DEFEND",
+  "path_length_m": 0.645686024317529,
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -4.000396728515625,
+        -1.9999988079071045
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 2412.918170919
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 2421.219014568
+    }
+  ],
+  "start": [
+    -4.000220775604248,
+    -1.9999995231628418
+  ],
+  "end": [
+    -3.4468605518341064,
+    -2.1171746253967285
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "scope": "simulation ground-truth-assisted point cloud; approximate surface-sampling consistency, not real localization accuracy or complete coverage",
+  "pcd": "/home/wsf/rm/sim_maps/sim_truth_3d_1797160336525122372.pcd",
+  "arena_mesh": "/home/wsf/rm/src/simulation/rm_sentry_sim/meshes/rmul2027_arena.obj",
+  "points": 12891,
+  "map_bounds_m": {
+    "min": [
+      -6.038022518157959,
+      -4.020516872406006,
+      -0.054824959486722946
+    ],
+    "max": [
+      6.008291721343994,
+      4.0308003425598145,
+      0.4202420711517334
+    ]
+  },
+  "mesh_bounds_m": {
+    "min": [
+      -6.3000002,
+      -4.3000002,
+      -0.1
+    ],
+    "max": [
+      6.3000002,
+      4.3000002,
+      0.403
+    ]
+  },
+  "mesh_samples": 300000,
+  "nearest_sample_distance_m": {
+    "p10": 0.009481890463676663,
+    "median": 0.020340259959645023,
+    "p90": 0.0359174057395603,
+    "p99": 0.0489163068777148
+  },
+  "fraction_points_within_0_15m_of_sampled_mesh": 1.0,
+  "xy_cell_size_m": 1.0,
+  "xy_grid_x_min_m": -7,
+  "xy_grid": [
+    {
+      "y_m": 4,
+      "counts": [
+        0,
+        18,
+        59,
+        48,
+        28,
+        40,
+        52,
+        35,
+        22,
+        18,
+        9,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "y_m": 3,
+      "counts": [
+        31,
+        219,
+        240,
+        247,
+        270,
+        221,
+        166,
+        203,
+        209,
+        189,
+        129,
+        27,
+        22,
+        6
+      ]
+    },
+    {
+      "y_m": 2,
+      "counts": [
+        60,
+        240,
+        200,
+        199,
+        39,
+        73,
+        106,
+        153,
+        200,
+        186,
+        174,
+        40,
+        30,
+        11
+      ]
+    },
+    {
+      "y_m": 1,
+      "counts": [
+        51,
+        206,
+        200,
+        164,
+        11,
+        56,
+        31,
+        47,
+        142,
+        113,
+        29,
+        3,
+        8,
+        2
+      ]
+    },
+    {
+      "y_m": 0,
+      "counts": [
+        50,
+        206,
+        200,
+        143,
+        0,
+        66,
+        9,
+        41,
+        114,
+        6,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "y_m": -1,
+      "counts": [
+        45,
+        218,
+        200,
+        152,
+        22,
+        41,
+        12,
+        54,
+        139,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "y_m": -2,
+      "counts": [
+        46,
+        226,
+        200,
+        206,
+        202,
+        146,
+        117,
+        158,
+        160,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "y_m": -3,
+      "counts": [
+        38,
+        207,
+        200,
+        200,
+        200,
+        200,
+        197,
+        198,
+        139,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "y_m": -4,
+      "counts": [
+        38,
+        198,
+        221,
+        229,
+        239,
+        240,
+        236,
+        235,
+        235,
+        196,
+        123,
+        100,
+        64,
+        5
+      ]
+    },
+    {
+      "y_m": -5,
+      "counts": [
+        0,
+        45,
+        49,
+        54,
+        59,
+        60,
+        60,
+        54,
+        40,
+        22,
+        26,
+        17,
+        3,
+        0
+      ]
+    }
+  ],
+  "note": "Empty cells mean no point returns, not automatically missing free space. Random mesh sampling is approximate and may miss small surfaces."
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "Repeated isolated unified Nav2 tunnel verification; each run uses a fresh simplified Gazebo scene and Nav2 stack; synthetic referee/health/localization/interlock and exit-clearance inputs; user-assumed 80 degree passage; no real firing",
+  "started_at": "2026-12-15T18:05:41+08:00",
+  "runs_requested": 1,
+  "runs": [
+    {
+      "index": 1,
+      "status": "failed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797329141_run1.log",
+      "reason": "RuntimeError: scene clock/odom/lidar streams did not become ready"
+    }
+  ],
+  "finished_at": "2026-12-15T18:06:44+08:00",
+  "elapsed_s": 62.667842626571655,
+  "passed": 0,
+  "failed": 1,
+  "status": "failed"
+}

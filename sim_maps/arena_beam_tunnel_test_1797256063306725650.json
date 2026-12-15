@@ -1,0 +1,12 @@
+{
+  "fixture": "arena beam, approximately 0.25 m ceiling, tight clearance",
+  "status": "aborted",
+  "events": [],
+  "limitations": [
+    "simulation only",
+    "self-collision disabled",
+    "no contact force measurement",
+    "open-loop forward speed with truth-based centering"
+  ],
+  "reason": "Missing initial feedback after 60 seconds"
+}

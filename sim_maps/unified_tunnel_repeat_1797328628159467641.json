@@ -1,0 +1,77 @@
+{
+  "scope": "Repeated isolated unified Nav2 tunnel verification; each run uses a fresh simplified Gazebo scene and Nav2 stack; synthetic referee/health/localization/interlock and exit-clearance inputs; user-assumed 80 degree passage; no real firing",
+  "started_at": "2026-12-15T17:53:13+08:00",
+  "runs_requested": 3,
+  "runs": [
+    {
+      "index": 1,
+      "status": "failed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797328393_run1.log",
+      "reason": "RuntimeError: Nav2 lifecycle or localization TF did not become ready"
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797328492_run2.log",
+      "returncode": 0,
+      "report": "sim_maps/unified_tunnel_1797328552061818483.json",
+      "reason": null,
+      "tunnel_started_at_s": 20.941819253000062,
+      "tunnel_completion_at_s": 28.162536392999982,
+      "duration_s": 31.36151363700003,
+      "path_length_m": 6.366051164817002,
+      "max_speed_mps": 1.0080710328415465,
+      "fold_entry": {
+        "state": "FOLD_WHILE_MOVING",
+        "at": 23.818691123999997,
+        "pose": [
+          -2.9449682235717773,
+          3.4405786991119385
+        ],
+        "speed_mps": 0.11102461361791333,
+        "angular_abs": 9.205847292455876e-07,
+        "gimbal_y_deg": 0.0,
+        "fold_requested": true,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "pass_entry": {
+        "state": "PASS_TUNNEL",
+        "at": 24.671166003000053,
+        "pose": [
+          -2.8566763401031494,
+          3.4459753036499023
+        ],
+        "speed_mps": 0.10925619037654107,
+        "angular_abs": 2.186194898376583e-07,
+        "gimbal_y_deg": 80.0,
+        "fold_requested": false,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "safety_states": [
+        "NORMAL",
+        "APPROACH_TUNNEL",
+        "ALIGN",
+        "FOLD_WHILE_MOVING",
+        "PASS_TUNNEL",
+        "EXIT_AND_UNFOLD",
+        "VERIFY_READY",
+        "NORMAL"
+      ]
+    },
+    {
+      "index": 3,
+      "status": "failed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797328566_run3.log",
+      "reason": "RuntimeError: scene topics /clock and /sim/ground_truth/odom did not appear"
+    }
+  ],
+  "finished_at": "2026-12-15T17:57:08+08:00",
+  "elapsed_s": 235.12866926193237,
+  "passed": 1,
+  "failed": 2,
+  "status": "failed"
+}

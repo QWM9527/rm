@@ -1,0 +1,180 @@
+{
+  "scope": "Repeated isolated unified Nav2 tunnel verification; each run uses a fresh simplified Gazebo scene, Nav2 stack, distinct ROS domain/Gazebo partition and FastDDS UDPv4 built-in transport configured for its processes; synthetic referee/health/localization/interlock and exit-clearance inputs; user-assumed 80 degree passage; no real firing",
+  "started_at": "2026-12-15T19:21:35+08:00",
+  "runs_requested": 3,
+  "runs": [
+    {
+      "index": 1,
+      "status": "passed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797333695_run1.log",
+      "ros_domain_id": 165,
+      "gz_partition": "rm_arena_tunnel_isolated_1797333695_1",
+      "nav_ready_attempts": 1,
+      "returncode": 0,
+      "report": "sim_maps/unified_tunnel_1797333772731115981.json",
+      "reason": null,
+      "tunnel_started_at_s": 18.12794628699976,
+      "tunnel_completion_at_s": 25.600732265999795,
+      "duration_s": 33.56656945499981,
+      "path_length_m": 7.654390776438792,
+      "max_speed_mps": 0.8389954837160662,
+      "fold_entry": {
+        "state": "FOLD_WHILE_MOVING",
+        "at": 21.233854635999705,
+        "pose": [
+          -2.9387967586517334,
+          3.4413888454437256
+        ],
+        "speed_mps": 0.11147167054681852,
+        "angular_abs": 4.670048010801554e-07,
+        "gimbal_y_deg": 0.0,
+        "fold_requested": true,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "pass_entry": {
+        "state": "PASS_TUNNEL",
+        "at": 22.077034635000018,
+        "pose": [
+          -2.8504481315612793,
+          3.4464118480682373
+        ],
+        "speed_mps": 0.1110025767879906,
+        "angular_abs": 1.174223400041208e-06,
+        "gimbal_y_deg": 80.0,
+        "fold_requested": false,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "safety_states": [
+        "NORMAL",
+        "APPROACH_TUNNEL",
+        "ALIGN",
+        "FOLD_WHILE_MOVING",
+        "PASS_TUNNEL",
+        "EXIT_AND_UNFOLD",
+        "VERIFY_READY",
+        "NORMAL"
+      ]
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797333792_run2.log",
+      "ros_domain_id": 166,
+      "gz_partition": "rm_arena_tunnel_isolated_1797333695_2",
+      "nav_ready_attempts": 2,
+      "returncode": 0,
+      "report": "sim_maps/unified_tunnel_1797333959687400932.json",
+      "reason": null,
+      "tunnel_started_at_s": 16.80800700399959,
+      "tunnel_completion_at_s": 23.672132332999354,
+      "duration_s": 28.544679276999886,
+      "path_length_m": 6.784599726912314,
+      "max_speed_mps": 0.8254295246482014,
+      "fold_entry": {
+        "state": "FOLD_WHILE_MOVING",
+        "at": 19.302826714999355,
+        "pose": [
+          -3.032996416091919,
+          3.4403610229492188
+        ],
+        "speed_mps": 0.11100967846293158,
+        "angular_abs": 6.902124227712954e-07,
+        "gimbal_y_deg": 0.0,
+        "fold_requested": true,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "pass_entry": {
+        "state": "PASS_TUNNEL",
+        "at": 20.15201627299939,
+        "pose": [
+          -2.9446496963500977,
+          3.4459357261657715
+        ],
+        "speed_mps": 0.11097518061130383,
+        "angular_abs": 1.2338027909068783e-06,
+        "gimbal_y_deg": 80.0,
+        "fold_requested": false,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "safety_states": [
+        "NORMAL",
+        "APPROACH_TUNNEL",
+        "ALIGN",
+        "FOLD_WHILE_MOVING",
+        "PASS_TUNNEL",
+        "EXIT_AND_UNFOLD",
+        "VERIFY_READY",
+        "NORMAL"
+      ]
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797333979_run3.log",
+      "ros_domain_id": 167,
+      "gz_partition": "rm_arena_tunnel_isolated_1797333695_3",
+      "nav_ready_attempts": 1,
+      "returncode": 0,
+      "report": "sim_maps/unified_tunnel_1797334054527924778.json",
+      "reason": null,
+      "tunnel_started_at_s": 15.598330212999826,
+      "tunnel_completion_at_s": 22.772220437000215,
+      "duration_s": 30.95262460000049,
+      "path_length_m": 6.773268792494357,
+      "max_speed_mps": 0.8101319827370402,
+      "fold_entry": {
+        "state": "FOLD_WHILE_MOVING",
+        "at": 18.4716210280003,
+        "pose": [
+          -2.9542107582092285,
+          3.440413475036621
+        ],
+        "speed_mps": 0.11031324726465416,
+        "angular_abs": 0.00022272864524137837,
+        "gimbal_y_deg": 0.0,
+        "fold_requested": true,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "pass_entry": {
+        "state": "PASS_TUNNEL",
+        "at": 19.319770030000655,
+        "pose": [
+          -2.865854263305664,
+          3.445904493331909
+        ],
+        "speed_mps": 0.11144979742179405,
+        "angular_abs": 1.6725807014395917e-06,
+        "gimbal_y_deg": 80.0,
+        "fold_requested": false,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "safety_states": [
+        "NORMAL",
+        "APPROACH_TUNNEL",
+        "ALIGN",
+        "FOLD_WHILE_MOVING",
+        "PASS_TUNNEL",
+        "EXIT_AND_UNFOLD",
+        "VERIFY_READY",
+        "NORMAL"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-15T19:27:39+08:00",
+  "elapsed_s": 364.46901655197144,
+  "passed": 3,
+  "failed": 0,
+  "status": "passed"
+}

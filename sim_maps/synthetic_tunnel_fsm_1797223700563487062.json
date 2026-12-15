@@ -1,0 +1,23 @@
+{
+  "fixture": "isolated 0.31m known-empty tunnel",
+  "status": "aborted",
+  "limitations": [
+    "synthetic truth localization and synthetic health, not real safety",
+    "no dynamic obstacle detection",
+    "self-collision disabled"
+  ],
+  "states": [
+    "SAFE_STOP",
+    "NORMAL",
+    "APPROACH_TUNNEL",
+    "STOP_AND_FOLD",
+    "VERIFY_FOLDED",
+    "PASS_TUNNEL"
+  ],
+  "start": [
+    -5.2259827718205045,
+    -3.3630984692752754,
+    0.04859907633633734
+  ],
+  "reason": "Fold feedback lost while passing"
+}

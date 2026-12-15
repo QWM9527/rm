@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "source": "saved PCD replay, not live Gazebo",
+  "max_accumulated_frames": 3,
+  "final_status": "stale_cloud",
+  "sample": {
+    "accumulated_frames": 3,
+    "status": "observed",
+    "frame": "sim_lio_map",
+    "candidates": [
+      {
+        "approach_proposal": {
+          "axis_xy": [
+            0.995092467296119,
+            0.0989493887324339
+          ],
+          "endpoints_xy": [
+            [
+              -3.304960063839558,
+              3.3726032642098014
+            ],
+            [
+              -1.6424083572130703,
+              3.537923051579673
+            ]
+          ],
+          "observed_span_m": 0.746530174743888,
+          "status": "unverified_bidirectional_approach",
+          "reason": "Roof shape hypothesis only; endpoints and side clearance not checked"
+        },
+        "bounds_xy": [
+          -2.8000000000000003,
+          -2.2,
+          3.1,
+          3.8000000000000003
+        ],
+        "min_observed_clearance": 0.19501366838812828,
+        "observed_cells": 38,
+        "rectangular_coverage": 0.9047619047619048,
+        "floor_z": 0.04636542126536369,
+        "roof_z": 0.235021710395813,
+        "height_class": "insufficient",
+        "passage_clear": false,
+        "unfold_clear": false,
+        "space_checks": {
+          "folded_passage": {
+            "status": "blocked",
+            "collision_points": 3855,
+            "examples": [
+              [
+                -2.7061171531677246,
+                3.4083251953125,
+                0.26314419507980347
+              ],
+              [
+                -2.636021852493286,
+                3.3923299312591553,
+                0.2623381018638611
+              ],
+              [
+                -2.65120530128479,
+                3.6664841175079346,
+                0.2636156976222992
+              ],
+              [
+                -2.577866554260254,
+                3.649773597717285,
+                0.2628934979438782
+              ],
+              [
+                -2.639334201812744,
+                3.7266626358032227,
+                0.26377779245376587
+              ]
+            ],
+            "clear": false,
+            "reason": "observed_points_intersect_envelope"
+          },
+          "unfold_at_a": {
+            "status": "blocked",
+            "collision_points": 1758,
+            "examples": [
+              [
+                -3.535521984100342,
+                2.9443516731262207,
+                0.12937456369400024
+              ],
+              [
+                -3.471208095550537,
+                2.938817262649536,
+                0.12866540253162384
+              ],
+              [
+                -3.5357115268707275,
+                2.9640004634857178,
+                0.12608982622623444
+              ],
+              [
+                -3.47115159034729,
+                2.958465814590454,
+                0.12547630071640015
+              ],
+              [
+                -3.4710397720336914,
+                2.973005533218384,
+                0.12326262891292572
+              ]
+            ],
+            "clear": false,
+            "reason": "observed_points_intersect_envelope"
+          },
+          "unfold_at_b": {
+            "status": "blocked",
+            "collision_points": 3834,
+            "examples": [
+              [
+                -1.830342411994934,
+                3.986407995223999,
+                0.25864559412002563
+              ],
+              [
+                -1.742480993270874,
+                3.988834857940674,
+                0.25880056619644165
+              ],
+              [
+                -1.6537843942642212,
+                3.9912049770355225,
+                0.25896647572517395
+              ],
+              [
+                -1.5642319917678833,
+                3.9934749603271484,
+                0.2591431438922882
+              ],
+              [
+                -1.4738048315048218,
+                3.995598793029785,
+                0.2593303322792053
+              ]
+            ],
+            "clear": false,
+            "reason": "observed_points_intersect_envelope"
+          },
+          "envelope": "configured bounding prism; flat chassis; no roll/pitch or CAD sweep"
+        }
+      }
+    ],
+    "passage_clear": false,
+    "unfold_clear": false,
+    "limitation": "Overhead candidates only. No ray free-space, side clearance, swept envelope or semantic classification."
+  }
+}

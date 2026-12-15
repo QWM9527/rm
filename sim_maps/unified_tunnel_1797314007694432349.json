@@ -1,0 +1,502 @@
+{
+  "scope": "Real tactical tree + real safety_supervisor + real tunnel FSM/gimbal adapter message chain + Nav2 approach/resume + detected passage plan in simplified Gazebo; synthetic referee/health/localization/interlock/clearance inputs; user-assumed 80 degree passage; no physical clearance or real firing",
+  "status": "failed",
+  "clearance_policy": "exit-only synthetic clearance near planned far exit; forward passage uses adapter assume_passable_at_80",
+  "start": [
+    -4.599998950958252,
+    1.9999982118606567
+  ],
+  "safety_after_reset": "NORMAL",
+  "tunnel_started_at_s": 17.918962889000795,
+  "reason": "RuntimeError: Safety supervisor returned to SAFE_STOP during unified mission: blocked/timeout",
+  "safety_states": [
+    "NORMAL",
+    "APPROACH_TUNNEL",
+    "ALIGN",
+    "FOLD_WHILE_MOVING",
+    "PASS_TUNNEL",
+    "SAFE_STOP"
+  ],
+  "tunnel_events": [
+    {
+      "event": "staging_goal",
+      "phase": "STAGING",
+      "at": 5865.392166838,
+      "route": [
+        -4.4,
+        3.15,
+        0.0,
+        -4.4,
+        3.45,
+        0.0,
+        -3.7,
+        3.45,
+        0.0
+      ],
+      "reference": [
+        -3.7,
+        3.45
+      ],
+      "approach_direction": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "event": "phase_plan",
+      "phase": "PLAN",
+      "at": 5879.723759877
+    },
+    {
+      "event": "phase_approach",
+      "phase": "APPROACH",
+      "at": 5879.872572896,
+      "candidate": {
+        "center": [
+          -2.6500000000000004,
+          3.45
+        ],
+        "clearance": 0.2432190701365471,
+        "height_class": "insufficient",
+        "distance_to_reference_m": 1.0499999999999998
+      },
+      "near_goal": [
+        -3.500000000000001,
+        3.45
+      ],
+      "far_goal": [
+        -1.3,
+        3.45
+      ]
+    },
+    {
+      "event": "phase_enter",
+      "phase": "ENTER",
+      "at": 5881.848836633
+    },
+    {
+      "event": "phase_passage",
+      "phase": "PASSAGE",
+      "at": 5882.12395041
+    },
+    {
+      "event": "tunnel_aborted",
+      "phase": "PASSAGE",
+      "at": 5886.194988547,
+      "reason": "safety entered SAFE_STOP: blocked/timeout"
+    }
+  ],
+  "plan": {
+    "center": [
+      -2.6500000000000004,
+      3.45
+    ],
+    "axis": [
+      1.0,
+      4.930380657631325e-30
+    ],
+    "perpendicular": [
+      -4.930380657631325e-30,
+      1.0
+    ],
+    "half_depth_m": 0.050000000000000266,
+    "half_width_m": 0.3500000000000001,
+    "entry_edge": [
+      -2.7000000000000006,
+      3.45
+    ],
+    "exit_edge": [
+      -2.6,
+      3.45
+    ],
+    "near_goal": [
+      -3.500000000000001,
+      3.45
+    ],
+    "far_goal": [
+      -1.3,
+      3.45
+    ],
+    "axis_yaw_rad": 4.930380657631325e-30,
+    "standoff_m": 0.8,
+    "exit_standoff_m": 1.3,
+    "bounds_xy": [
+      -2.7,
+      -2.6,
+      3.1,
+      3.8000000000000003
+    ],
+    "min_observed_clearance": 0.2432190701365471,
+    "height_class": "insufficient",
+    "observed_cells": 7,
+    "proposal_status": "unverified_bidirectional_approach",
+    "space_checks": {
+      "folded_passage": {
+        "status": "blocked",
+        "collision_points": 285,
+        "examples": [
+          [
+            -2.674685478210449,
+            3.1298322677612305,
+            0.26503485441207886
+          ],
+          [
+            -2.674428701400757,
+            3.146439552307129,
+            0.265064537525177
+          ],
+          [
+            -2.6751935482025146,
+            3.1630163192749023,
+            0.2650647461414337
+          ],
+          [
+            -2.6750357151031494,
+            3.1796557903289795,
+            0.26510608196258545
+          ],
+          [
+            -2.674769639968872,
+            3.1963350772857666,
+            0.265159010887146
+          ]
+        ],
+        "clear": false,
+        "reason": "observed_points_intersect_envelope"
+      },
+      "unfold_at_a": {
+        "status": "blocked",
+        "collision_points": 3119,
+        "examples": [
+          [
+            -3.47526478767395,
+            2.9953863620758057,
+            0.1236794963479042
+          ],
+          [
+            -3.4607253074645996,
+            3.002239465713501,
+            0.12210337072610855
+          ],
+          [
+            -3.4455535411834717,
+            3.009303331375122,
+            0.12044118344783783
+          ],
+          [
+            -3.431178569793701,
+            3.016855239868164,
+            0.11887091398239136
+          ],
+          [
+            -3.414647340774536,
+            3.024383306503296,
+            0.11702372878789902
+          ]
+        ],
+        "clear": false,
+        "reason": "observed_points_intersect_envelope"
+      },
+      "unfold_at_b": {
+        "status": "blocked",
+        "collision_points": 673,
+        "examples": [
+          [
+            -2.1535916328430176,
+            3.055818557739258,
+            0.07347841560840607
+          ],
+          [
+            -2.1788833141326904,
+            3.8537425994873047,
+            0.06733141094446182
+          ],
+          [
+            -2.2667620182037354,
+            3.851294755935669,
+            0.07315400242805481
+          ],
+          [
+            -2.3473446369171143,
+            3.8493030071258545,
+            0.07846543192863464
+          ],
+          [
+            -2.4215195178985596,
+            3.8477182388305664,
+            0.08332735300064087
+          ]
+        ],
+        "clear": false,
+        "reason": "observed_points_intersect_envelope"
+      },
+      "envelope": "configured bounding prism; flat chassis; no roll/pitch or CAD sweep"
+    },
+    "waypoints": [
+      [
+        -3.500000000000001,
+        3.45,
+        4.930380657631325e-30
+      ],
+      [
+        -2.7000000000000006,
+        3.45,
+        4.930380657631325e-30
+      ],
+      [
+        -2.6,
+        3.45,
+        4.930380657631325e-30
+      ],
+      [
+        -1.3,
+        3.45,
+        4.930380657631325e-30
+      ]
+    ],
+    "limitation": "Detected geometry hull only; assumption/clearance permission is separate",
+    "distance_to_reference_m": 1.0499999999999998,
+    "approach_forward_m": 1.0499999999999998,
+    "approach_lateral_m": 0.0
+  },
+  "safety_transitions": [
+    {
+      "state": "NORMAL",
+      "at": 3.502362684000218,
+      "pose": [
+        -4.5999979972839355,
+        1.9999982118606567
+      ],
+      "speed_mps": 9.529617671913792e-05,
+      "angular_abs": 2.4072293226722956e-08,
+      "gimbal_y_deg": 0.0,
+      "fold_requested": false,
+      "unfold_requested": false,
+      "tunnel_phase": "STAGING",
+      "reason": "ready"
+    },
+    {
+      "state": "APPROACH_TUNNEL",
+      "at": 20.02128832500057,
+      "pose": [
+        -3.6313610076904297,
+        3.4205820560455322
+      ],
+      "speed_mps": 3.994439694007128e-09,
+      "angular_abs": 5.673352534291454e-09,
+      "gimbal_y_deg": 0.0,
+      "fold_requested": false,
+      "unfold_requested": false,
+      "tunnel_phase": "ENTER",
+      "reason": "ready"
+    },
+    {
+      "state": "ALIGN",
+      "at": 20.049025525000616,
+      "pose": [
+        -3.6313610076904297,
+        3.4205820560455322
+      ],
+      "speed_mps": 3.994439694007128e-09,
+      "angular_abs": 5.673352534291454e-09,
+      "gimbal_y_deg": 0.0,
+      "fold_requested": false,
+      "unfold_requested": false,
+      "tunnel_phase": "ENTER",
+      "reason": "ready"
+    },
+    {
+      "state": "FOLD_WHILE_MOVING",
+      "at": 20.307666139000503,
+      "pose": [
+        -3.6239631175994873,
+        3.422407865524292
+      ],
+      "speed_mps": 0.11381153006116963,
+      "angular_abs": 3.8185707571655386e-07,
+      "gimbal_y_deg": 0.0,
+      "fold_requested": true,
+      "unfold_requested": false,
+      "tunnel_phase": "PASSAGE",
+      "reason": "ready"
+    },
+    {
+      "state": "PASS_TUNNEL",
+      "at": 21.438317228000415,
+      "pose": [
+        -3.5356950759887695,
+        3.437994956970215
+      ],
+      "speed_mps": 0.1108992088298199,
+      "angular_abs": 5.079412407870143e-07,
+      "gimbal_y_deg": 80.0,
+      "fold_requested": false,
+      "unfold_requested": false,
+      "tunnel_phase": "PASSAGE",
+      "reason": "ready"
+    },
+    {
+      "state": "SAFE_STOP",
+      "at": 24.209348450000107,
+      "pose": [
+        -3.31557559967041,
+        3.4486637115478516
+      ],
+      "speed_mps": 0.10992061536590471,
+      "angular_abs": 8.103144509552978e-09,
+      "gimbal_y_deg": 80.0,
+      "fold_requested": false,
+      "unfold_requested": false,
+      "tunnel_phase": "FAILED",
+      "reason": "blocked/timeout"
+    }
+  ],
+  "intents_tail": [
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK"
+  ],
+  "tunnel_phase": "FAILED",
+  "tunnel_plan_rejections": [
+    {
+      "index": 0,
+      "reason": "candidate_center_too_far_from_reference:5.23"
+    },
+    {
+      "index": 1,
+      "reason": "candidate_lateral_offset:0.55"
+    },
+    {
+      "index": 2,
+      "reason": "candidate_lateral_offset:0.80"
+    },
+    {
+      "index": 4,
+      "reason": "candidate_lateral_offset:0.55"
+    },
+    {
+      "index": 5,
+      "reason": "candidate_center_too_far_from_reference:3.94"
+    },
+    {
+      "index": 6,
+      "reason": "candidate_center_too_far_from_reference:4.88"
+    }
+  ],
+  "tunnel_plan_diagnostics": [
+    {
+      "index": 0,
+      "center": [
+        -6.0,
+        -1.2500000000000002
+      ],
+      "distance_to_reference_m": 5.232590180780452,
+      "height_class": "insufficient",
+      "min_observed_clearance": 0.07076025009155273,
+      "forward_m": -2.3,
+      "lateral_m": 4.7,
+      "axis_alignment": 0.9999313613695677
+    },
+    {
+      "index": 1,
+      "center": [
+        -2.8,
+        4.0
+      ],
+      "distance_to_reference_m": 1.0547511554864495,
+      "height_class": "insufficient",
+      "min_observed_clearance": 0.21343324333429337,
+      "forward_m": 0.9000000000000004,
+      "lateral_m": 0.5499999999999998,
+      "axis_alignment": 0.00925139560158844
+    },
+    {
+      "index": 2,
+      "center": [
+        -3.1500000000000004,
+        2.6500000000000004
+      ],
+      "distance_to_reference_m": 0.9708243919473797,
+      "height_class": "insufficient",
+      "min_observed_clearance": 0.2062949240207672,
+      "forward_m": 0.5499999999999998,
+      "lateral_m": 0.7999999999999998,
+      "axis_alignment": 0.9951378353566619
+    },
+    {
+      "index": 3,
+      "center": [
+        -2.6500000000000004,
+        3.45
+      ],
+      "distance_to_reference_m": 1.0499999999999998,
+      "height_class": "insufficient",
+      "min_observed_clearance": 0.2432190701365471,
+      "forward_m": 1.0499999999999998,
+      "lateral_m": 0.0,
+      "axis_alignment": 1.0
+    },
+    {
+      "index": 4,
+      "center": [
+        -1.6500000000000001,
+        4.0
+      ],
+      "distance_to_reference_m": 2.122498527679112,
+      "height_class": "insufficient",
+      "min_observed_clearance": 0.22318140417337418,
+      "forward_m": 2.05,
+      "lateral_m": 0.5499999999999998,
+      "axis_alignment": 0.024043299561679422
+    },
+    {
+      "index": 5,
+      "center": [
+        0.2,
+        4.0
+      ],
+      "distance_to_reference_m": 3.938591118661596,
+      "height_class": "insufficient",
+      "min_observed_clearance": 0.09785224124789238,
+      "forward_m": 3.9000000000000004,
+      "lateral_m": 0.5499999999999998,
+      "axis_alignment": 0.0
+    },
+    {
+      "index": 6,
+      "center": [
+        1.15,
+        4.0
+      ],
+      "distance_to_reference_m": 4.881085944746312,
+      "height_class": "insufficient",
+      "min_observed_clearance": 0.09163383953273296,
+      "forward_m": 4.85,
+      "lateral_m": 0.5499999999999998,
+      "axis_alignment": 0.034619698825637264
+    }
+  ],
+  "path_length_m": 2.6155437584510826,
+  "end": [
+    -3.31557559967041,
+    3.4486637115478516
+  ],
+  "duration_s": 24.242609775000346
+}

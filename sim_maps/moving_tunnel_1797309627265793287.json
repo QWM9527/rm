@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "scope": "Actual repository FSM, simplified Gazebo, truth-guided fixed route, user-assumed 80 degree clearance; not Nav2 tunnel planning",
+  "end": [
+    -1.6239408254623413,
+    3.499992609024048
+  ],
+  "fold_angle": 0.0,
+  "states": [
+    "NORMAL",
+    "APPROACH_TUNNEL",
+    "ALIGN",
+    "FOLD_WHILE_MOVING",
+    "PASS_TUNNEL",
+    "EXIT_AND_UNFOLD",
+    "VERIFY_READY",
+    "NORMAL"
+  ],
+  "events": [
+    {
+      "state": "NORMAL",
+      "x": -3.2497870922088623,
+      "velocity": 0.0,
+      "angle": 0.0
+    },
+    {
+      "state": "APPROACH_TUNNEL",
+      "x": -3.2497870922088623,
+      "velocity": 0.0,
+      "angle": 0.0
+    },
+    {
+      "state": "ALIGN",
+      "x": -3.248032331466675,
+      "velocity": 0.035095214843750125,
+      "angle": 0.0
+    },
+    {
+      "state": "FOLD_WHILE_MOVING",
+      "x": -3.248032331466675,
+      "velocity": 0.035095214843750125,
+      "angle": 0.0
+    },
+    {
+      "state": "PASS_TUNNEL",
+      "x": -3.242560625076294,
+      "velocity": 0.1094341278076166,
+      "angle": 80.0
+    },
+    {
+      "state": "EXIT_AND_UNFOLD",
+      "x": -1.6239408254623413,
+      "velocity": 0.0,
+      "angle": 80.0
+    },
+    {
+      "state": "VERIFY_READY",
+      "x": -1.6239408254623413,
+      "velocity": 0.0,
+      "angle": 80.0
+    },
+    {
+      "state": "NORMAL",
+      "x": -1.6239408254623413,
+      "velocity": 0.0,
+      "angle": 0.0
+    }
+  ],
+  "tactical_trigger": "TUNNEL_APPROACH from real tactical_tree"
+}

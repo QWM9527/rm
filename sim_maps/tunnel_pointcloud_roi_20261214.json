@@ -1,0 +1,26 @@
+{
+  "scope": "Offline selected-region point-cloud inspection only; not collision proof or automatic detection",
+  "pcd": "/home/wsf/rm/sim_maps/sim_truth_3d_1797180979205357921.pcd",
+  "roi_xy_m": [
+    -2.65,
+    -2.35,
+    3.1,
+    3.8
+  ],
+  "cell_size_m": 0.05,
+  "floor_points": 1149,
+  "overhead_points": 607,
+  "total_cells": 84,
+  "cells_with_floor_and_overhead": 84,
+  "floor_median_z_m": -0.0007564272964373231,
+  "floor_95th_z_m": 0.02507003657519814,
+  "overhead_median_z_m": 0.24658378958702087,
+  "overhead_5th_z_m": 0.24422188699245453,
+  "conservative_band_gap_m": 0.2191518504172564,
+  "limitations": [
+    "ROI and height bands supplied by operator",
+    "single global quantile, not per-cell clearance",
+    "missing/occluded surfaces, side walls, calibration, and moving obstacles are not resolved",
+    "source PCD uses Gazebo truth-assisted mapping"
+  ]
+}

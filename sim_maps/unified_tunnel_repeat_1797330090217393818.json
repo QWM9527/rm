@@ -1,0 +1,68 @@
+{
+  "scope": "Repeated isolated unified Nav2 tunnel verification; each run uses a fresh simplified Gazebo scene, Nav2 stack and distinct ROS domain/Gazebo partition; synthetic referee/health/localization/interlock and exit-clearance inputs; user-assumed 80 degree passage; no real firing",
+  "started_at": "2026-12-15T18:20:11+08:00",
+  "runs_requested": 1,
+  "runs": [
+    {
+      "index": 1,
+      "status": "passed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797330011_run1.log",
+      "ros_domain_id": 141,
+      "gz_partition": "rm_arena_tunnel_isolated_1797330011_1",
+      "nav_ready_attempts": 1,
+      "returncode": 0,
+      "report": "sim_maps/unified_tunnel_1797330070824051893.json",
+      "reason": null,
+      "tunnel_started_at_s": 18.190226341000198,
+      "tunnel_completion_at_s": 25.375898053000128,
+      "duration_s": 28.718515397000374,
+      "path_length_m": 6.069572932723469,
+      "max_speed_mps": 0.8913006837885873,
+      "fold_entry": {
+        "state": "FOLD_WHILE_MOVING",
+        "at": 20.920805590000327,
+        "pose": [
+          -2.966758966445923,
+          3.376131296157837
+        ],
+        "speed_mps": 0.08416175842442015,
+        "angular_abs": 6.893027815202793e-12,
+        "gimbal_y_deg": 0.0,
+        "fold_requested": true,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "pass_entry": {
+        "state": "PASS_TUNNEL",
+        "at": 21.76768108100032,
+        "pose": [
+          -2.8994295597076416,
+          3.376131296157837
+        ],
+        "speed_mps": 0.08416175841874264,
+        "angular_abs": 5.575678807545931e-12,
+        "gimbal_y_deg": 80.0,
+        "fold_requested": false,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "safety_states": [
+        "NORMAL",
+        "APPROACH_TUNNEL",
+        "ALIGN",
+        "FOLD_WHILE_MOVING",
+        "PASS_TUNNEL",
+        "EXIT_AND_UNFOLD",
+        "VERIFY_READY",
+        "NORMAL"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-15T18:21:30+08:00",
+  "elapsed_s": 78.4053955078125,
+  "passed": 1,
+  "failed": 0,
+  "status": "passed"
+}

@@ -1,0 +1,21 @@
+{
+  "fixture": "arena beam, approximately 0.25 m ceiling",
+  "status": "passed",
+  "limitations": [
+    "simulation only",
+    "self-collision disabled",
+    "no contact force measurement"
+  ],
+  "position_hold": "Gazebo truth feedback, bounded correction",
+  "start": [
+    -1.6406084299087524,
+    3.500035524368286,
+    0.060499995946884155
+  ],
+  "fold_deg": 0.0,
+  "end": [
+    -1.6406084299087524,
+    3.500035524368286,
+    0.060499995946884155
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "scope": "Repeated isolated unified Nav2 tunnel verification; each run uses a fresh simplified Gazebo scene, Nav2 stack, distinct ROS domain/Gazebo partition and FastDDS UDPv4 transport (no shared-memory port files); synthetic referee/health/localization/interlock and exit-clearance inputs; user-assumed 80 degree passage; no real firing",
+  "started_at": "2026-12-15T18:46:16+08:00",
+  "runs_requested": 1,
+  "runs": [
+    {
+      "index": 1,
+      "status": "passed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797331576_run1.log",
+      "ros_domain_id": 146,
+      "gz_partition": "rm_arena_tunnel_isolated_1797331576_1",
+      "nav_ready_attempts": 2,
+      "returncode": 0,
+      "report": "sim_maps/unified_tunnel_1797331751980121695.json",
+      "reason": null,
+      "tunnel_started_at_s": 20.64757002899978,
+      "tunnel_completion_at_s": 27.855675993000204,
+      "duration_s": 36.893332119000206,
+      "path_length_m": 7.2047009419458234,
+      "max_speed_mps": 0.9442380891126414,
+      "fold_entry": {
+        "state": "FOLD_WHILE_MOVING",
+        "at": 23.499287227999957,
+        "pose": [
+          -3.01442813873291,
+          3.443150043487549
+        ],
+        "speed_mps": 0.11093944217436816,
+        "angular_abs": 7.672675397116089e-07,
+        "gimbal_y_deg": 0.0,
+        "fold_requested": true,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "pass_entry": {
+        "state": "PASS_TUNNEL",
+        "at": 24.332787388999805,
+        "pose": [
+          -2.926121950149536,
+          3.4471540451049805
+        ],
+        "speed_mps": 0.11025863913666169,
+        "angular_abs": 7.695585471296701e-07,
+        "gimbal_y_deg": 80.0,
+        "fold_requested": false,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "safety_states": [
+        "NORMAL",
+        "APPROACH_TUNNEL",
+        "ALIGN",
+        "FOLD_WHILE_MOVING",
+        "PASS_TUNNEL",
+        "EXIT_AND_UNFOLD",
+        "VERIFY_READY",
+        "NORMAL"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-15T18:49:18+08:00",
+  "elapsed_s": 182.066171169281,
+  "passed": 1,
+  "failed": 0,
+  "status": "passed"
+}

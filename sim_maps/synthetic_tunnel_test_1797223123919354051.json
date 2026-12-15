@@ -1,0 +1,14 @@
+{
+  "fixture": "synthetic tunnel, 0.31 m ceiling",
+  "status": "aborted",
+  "events": [
+    "fold command sent",
+    "fold confirmed 80.00 deg"
+  ],
+  "start": [
+    -5.218469664894755,
+    -3.409667777214372,
+    0.04893576361522019
+  ],
+  "reason": "Fold, position, heading or height exceeded test bounds"
+}

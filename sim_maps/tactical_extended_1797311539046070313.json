@@ -1,0 +1,113 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "passed",
+  "path_length_m": 8.717225219062081,
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.283892869949341,
+        -2.116950035095215
+      ],
+      "completed": false
+    },
+    {
+      "task": "DEFEND",
+      "pose": [
+        -4.68132209777832,
+        -2.0509088039398193
+      ],
+      "completed": true
+    },
+    {
+      "task": "RESUPPLY",
+      "pose": [
+        -0.44311022758483887,
+        -2.0560450553894043
+      ],
+      "completed": true
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "pose": [
+        -0.4431067705154419,
+        -2.056044816970825
+      ],
+      "completed": false
+    },
+    {
+      "task": "PATROL",
+      "pose": [
+        0.16486553847789764,
+        -2.021726369857788
+      ],
+      "completed": true
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "pose": [
+        0.16486479341983795,
+        -2.0217244625091553
+      ],
+      "completed": false
+    },
+    {
+      "task": "RELOCALIZE",
+      "pose": [
+        0.16486477851867676,
+        -2.021721601486206
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 3388.007358885
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 3390.708633343
+    },
+    {
+      "task": "SAFE_STOP",
+      "route": null,
+      "at": 3397.706664703
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 3397.811666191
+    },
+    {
+      "task": "RESUPPLY",
+      "route": "RESUPPLY",
+      "at": 3399.30710759
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "route": null,
+      "at": 3413.907732853
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 3414.006787458
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "route": null,
+      "at": 3416.405821627
+    }
+  ],
+  "start": [
+    -3.3695809841156006,
+    -2.1192989349365234
+  ],
+  "end": [
+    0.1648629605770111,
+    -2.021691083908081
+  ]
+}

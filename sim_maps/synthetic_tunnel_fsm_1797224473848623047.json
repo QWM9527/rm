@@ -1,0 +1,32 @@
+{
+  "fixture": "isolated 0.31m known-empty tunnel",
+  "status": "passed",
+  "limitations": [
+    "synthetic truth localization and synthetic health, not real safety",
+    "no dynamic obstacle detection",
+    "self-collision disabled"
+  ],
+  "states": [
+    "SAFE_STOP",
+    "NORMAL",
+    "APPROACH_TUNNEL",
+    "ALIGN",
+    "STOP_AND_FOLD",
+    "VERIFY_FOLDED",
+    "PASS_TUNNEL",
+    "EXIT_AND_UNFOLD",
+    "VERIFY_READY",
+    "NORMAL"
+  ],
+  "start": [
+    -5.199892897365339,
+    -3.4001148093735263,
+    0.04889123888829701
+  ],
+  "end": [
+    -3.8676770459069365,
+    -3.403509740118664,
+    0.04916289330728396
+  ],
+  "fold_deg": -3.141287604255043e-06
+}

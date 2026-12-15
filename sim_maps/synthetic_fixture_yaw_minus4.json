@@ -1,0 +1,47 @@
+{
+  "scope": "Ideal visual envelope, level chassis, known ceiling; not physical collision validation",
+  "assumptions": {
+    "floor_z_m": 0.0,
+    "ceiling_z_m": 0.31,
+    "chassis_z_m": 0.08,
+    "yaw_deg": -4.0,
+    "required_margin_m": 0.03
+  },
+  "clear_opening_height_m": 0.31,
+  "profiles_by_fold_degrees": {
+    "0.0": {
+      "chassis_bounds_min_m": [
+        -0.29699999,
+        -0.29699999,
+        -0.15317185
+      ],
+      "chassis_bounds_max_m": [
+        0.29699999,
+        0.29699999,
+        0.3519499699999985
+      ],
+      "assumed_top_world_z_m": 0.4319499699999985,
+      "ceiling_margin_m": -0.12194996999999852,
+      "meets_requested_margin": false
+    },
+    "80.0": {
+      "chassis_bounds_min_m": [
+        -0.29699999,
+        -0.29699999,
+        -0.15317185
+      ],
+      "chassis_bounds_max_m": [
+        0.29699999,
+        0.30718287606586075,
+        0.19834730132461376
+      ],
+      "assumed_top_world_z_m": 0.27834730132461377,
+      "ceiling_margin_m": 0.031652698675386226,
+      "meets_requested_margin": true
+    }
+  },
+  "limitations": [
+    "No dynamic motion, self-collision, sensor uncertainty, suspension travel, side clearance or other obstacles",
+    "80 degree motion is beyond the source 30 degree range and unverified on hardware"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "fixture": "arena beam, approximately 0.25 m ceiling",
+  "status": "aborted",
+  "limitations": [
+    "simulation only",
+    "self-collision disabled",
+    "no contact force measurement"
+  ],
+  "start": [
+    -1.6467817893981789,
+    3.5070843110097667,
+    0.048021775265621014
+  ],
+  "reason": "Vehicle moved or returned under roof: x=-1.6597, y=3.5332, fold=1.37, displacement=0.0300",
+  "hold_command_sent": true
+}

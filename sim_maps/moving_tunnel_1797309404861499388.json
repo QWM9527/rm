@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "scope": "Actual repository FSM, simplified Gazebo, truth-guided fixed route, user-assumed 80 degree clearance; not Nav2 tunnel planning",
+  "end": [
+    -1.6367846727371216,
+    3.5000052452087402
+  ],
+  "fold_angle": 0.0,
+  "states": [
+    "NORMAL",
+    "APPROACH_TUNNEL",
+    "ALIGN",
+    "FOLD_WHILE_MOVING",
+    "PASS_TUNNEL",
+    "EXIT_AND_UNFOLD",
+    "VERIFY_READY",
+    "NORMAL"
+  ],
+  "events": [
+    {
+      "state": "NORMAL",
+      "x": -3.25,
+      "velocity": 0.0,
+      "angle": 0.0
+    },
+    {
+      "state": "APPROACH_TUNNEL",
+      "x": -3.25,
+      "velocity": 0.0,
+      "angle": 0.0
+    },
+    {
+      "state": "ALIGN",
+      "x": -3.25,
+      "velocity": 0.0,
+      "angle": 0.0
+    },
+    {
+      "state": "FOLD_WHILE_MOVING",
+      "x": -3.25,
+      "velocity": 0.0,
+      "angle": 0.0
+    },
+    {
+      "state": "PASS_TUNNEL",
+      "x": -3.244603395462036,
+      "velocity": 0.10793209075927725,
+      "angle": 80.0
+    },
+    {
+      "state": "EXIT_AND_UNFOLD",
+      "x": -1.6367846727371216,
+      "velocity": 0.0,
+      "angle": 80.0
+    },
+    {
+      "state": "VERIFY_READY",
+      "x": -1.6367846727371216,
+      "velocity": 0.0,
+      "angle": 80.0
+    },
+    {
+      "state": "NORMAL",
+      "x": -1.6367846727371216,
+      "velocity": 0.0,
+      "angle": 0.0
+    }
+  ]
+}

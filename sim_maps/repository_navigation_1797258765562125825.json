@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "goal": [
+    -3.4,
+    -1.65
+  ],
+  "start": [
+    -3.6817266941070557,
+    -1.8162308931350708,
+    0.05995212495326996
+  ],
+  "end": [
+    -3.525700330734253,
+    -1.7070707082748413,
+    0.05836324393749237
+  ],
+  "net_motion_m": 0.1904210388220308,
+  "truth_goal_error_m": 0.13804940742246105,
+  "max_localization_xy_error_m": 0.032642521177561355,
+  "sample_count": 271,
+  "nav_returncode": 0,
+  "output": "[WARN] [1797258759.201150976] [sim_navigation_gate]: SIMULATION ONLY: truth cross-check and short-distance watchdog enabled\n[INFO] [1797258759.270639496] [sim_navigation_gate]: Navigation gate: waiting for inputs\n[INFO] [1797258761.373594909] [sim_navigation_gate]: Navigation gate: active\nNavigation status=4, error_code=0\n",
+  "scope": "Simplified Gazebo robot, bounded Nav2 navigation, truth cross-check; no obstacle or tunnel acceptance"
+}

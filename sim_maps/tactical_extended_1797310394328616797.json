@@ -1,0 +1,41 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "failed",
+  "reason": "No patrol motion before preemption",
+  "path_length_m": 0.0035343749160635933,
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -4.000184535980225,
+        -1.9999995231628418
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 2209.422640514
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 2211.62316243
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 2215.56255661
+    }
+  ],
+  "start": [
+    -4.0,
+    -2.0
+  ],
+  "end": [
+    -4.002767562866211,
+    -2.0000009536743164
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "failed",
+  "reason": "Timeout PATROL",
+  "events": [],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1127.683770776
+    },
+    {
+      "task": "SAFE_STOP",
+      "route": null,
+      "at": 1128.088726067
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1128.182355916
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1129.087752478
+    }
+  ],
+  "start": [
+    -4.002013683319092,
+    -2.0000007152557373
+  ],
+  "end": [
+    -4.005495071411133,
+    -1.9999990463256836
+  ]
+}

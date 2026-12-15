@@ -1,0 +1,122 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "passed",
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.3946008682250977,
+        -1.9065778255462646
+      ],
+      "completed": true
+    },
+    {
+      "task": "DEFEND",
+      "pose": [
+        -3.7478015422821045,
+        -1.6336115598678589
+      ],
+      "completed": true
+    },
+    {
+      "task": "RESUPPLY",
+      "pose": [
+        -3.5120601654052734,
+        -1.9098100662231445
+      ],
+      "completed": true
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "pose": [
+        -3.512058973312378,
+        -1.9098091125488281
+      ],
+      "completed": false
+    },
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.416271209716797,
+        -1.9303038120269775
+      ],
+      "completed": true
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "pose": [
+        -3.4162704944610596,
+        -1.930302619934082
+      ],
+      "completed": false
+    },
+    {
+      "task": "RELOCALIZE",
+      "pose": [
+        -3.416271686553955,
+        -1.9303041696548462
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1299.593733863
+    },
+    {
+      "task": "SAFE_STOP",
+      "route": null,
+      "at": 1300.241772168
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1300.285631316
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 1301.58159291
+    },
+    {
+      "task": "RESUPPLY",
+      "route": "RESUPPLY",
+      "at": 1304.585394726
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "route": null,
+      "at": 1307.183296977
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1307.287590351
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "route": null,
+      "at": 1308.382874841
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1308.488480793
+    },
+    {
+      "task": "RELOCALIZE",
+      "route": null,
+      "at": 1308.584259464
+    }
+  ],
+  "start": [
+    -3.394630193710327,
+    -1.906589388847351
+  ],
+  "end": [
+    -3.4162681102752686,
+    -1.9303053617477417
+  ]
+}

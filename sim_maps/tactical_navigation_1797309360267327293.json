@@ -1,0 +1,227 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "passed",
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.4444775581359863,
+        -1.9897620677947998
+      ],
+      "completed": true
+    },
+    {
+      "task": "DEFEND",
+      "pose": [
+        -3.740673303604126,
+        -1.5847618579864502
+      ],
+      "completed": true
+    },
+    {
+      "task": "RESUPPLY",
+      "pose": [
+        -3.4307186603546143,
+        -1.8772411346435547
+      ],
+      "completed": true
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "pose": [
+        -3.42543625831604,
+        -1.8828078508377075
+      ],
+      "completed": false
+    },
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.40012788772583,
+        -1.9035378694534302
+      ],
+      "completed": true
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "pose": [
+        -3.3966269493103027,
+        -1.9075936079025269
+      ],
+      "completed": false
+    },
+    {
+      "task": "RELOCALIZE",
+      "pose": [
+        -3.3966243267059326,
+        -1.9075928926467896
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1226.781908203
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1227.384034476
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1227.740595887
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1227.746446585
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1227.753019532
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1227.78507577
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1227.886126543
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1227.983890306
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.082390115
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.182330302
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.282960615
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.381381119
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.483341686
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.843575824
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.854884126
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.865858898
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.883797159
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1228.988493545
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1229.082529072
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1229.182949571
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1229.282590909
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1229.382864551
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1229.481482174
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1229.582886006
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1229.68339957
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1229.782851563
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 1232.281332136
+    },
+    {
+      "task": "RESUPPLY",
+      "route": "RESUPPLY",
+      "at": 1234.381804112
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "route": null,
+      "at": 1236.783620197
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1236.882340669
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "route": null,
+      "at": 1237.686664922
+    }
+  ],
+  "start": [
+    -4.006758689880371,
+    -1.999993085861206
+  ],
+  "end": [
+    -3.396591901779175,
+    -1.9075721502304077
+  ]
+}

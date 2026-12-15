@@ -1,0 +1,43 @@
+{
+  "scope": "Real tactical tree + real safety_supervisor + real tunnel FSM/gimbal adapter message chain + Nav2 approach/resume + detected passage plan in simplified Gazebo; synthetic referee/health/localization/interlock/clearance inputs; user-assumed 80 degree passage; no physical clearance or real firing",
+  "status": "failed",
+  "clearance_policy": "exit-only synthetic clearance near planned far exit; forward passage uses adapter assume_passable_at_80",
+  "reason": "RuntimeError: Simulation/support inputs did not become ready; lifecycle={'controller_server': True, 'planner_server': True}",
+  "safety_states": [],
+  "tunnel_events": [],
+  "plan": null,
+  "safety_transitions": [],
+  "intents_tail": [
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK"
+  ],
+  "tunnel_phase": "IDLE",
+  "tunnel_plan_rejections": [],
+  "tunnel_plan_diagnostics": [],
+  "start": null,
+  "path_length_m": 0.0016468688089004077,
+  "end": [
+    -4.5999979972839355,
+    1.9999982118606567
+  ],
+  "max_speed_mps": 0.0004768495439328683,
+  "duration_s": 90.04297939100002
+}

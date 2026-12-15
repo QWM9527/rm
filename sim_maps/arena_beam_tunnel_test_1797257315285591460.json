@@ -1,0 +1,26 @@
+{
+  "fixture": "arena beam, approximately 0.25 m ceiling, tight clearance",
+  "status": "passed",
+  "events": [
+    "fold command sent",
+    "fold confirmed 80.00 deg"
+  ],
+  "limitations": [
+    "simulation only",
+    "self-collision disabled",
+    "no contact force measurement",
+    "open-loop forward speed with truth-based centering"
+  ],
+  "start": [
+    -3.2497870922088623,
+    3.499988317489624,
+    0.06184430047869682
+  ],
+  "end": [
+    -1.6416913270950317,
+    3.500035524368286,
+    0.060499995946884155
+  ],
+  "max_chassis_z": 0.06184430047869682,
+  "min_fold_deg": 80.0
+}

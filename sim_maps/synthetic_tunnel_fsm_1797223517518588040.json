@@ -1,0 +1,18 @@
+{
+  "fixture": "isolated 0.31m known-empty tunnel",
+  "status": "aborted",
+  "limitations": [
+    "synthetic truth localization and synthetic health, not real safety",
+    "no dynamic obstacle detection",
+    "self-collision disabled"
+  ],
+  "states": [
+    "SAFE_STOP"
+  ],
+  "start": [
+    -5.211685145784623,
+    -3.3802128467348957,
+    0.04862204556791634
+  ],
+  "reason": "Simulation feedback stale"
+}

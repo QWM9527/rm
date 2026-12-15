@@ -1,0 +1,11 @@
+{
+  "fixture": "arena beam, approximately 0.25 m ceiling",
+  "status": "aborted",
+  "limitations": [
+    "simulation only",
+    "self-collision disabled",
+    "no contact force measurement"
+  ],
+  "reason": "Vehicle not confirmed beyond fixture or not folded",
+  "hold_command_sent": true
+}

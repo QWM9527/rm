@@ -1,0 +1,30 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "failed",
+  "path_length_m": 0.0015707750056730611,
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.469520092010498,
+        -1.6083310842514038
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 1761.359660313
+    }
+  ],
+  "start": [
+    -3.4695425033569336,
+    -1.6083546876907349
+  ],
+  "end": [
+    -3.469184637069702,
+    -1.6079320907592773
+  ]
+}

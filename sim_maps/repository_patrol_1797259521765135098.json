@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "completed_waypoints": 0,
+  "total_waypoints": 3,
+  "start": [
+    -3.458796977996826,
+    -1.6149314641952515
+  ],
+  "end": [
+    -3.4588546752929688,
+    -1.61494779586792
+  ],
+  "scope": "Repository patrol plus Nav2 replan/follow tree, simplified Gazebo, no tunnel or tactical tree"
+}

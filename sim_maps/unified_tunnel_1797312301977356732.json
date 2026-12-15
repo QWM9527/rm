@@ -1,0 +1,90 @@
+{
+  "scope": "Real tactical tree + real safety_supervisor + real tunnel FSM/gimbal adapter message chain + Nav2 approach/resume + detected passage plan in simplified Gazebo; synthetic referee/health/localization/interlock/clearance inputs; user-assumed 80 degree passage; no physical clearance or real firing",
+  "status": "failed",
+  "start": [
+    -4.599997520446777,
+    1.9999982118606567
+  ],
+  "safety_after_reset": "NORMAL",
+  "reason": "RuntimeError: Unified tunnel executor failed: Nav2 staging failed or timed out",
+  "safety_states": [
+    "NORMAL"
+  ],
+  "tunnel_events": [
+    {
+      "event": "staging_goal",
+      "phase": "STAGING",
+      "at": 4176.061635945,
+      "route": [
+        -4.55,
+        3.1,
+        0.0,
+        -4.55,
+        3.8,
+        0.0,
+        -3.45,
+        3.45,
+        0.0
+      ],
+      "reference": [
+        -3.45,
+        3.45
+      ]
+    },
+    {
+      "event": "tunnel_aborted",
+      "phase": "STAGING",
+      "at": 4180.471254607,
+      "reason": "Nav2 staging failed or timed out"
+    }
+  ],
+  "plan": null,
+  "safety_transitions": [
+    {
+      "state": "NORMAL",
+      "at": 3.710056108000572,
+      "pose": [
+        -4.599996566772461,
+        1.9999982118606567
+      ],
+      "speed_mps": 9.535835028344326e-05,
+      "angular_abs": 3.5585982447483096e-07,
+      "gimbal_y_deg": 0.0,
+      "fold_requested": false,
+      "unfold_requested": false,
+      "tunnel_phase": "STAGING",
+      "reason": "ready"
+    }
+  ],
+  "intents_tail": [
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH"
+  ],
+  "tunnel_phase": "FAILED",
+  "tunnel_plan_rejections": [],
+  "tunnel_plan_diagnostics": [],
+  "path_length_m": 1.1963088077784532,
+  "end": [
+    -4.485568523406982,
+    2.986849546432495
+  ],
+  "duration_s": 8.07285552400026
+}

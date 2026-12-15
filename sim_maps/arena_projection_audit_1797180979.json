@@ -1,0 +1,19 @@
+{
+  "scope": "Approximate mesh slice comparison only; not proof of safety or coverage",
+  "slice_heights_m": [
+    0.08,
+    0.15,
+    0.25,
+    0.35
+  ],
+  "segments": {
+    "0.08": 1328,
+    "0.15": 1328,
+    "0.25": 1334,
+    "0.35": 1306
+  },
+  "mesh_slice_cells": 2892,
+  "slice_cells_without_occupied_within_0_1m": 923,
+  "of_these_marked_free": 0,
+  "of_these_unknown": 923
+}

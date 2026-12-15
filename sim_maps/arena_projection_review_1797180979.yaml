@@ -1,0 +1,6 @@
+image: arena_projection_review_1797180979.pgm
+resolution: 0.05
+origin: [-6.250000, -4.300000, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

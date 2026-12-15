@@ -1,0 +1,95 @@
+{
+  "scope": "Real tactical tree + real safety_supervisor + real tunnel FSM/gimbal adapter message chain + Nav2 approach/resume + detected passage plan in simplified Gazebo; synthetic referee/health/localization/interlock/clearance inputs; user-assumed 80 degree passage; no physical clearance or real firing",
+  "status": "failed",
+  "start": [
+    -4.599997520446777,
+    1.9999982118606567
+  ],
+  "safety_after_reset": "NORMAL",
+  "reason": "RuntimeError: Unified tunnel executor failed: no valid overhead candidate near configured tunnel staging reference",
+  "safety_states": [
+    "NORMAL"
+  ],
+  "tunnel_events": [
+    {
+      "event": "staging_goal",
+      "phase": "STAGING",
+      "at": 4298.043485125,
+      "route": [
+        -4.4,
+        3.15,
+        0.0,
+        -4.4,
+        3.45,
+        0.0,
+        -3.7,
+        3.45,
+        0.0
+      ],
+      "reference": [
+        -3.7,
+        3.45
+      ]
+    },
+    {
+      "event": "phase_plan",
+      "phase": "PLAN",
+      "at": 4308.613575652
+    },
+    {
+      "event": "tunnel_aborted",
+      "phase": "PLAN",
+      "at": 4333.673255438,
+      "reason": "no valid overhead candidate near configured tunnel staging reference"
+    }
+  ],
+  "plan": null,
+  "safety_transitions": [
+    {
+      "state": "NORMAL",
+      "at": 3.9925672239996857,
+      "pose": [
+        -4.599996566772461,
+        1.9999982118606567
+      ],
+      "speed_mps": 9.529617761959833e-05,
+      "angular_abs": 3.22054732431242e-08,
+      "gimbal_y_deg": 0.0,
+      "fold_requested": false,
+      "unfold_requested": false,
+      "tunnel_phase": "IDLE",
+      "reason": "ready"
+    }
+  ],
+  "intents_tail": [
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH"
+  ],
+  "tunnel_phase": "FAILED",
+  "tunnel_plan_rejections": [],
+  "tunnel_plan_diagnostics": [],
+  "path_length_m": 2.123924766095598,
+  "end": [
+    -3.7516167163848877,
+    3.3160672187805176
+  ],
+  "duration_s": 39.70761513799971
+}

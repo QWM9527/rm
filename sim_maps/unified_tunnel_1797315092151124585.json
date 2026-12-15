@@ -1,0 +1,96 @@
+{
+  "scope": "Real tactical tree + real safety_supervisor + real tunnel FSM/gimbal adapter message chain + Nav2 approach/resume + detected passage plan in simplified Gazebo; synthetic referee/health/localization/interlock/clearance inputs; user-assumed 80 degree passage; no physical clearance or real firing",
+  "status": "failed",
+  "clearance_policy": "exit-only synthetic clearance near planned far exit; forward passage uses adapter assume_passable_at_80",
+  "start": [
+    -4.599998950958252,
+    1.9999982118606567
+  ],
+  "safety_after_reset": "NORMAL",
+  "reason": "RuntimeError: Unified tunnel executor failed: Nav2 staging failed or timed out",
+  "safety_states": [
+    "NORMAL"
+  ],
+  "tunnel_events": [
+    {
+      "event": "staging_goal",
+      "phase": "STAGING",
+      "at": 6970.51336208,
+      "route": [
+        -4.4,
+        3.15,
+        0.0,
+        -4.4,
+        3.45,
+        0.0,
+        -3.7,
+        3.45,
+        0.0
+      ],
+      "reference": [
+        -3.7,
+        3.45
+      ],
+      "approach_direction": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "event": "tunnel_aborted",
+      "phase": "STAGING",
+      "at": 6970.676032238,
+      "reason": "Nav2 staging failed or timed out"
+    }
+  ],
+  "plan": null,
+  "safety_transitions": [
+    {
+      "state": "NORMAL",
+      "at": 5.428332896000029,
+      "pose": [
+        -4.599998950958252,
+        1.9999982118606567
+      ],
+      "speed_mps": 9.536162658182447e-05,
+      "angular_abs": 2.3573836013091887e-08,
+      "gimbal_y_deg": 0.0,
+      "fold_requested": false,
+      "unfold_requested": false,
+      "tunnel_phase": "STAGING",
+      "reason": "ready"
+    }
+  ],
+  "intents_tail": [
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "WAIT_INTERLOCK",
+    "TUNNEL_APPROACH",
+    "TUNNEL_APPROACH"
+  ],
+  "tunnel_phase": "FAILED",
+  "tunnel_plan_rejections": [],
+  "tunnel_plan_diagnostics": [],
+  "path_length_m": 5.340576171875e-05,
+  "end": [
+    -4.5999979972839355,
+    1.9999982118606567
+  ],
+  "max_speed_mps": 9.536163413275175e-05,
+  "duration_s": 5.580012985999929
+}

@@ -1,0 +1,99 @@
+{
+  "scope": "Repeated isolated unified Nav2 tunnel verification; each run uses a fresh simplified Gazebo scene and Nav2 stack; synthetic referee/health/localization/interlock and exit-clearance inputs; user-assumed 80 degree passage; no real firing",
+  "started_at": "2026-12-15T17:49:05+08:00",
+  "runs_requested": 3,
+  "runs": [
+    {
+      "index": 1,
+      "status": "passed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797328145_run1.log",
+      "returncode": 0,
+      "report": "sim_maps/unified_tunnel_1797328195883016314.json",
+      "reason": null,
+      "tunnel_started_at_s": 34.10210477000004,
+      "tunnel_completion_at_s": 41.64021675700002,
+      "duration_s": 44.881975228000044,
+      "path_length_m": 6.182113710015589,
+      "max_speed_mps": 1.0232549462187945,
+      "fold_entry": {
+        "state": "FOLD_WHILE_MOVING",
+        "at": 37.16582571400005,
+        "pose": [
+          -2.9876582622528076,
+          3.4344663619995117
+        ],
+        "speed_mps": 0.1122116325339638,
+        "angular_abs": 5.896907026570533e-07,
+        "gimbal_y_deg": 0.0,
+        "fold_requested": true,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "pass_entry": {
+        "state": "PASS_TUNNEL",
+        "at": 38.00763770400005,
+        "pose": [
+          -2.8992936611175537,
+          3.443250894546509
+        ],
+        "speed_mps": 0.11086030329889424,
+        "angular_abs": 5.669673559804484e-07,
+        "gimbal_y_deg": 80.0,
+        "fold_requested": false,
+        "unfold_requested": false,
+        "tunnel_phase": "PASSAGE",
+        "reason": "ready"
+      },
+      "safety_states": [
+        "NORMAL",
+        "APPROACH_TUNNEL",
+        "ALIGN",
+        "FOLD_WHILE_MOVING",
+        "PASS_TUNNEL",
+        "EXIT_AND_UNFOLD",
+        "VERIFY_READY",
+        "NORMAL"
+      ]
+    },
+    {
+      "index": 2,
+      "status": "failed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797328202_run2.log",
+      "returncode": 1,
+      "report": "sim_maps/unified_tunnel_1797328296397813357.json",
+      "reason": "RuntimeError: Simulation/support inputs did not become ready; lifecycle={'controller_server': True, 'planner_server': True}",
+      "tunnel_started_at_s": null,
+      "tunnel_completion_at_s": null,
+      "duration_s": 90.04297939100002,
+      "path_length_m": 0.0016468688089004077,
+      "max_speed_mps": 0.0004768495439328683,
+      "fold_entry": null,
+      "pass_entry": null,
+      "safety_states": []
+    },
+    {
+      "index": 3,
+      "status": "failed",
+      "log": "/tmp/rm_unified_tunnel_repeat_1797328310_run3.log",
+      "returncode": 1,
+      "report": "sim_maps/unified_tunnel_1797328339811255045.json",
+      "reason": "RuntimeError: Unified tunnel executor failed: Nav2 staging failed or timed out",
+      "tunnel_started_at_s": null,
+      "tunnel_completion_at_s": null,
+      "duration_s": 24.383497469000076,
+      "path_length_m": 0.00043738937467225014,
+      "max_speed_mps": 0.0004768495439328683,
+      "fold_entry": null,
+      "pass_entry": null,
+      "safety_states": [
+        "NORMAL"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-15T17:52:24+08:00",
+  "elapsed_s": 199.3525607585907,
+  "passed": 1,
+  "failed": 2,
+  "status": "failed"
+}
