@@ -9,6 +9,10 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/SafetyStatus.msg"
   "msg/ChassisHealth.msg"
   "msg/SentryMode.msg"
+  "msg/AimStatus.msg"
+  "msg/MatchState.msg"
+  "msg/PerceptionContact.msg"
+  "msg/PerceptionContacts.msg"
   "msg/TacticalState.msg"
   "msg/TacticalIntent.msg"
   DEPENDENCIES std_msgs)
