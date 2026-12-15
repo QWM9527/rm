@@ -1,5 +1,12 @@
 # RoboMaster 哨兵定位导航上位机
 
+仿真接手请先阅读 [2026-12-15 仿真交接](docs/仿真交接_2026-12-15.md)，包含当前启动方式、接口、数据、验证边界和未完成项。
+
+
+Ubuntu 24.04 的 Jazzy / Gazebo Harmonic 基础仿真入口见 [仿真说明](src/simulation/README.md)。仿真与实车安全系统尚未接通，原有 Humble 实车导航也尚未完成 Jazzy 兼容验证。
+
+仿真专用的实验性 Point-LIO / GICP / 三维地形 / Smac / MPPI 短程导航入口与限制见 [仿真导航](docs/仿真导航.md)。它依赖 Gazebo 真值做交叉检查，并非实车导航验收。
+
 方案：MID-360 → Point-LIO → small_gicp 重定位 → 三维地形分析 → Nav2（Smac 2D + MPPI Omni）→ 独立安全节点与速度门控 → 底盘接口。基于现有 Ubuntu 22.04 / ROS 2 Humble。Gazebo Fortress 为已有参考环境；不在此轮强制迁移 Jazzy/Harmonic。此仓库不包含 STM32 固件和自瞄。
 
 自有 ROS 包 rm_sentry_control 包含速度限制、超时停止、急停/使能、串口编解码、运动学 mock、Nav2 航点任务（取消/超时/有界重试）及实车导航装配入口。上游导航算法通过锁定提交的 dependencies.repos 获取，未重新实现 LIO。串口协议、雷达安装参数和地图需要实车对接。
@@ -53,7 +60,7 @@ ros2 topic pub --once /mission/run std_msgs/msg/Bool '{data: true}'
 ros2 topic pub --once /mission/run std_msgs/msg/Bool '{data: false}'
 ```
 
-任务取消使用 Nav2 cancel；需要立即停止请发布 safety/estop=true。已增加三对三战术意图树 sentry_decision，详见 [战术任务树](docs/战术任务树.md)。它只发布任务/许可意图，真实裁判接入、语义地图和Nav2执行适配仍待联调，不自动运行旧patrol或执行射击。
+任务取消使用 Nav2 cancel；需要立即停止请发布 safety/estop=true。已增加三对三战术意图树 sentry_decision，详见 [战术任务树](docs/战术任务树.md)（V0.1 实现）与 [整车战术](docs/整车战术.md)（V1.2 全自主·主动进攻方案）。意图树只发布任务/许可意图，真实裁判接入、语义地图、感知相机/自瞄接口和 Nav2 执行适配仍待联调。`tactical_tree` 已加入 `match_mode` 参数（默认 `true`，比赛模式忽略 `OPERATOR_GOAL`；调试需显式传 `match_mode:=false`），不自动运行旧 patrol 或执行射击。
 
 参见 [接口与联调](docs/接口与联调.md)、[验证记录](docs/验证记录.md)、[第三方来源](THIRD_PARTY.md)。原有各模块目录保留，避免和参考源码混放。大地图、数据包、构建输出不进入 Git。
 
