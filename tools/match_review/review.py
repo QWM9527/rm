@@ -6,6 +6,14 @@ from pathlib import Path
 FIELDS = "remaining_s,red_score,blue_score,red_total_cp,blue_total_cp,infantry,heavy,sentry,result".split(",")
 
 
+def validate_snapshot(row, n):
+    if any(x and not (x.isascii() and x.isdecimal()) for x in row[:5]):
+        raise ValueError(f"第 {n} 行时间和数值应为非负整数或留空")
+    if not row[0] or row[-1] not in ("", "红胜", "蓝胜", "平局", "作废"):
+        raise ValueError(f"第 {n} 行缺少时间或结算值无效")
+    return int(row[0])
+
+
 def report(stream):
     rows = csv.reader(stream, strict=True)
     if next(rows, None) != FIELDS:
@@ -15,11 +23,7 @@ def report(stream):
     for n, row in enumerate(rows, 2):
         if len(row) != len(FIELDS) or previous and previous[-1]:
             raise ValueError(f"第 {n} 行列数错误或已结算")
-        if any(x and not (x.isascii() and x.isdecimal()) for x in row[:5]):
-            raise ValueError(f"第 {n} 行时间和数值应为非负整数或留空")
-        if not row[0] or row[-1] not in ("", "红胜", "蓝胜", "平局", "作废"):
-            raise ValueError(f"第 {n} 行缺少时间或结算值无效")
-        seconds = int(row[0])
+        seconds = validate_snapshot(row, n)
         if previous and seconds > int(previous[0]):
             raise ValueError(f"第 {n} 行倒计时回升，请检查局次或校时")
         if previous is None or row[5:8] != previous[5:8]:

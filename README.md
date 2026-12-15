@@ -4,6 +4,10 @@
 
 自有 ROS 包 rm_sentry_control 包含速度限制、超时停止、急停/使能、串口编解码、运动学 mock、Nav2 航点任务（取消/超时/有界重试）及实车导航装配入口。上游导航算法通过锁定提交的 dependencies.repos 获取，未重新实现 LIO。串口协议、雷达安装参数和地图需要实车对接。
 
+## 比赛管理与离线复盘
+
+[事件格式、阶段图和运行方法](tools/match_review/README.md) · [交互示例](tools/match_review/demo.html)（下载后用浏览器打开）。
+
 ## 本机构建与测试
 
 在 WSL Ubuntu 22.04 中：
