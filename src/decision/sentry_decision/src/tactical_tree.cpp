@@ -1,4 +1,8 @@
+#ifdef SENTRY_BT4
+#include <behaviortree_cpp/bt_factory.h>
+#else
 #include <behaviortree_cpp_v3/bt_factory.h>
+#endif
 #include <ament_index_cpp/get_package_share_directory.hpp>
 #include <rclcpp/rclcpp.hpp>
 #include <sentry_interfaces/msg/tactical_state.hpp>
@@ -15,6 +19,7 @@ using Input=sentry_interfaces::msg::TacticalState;
 struct Engine {
   Input input; bool fresh=false, localized=false, motion=false, fire=false;
   std::string safety="SAFE_STOP",task="SAFE_STOP";bool recover=false;
+  bool allow_operator_goal=false;
   double hp_low=.30,hp_high=.75;int ammo_low=20,ammo_high=50;
   BT::BehaviorTreeFactory factory;BT::Tree tree;
   explicit Engine(const std::string& xml) {
@@ -24,7 +29,7 @@ struct Engine {
     condition("LocalizationLost",[this]{return !localized;});
     condition("Interlock",[this]{return !motion||safety!="NORMAL";});
     condition("ResourcesLow",[this]{return recover;});
-    condition("OperatorGoal",[this]{return input.operator_goal_valid&&std::isfinite(input.operator_goal_age_s)&&input.operator_goal_age_s>=0&&input.operator_goal_age_s<1.;});
+    condition("OperatorGoal",[this]{return allow_operator_goal&&input.operator_goal_valid&&std::isfinite(input.operator_goal_age_s)&&input.operator_goal_age_s>=0&&input.operator_goal_age_s<1.;});
     condition("BaseThreat",[this]{return input.base_threat;});
     condition("NeedsTunnel",[this]{return input.tunnel_required;});
     condition("EnemyValid",[this]{return input.target_tracking&&std::isfinite(input.target_age_s)&&input.target_age_s>=0&&input.target_age_s<.3&&std::isfinite(input.target_confidence)&&input.target_confidence>=.7&&input.target_confidence<=1&&std::isfinite(input.target_range_m)&&input.target_range_m>=.5&&input.target_range_m<=8.;});
@@ -40,7 +45,11 @@ struct Engine {
       if(input.at_supply&&input.hp_ratio>=hp_high&&input.ammo_remaining>=ammo_high)recover=false;
       }
     }
+#ifdef SENTRY_BT4
+    tree.tickOnce();
+#else
     tree.tickRoot();
+#endif
   }
   bool nav()const{return task=="PATROL"||task=="RESUPPLY"||task=="RETREAT"||task=="DEFEND"||task=="OPERATOR_GOAL"||task=="TUNNEL_APPROACH";}
   bool fire_allowed()const{return fresh&&localized&&motion&&safety=="NORMAL"&&fire&&task=="ENGAGE"&&input.aim_ready&&input.fire_solution_valid&&!input.heat_blocked&&!input.ally_in_line_of_fire&&input.ammo_remaining>0;}
@@ -56,6 +65,8 @@ class Decision:public rclcpp::Node{
  public:Decision():Node("tactical_tree"),engine_(ament_index_cpp::get_package_share_directory("sentry_decision")+"/trees/rmul_3v3.xml"){
    engine_.hp_low=declare_parameter("hp_retreat_ratio",.30);engine_.hp_high=declare_parameter("hp_recover_ratio",.75);
    engine_.ammo_low=declare_parameter("ammo_resupply",20);engine_.ammo_high=declare_parameter("ammo_recover",50);
+   const bool match_mode=declare_parameter("match_mode",true);engine_.allow_operator_goal=!match_mode;
+   RCLCPP_INFO(get_logger(),"match_mode=%s; operator_goal=%s",match_mode?"true":"false",engine_.allow_operator_goal?"enabled":"disabled");
    if(!(0<engine_.hp_low&&engine_.hp_low<engine_.hp_high&&engine_.hp_high<=1&&engine_.ammo_low>=0&&engine_.ammo_high>engine_.ammo_low))throw std::invalid_argument("invalid recovery hysteresis");
    state_sub_=create_subscription<Input>("tactical/state",10,[this](Input::SharedPtr m){input_=*m;state_at_=Clock::now();});
    safe_sub_=create_subscription<sentry_interfaces::msg::SafetyStatus>("safety/status",10,[this](sentry_interfaces::msg::SafetyStatus::SharedPtr m){safety_=*m;safe_at_=Clock::now();});
@@ -70,7 +81,7 @@ class Decision:public rclcpp::Node{
  }
 };
 int scenarios(const std::string& xml){
- Engine e(xml);int count=0;
+ Engine e(xml);e.allow_operator_goal=true;int count=0;
  auto expect=[&](const std::string& task){e.tick();++count;if(e.task!=task)throw std::runtime_error("expected "+task+", got "+e.task);};
  expect("SAFE_STOP");e.fresh=true;e.input.valid=true;e.input.hp_ratio=1;e.input.ammo_remaining=100;e.localized=true;e.motion=true;e.safety="NORMAL";
  expect("HOLD");e.input.match_active=true;e.input.alive=true;expect("PATROL");
@@ -84,6 +95,8 @@ int scenarios(const std::string& xml){
  e.fresh=true;e.localized=true;e.safety="NORMAL";e.input.hp_ratio=.2;e.input.supply_available=false;expect("RETREAT");
  e.input.match_active=false;expect("HOLD");if(e.recover)throw std::runtime_error("match reset kept resource latch");
  e.input.match_active=true;e.input.hp_ratio=1.;e.input.ammo_remaining=100;e.input.at_supply=false;e.input.tunnel_required=false;e.input.target_tracking=false;e.input.operator_goal_valid=false;expect("PATROL");
+ e.input.operator_goal_valid=true;e.input.operator_goal_age_s=.1;e.allow_operator_goal=false;expect("PATROL");
+ e.allow_operator_goal=true;expect("OPERATOR_GOAL");e.input.operator_goal_valid=false;expect("PATROL");
  std::cout<<"PASS: "<<count<<" tactical scenarios plus firing interlock checks\n";return 0;
 }
 int main(int argc,char**argv){try{

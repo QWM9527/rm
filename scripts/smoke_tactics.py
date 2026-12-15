@@ -32,7 +32,9 @@ def main():
         state.source_version=99;expect('SAFE_STOP');state.source_version=1
         loc.tracking_ok=False;expect('RELOCALIZE');loc.tracking_ok=True
         spin(.8,publish=False);assert result[-1].task=='SAFE_STOP' and not result[-1].navigation_requested and not result[-1].fire_permitted
-        print('PASS: ROS tactical selection, recovery hysteresis, preemption, fire interlock, stale-input stop')
+        state.target_tracking=False;state.operator_goal_valid=True;state.operator_goal_age_s=.1
+        expect('PATROL');assert result[-1].task!='OPERATOR_GOAL'
+        print('PASS: ROS tactical selection, recovery hysteresis, preemption, fire interlock, stale-input stop, match-mode operator-goal gate')
     finally:
         process.terminate()
         try:process.wait(timeout=5)
