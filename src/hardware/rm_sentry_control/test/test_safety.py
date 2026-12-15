@@ -36,3 +36,18 @@ def test_omni_projection_and_motor_limit():
     assert len(g.motors((0.,1.,0.)))==4
     v=g.constrain((1.,1.,2.));assert max(map(abs,g.motors(v)))<=50.000001
     with pytest.raises(ValueError):OmniGeometry([0.]*4,[0.]*4,[0.]*4,[.05]*4,[19.]*4,50.)
+
+def test_moving_fold_does_not_require_stop():
+    f=TunnelFSM(moving_fold=True)
+    advance(f,0,reset=True);advance(f,1,request=True);advance(f,2,aligned=True,stopped=False)
+    assert advance(f,3,aligned=True,stopped=False,entry_safe=True)=='FOLD_WHILE_MOVING'
+    assert f.motion_permitted and f.fold_requested
+    assert advance(f,4,aligned=True,stopped=False,entry_safe=True,unfolded=False)=='FOLD_WHILE_MOVING'
+    assert advance(f,5,aligned=True,stopped=False,entry_safe=True,unfolded=False,folded=True)=='PASS_TUNNEL'
+
+def test_moving_fold_entry_boundary_stops_unfinished_fold():
+    f=TunnelFSM(moving_fold=True)
+    advance(f,0,reset=True);advance(f,1,request=True);advance(f,2,aligned=True)
+    advance(f,3,aligned=True,entry_safe=True)
+    assert advance(f,4,aligned=True,entry_safe=False,stopped=False,unfolded=False)=='SAFE_STOP'
+    assert not f.motion_permitted

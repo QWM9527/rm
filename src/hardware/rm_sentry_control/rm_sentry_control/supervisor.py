@@ -31,13 +31,13 @@ class LocalizationMonitor(Node):
 class SafetySupervisor(Node):
     def __init__(self):
         super().__init__('safety_supervisor')
-        self.fsm=TunnelFSM(self.declare_parameter('stage_timeout',10.).value)
+        self.fsm=TunnelFSM(self.declare_parameter('stage_timeout',10.).value,self.declare_parameter('moving_fold',True).value)
         self.data={};self.estop=True;self.request=False;self.aligned=False;self.exit_seen=False;self.reset_requested=False
         self.pub=self.create_publisher(SafetyStatus,'safety/status',10)
         for topic,cls in [('localization/status',LocalizationStatus),('sentry/tunnel_state',TunnelState),('chassis/health',ChassisHealth),('chassis/feedback',Odometry)]:
             self.create_subscription(cls,topic,lambda m,t=topic:self.observe(t,m),10)
         self.create_subscription(Bool,'safety/estop',lambda m:setattr(self,'estop',m.data),10)
-        for topic,field in [('tunnel/request','request'),('tunnel/aligned','aligned'),('tunnel/exit_seen','exit_seen')]:
+        for topic,field in [('tunnel/request','request'),('tunnel/aligned','aligned'),('tunnel/exit_seen','exit_seen'),('tunnel/fold_entry_safe','entry_safe')]:
             self.create_subscription(Bool,topic,lambda m,f=field:self.observe(f,m),10)
         self.create_service(Trigger,'safety/reset',self.reset)
         self.create_timer(.02,self.tick)
@@ -58,8 +58,10 @@ class SafetySupervisor(Node):
         v=odom.twist.twist if odom else None
         stopped=bool(v and all(math.isfinite(x) and abs(x)<.02 for x in (v.linear.x,v.linear.y,v.angular.z)))
         flag=lambda key:bool(self.fresh(key,now) and self.fresh(key,now).data)
+        slow=bool(v and all(math.isfinite(x) for x in (v.linear.x,v.linear.y,v.angular.z)) and math.hypot(v.linear.x,v.linear.y)<=.15 and abs(v.angular.z)<=.2)
+        if self.fsm.state=='FOLD_WHILE_MOVING' and not slow:healthy=False
         before=self.fsm.state
-        self.fsm.step(now,healthy,flag('request'),flag('aligned'),stopped,bool(fold and fold.folded),bool(fold and fold.unfolded),bool(fold and fold.passage_clear),flag('exit_seen'),bool(fold and fold.interlock_ok),fold.fault_code if fold else 1,self.reset_requested)
+        self.fsm.step(now,healthy,flag('request'),flag('aligned'),stopped,bool(fold and fold.folded),bool(fold and fold.unfolded),bool(fold and fold.passage_clear),flag('exit_seen'),bool(fold and fold.interlock_ok),fold.fault_code if fold else 1,self.reset_requested,entry_safe=flag('entry_safe') and slow)
         if before=='NORMAL' and self.fsm.state=='APPROACH_TUNNEL':self.data.pop('request',None)
         self.reset_requested=False
         m=SafetyStatus();m.header.stamp=self.get_clock().now().to_msg();m.header.frame_id='base_link';m.source_version=1;m.state=self.fsm.state;m.motion_permitted=self.fsm.motion_permitted;m.fire_permitted=self.fsm.state=='NORMAL' and healthy

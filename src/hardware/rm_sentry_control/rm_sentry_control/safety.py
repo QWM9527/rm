@@ -2,15 +2,17 @@
 import math
 
 class TunnelFSM:
-    states=('NORMAL','APPROACH_TUNNEL','ALIGN','STOP_AND_FOLD','VERIFY_FOLDED','PASS_TUNNEL','EXIT_AND_UNFOLD','VERIFY_READY','SAFE_STOP')
-    def __init__(self, timeout=10.):
+    states=('NORMAL','APPROACH_TUNNEL','ALIGN','FOLD_WHILE_MOVING','STOP_AND_FOLD','VERIFY_FOLDED','PASS_TUNNEL','EXIT_AND_UNFOLD','VERIFY_READY','SAFE_STOP')
+    def __init__(self, timeout=10., moving_fold=False):
+        self.moving_fold=moving_fold
         self.state='SAFE_STOP';self.reason='startup';self.entered=0.;self.timeout=timeout
     def transition(self,state,now):
         self.state=state;self.entered=now
-    def step(self,now,healthy,request,aligned,stopped,folded,unfolded,clear,exit_seen,interlock,fault,reset=False):
+    def step(self,now,healthy,request,aligned,stopped,folded,unfolded,clear,exit_seen,interlock,fault,reset=False,entry_safe=False):
         if (not healthy or fault or not interlock
                 or (self.state in ('NORMAL','APPROACH_TUNNEL','ALIGN') and not unfolded)
                 or (self.state=='PASS_TUNNEL' and not folded)
+                or (self.state=='FOLD_WHILE_MOVING' and (not aligned or not entry_safe))
                 or (self.state in ('STOP_AND_FOLD','VERIFY_FOLDED','EXIT_AND_UNFOLD','VERIFY_READY') and not stopped)):
             self.transition('SAFE_STOP',now);self.reason='health/interlock fault';return self.state
         if self.state=='SAFE_STOP':
@@ -22,7 +24,9 @@ class TunnelFSM:
         next_state=None
         if self.state=='NORMAL' and request: next_state='APPROACH_TUNNEL'
         elif self.state=='APPROACH_TUNNEL' and aligned: next_state='ALIGN'
-        elif self.state=='ALIGN' and aligned and stopped: next_state='STOP_AND_FOLD'
+        elif self.state=='ALIGN' and aligned and self.moving_fold and entry_safe: next_state='FOLD_WHILE_MOVING'
+        elif self.state=='ALIGN' and aligned and stopped and not self.moving_fold: next_state='STOP_AND_FOLD'
+        elif self.state=='FOLD_WHILE_MOVING' and folded: next_state='PASS_TUNNEL'
         elif self.state=='STOP_AND_FOLD' and stopped: next_state='VERIFY_FOLDED'
         elif self.state=='VERIFY_FOLDED' and folded and stopped: next_state='PASS_TUNNEL'
         elif self.state=='PASS_TUNNEL' and exit_seen and stopped: next_state='EXIT_AND_UNFOLD'
@@ -31,9 +35,9 @@ class TunnelFSM:
         if next_state: self.transition(next_state,now)
         return self.state
     @property
-    def motion_permitted(self): return self.state in ('NORMAL','APPROACH_TUNNEL','ALIGN','PASS_TUNNEL')
+    def motion_permitted(self): return self.state in ('NORMAL','APPROACH_TUNNEL','ALIGN','FOLD_WHILE_MOVING','PASS_TUNNEL')
     @property
-    def fold_requested(self): return self.state in ('STOP_AND_FOLD','VERIFY_FOLDED')
+    def fold_requested(self): return self.state in ('STOP_AND_FOLD','VERIFY_FOLDED','FOLD_WHILE_MOVING')
     @property
     def unfold_requested(self): return self.state in ('EXIT_AND_UNFOLD','VERIFY_READY')
 
