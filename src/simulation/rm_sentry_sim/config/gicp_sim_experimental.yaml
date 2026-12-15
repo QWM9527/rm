@@ -1,0 +1,16 @@
+small_gicp_relocalization:
+  ros__parameters:
+    use_sim_time: true
+    num_threads: 2
+    num_neighbors: 20
+    global_leaf_size: 0.15
+    registered_leaf_size: 0.10
+    max_dist_sq: 2.0
+    map_frame: sim_lio_map
+    odom_frame: sim_lio_odom
+    base_frame: sim_lio_imu
+    robot_base_frame: sim_lio_imu
+    lidar_frame: sim_lio_imu
+    input_cloud_topic: /registered_scan
+    # Simulation spawn-derived initial guess; not a measured localization.
+    init_pose: [-4.0, -2.0, 0.25, 0.0, 0.0, 0.0]

@@ -1,0 +1,2193 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="single_wheel_lifted">
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench" />
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="ground">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.6 1.6 0.04</size>
+            </box>
+          </geometry>
+          <pose>0 0 -0.02 0 0 0</pose>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.6 1.6 0.04</size>
+            </box>
+          </geometry>
+          <pose>0 0 -0.02 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+    <model name="single_wheel">
+      <self_collide>false</self_collide>
+      <link name="Chassis">
+        <pose>0.219791618 0.219791618 0.077 0 0 0</pose>
+        <inertial>
+          <mass>4.0</mass>
+          <pose>-0.219791621 -0.219791621 0.163000003 0 0 0</pose>
+          <inertia>
+            <ixx>0.006000000052154064</ixx>
+            <iyy>0.006000000052154064</iyy>
+            <izz>0.009600000455975533</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.649999976 0.419999987 0.140000001 1</ambient>
+            <diffuse>0.649999976 0.419999987 0.140000001 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_001.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.649999976 0.419999987 0.140000001 1</ambient>
+            <diffuse>0.649999976 0.419999987 0.140000001 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_002.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_3">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_003.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_4">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_004.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_5">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_005.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_6">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_006.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_7">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_007.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_8">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_008.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_9">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_009.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_10">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_010.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_11">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/Chassis_011.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.180000007 0.419999987 0.289999992 1</ambient>
+            <diffuse>0.180000007 0.419999987 0.289999992 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W1_Hub">
+        <pose>0 0 0.08 0 0 0</pose>
+        <inertial>
+          <mass>0.2800000011920929</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0003499999875202775</ixx>
+            <iyy>0.0003499999875202775</iyy>
+            <izz>0.0003499999875202775</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_001.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_002.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_3">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_003.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_4">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_004.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_5">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_005.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_6">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_006.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_7">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_007.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_8">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_008.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_9">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_009.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_10">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_010.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_11">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_011.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_12">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_012.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_13">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_013.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_14">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_014.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_15">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_015.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_16">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_016.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_17">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_017.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_18">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_018.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_19">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_019.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_20">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_020.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_21">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_021.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_22">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_022.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_23">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_023.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_24">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_024.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_25">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_025.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_26">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_026.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_27">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_027.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_28">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Hub_028.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W1_Roller_01">
+        <pose>-0.0253317612 0.0401810036 0.110292925 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_01_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_01_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_02">
+        <pose>-0.00855109497 0.0234003374 0.130528957 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_02_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_02_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_03">
+        <pose>0.0133017483 0.00154749411 0.134722402 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_03_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_03_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_04">
+        <pose>0.0332886452 -0.0184394028 0.121541871 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_04_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_04_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_05">
+        <pose>0.0450638973 -0.0302146549 0.0951720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_05_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_05_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_06">
+        <pose>0.0448889451 -0.0300397027 0.0639852766 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_06_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_06_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_07">
+        <pose>0.0328193348 -0.0179700924 0.0378830255 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_07_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_07_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_08">
+        <pose>0.0126870824 0.00216216001 0.0251526162 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_08_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_08_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_09">
+        <pose>-0.00911596429 0.0239652067 0.0298358638 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_09_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_09_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_10">
+        <pose>-0.025667492 0.0405167344 0.0504458701 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_10_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_10_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_11">
+        <pose>-0.0317125075 0.0465617499 0.0804391039 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_11_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_11_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Carrier">
+        <pose>0 0 0.08 0 0 0</pose>
+        <inertial>
+          <mass>0.5</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0010000000474974513</ixx>
+            <iyy>0.0010000000474974513</iyy>
+            <izz>0.0010000000474974513</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_1">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_001.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_2">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_002.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_3">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_003.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_4">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_004.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_5">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_005.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_6">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_006.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_7">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_007.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_8">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_008.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_9">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_009.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_10">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_010.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_11">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_011.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_12">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_012.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_13">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_013.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_14">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_014.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_15">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_015.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_16">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_016.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_17">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_017.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_18">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_018.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_19">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_019.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_20">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_020.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_21">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_021.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_22">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_022.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_23">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_023.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_24">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_024.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_25">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_025.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_26">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_026.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_27">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_027.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_28">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_028.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_29">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_029.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_30">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_030.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_31">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_031.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_32">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_032.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_33">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_033.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_34">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_034.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_35">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_035.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_36">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_036.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+        <visual name="visual_37">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Carrier_037.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W1_Roller_12">
+        <pose>-0.0448889451 0.0300397027 0.0960147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_12_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_12_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_13">
+        <pose>-0.0328193348 0.0179700924 0.122116974 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_13_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_13_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_14">
+        <pose>-0.0126870824 -0.00216216001 0.134847384 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_14_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_14_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_15">
+        <pose>0.00911596429 -0.0239652067 0.130164136 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_15_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_15_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_16">
+        <pose>0.025667492 -0.0405167344 0.10955413 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_16_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_16_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_17">
+        <pose>0.0317125075 -0.0465617499 0.0795608961 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_17_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_17_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_18">
+        <pose>0.0253317612 -0.0401810036 0.0497070747 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_18_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_18_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_19">
+        <pose>0.00855109497 -0.0234003374 0.0294710431 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_19_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_19_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_20">
+        <pose>-0.0133017483 -0.00154749411 0.0252775982 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_20_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_20_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_21">
+        <pose>-0.0332886452 0.0184394028 0.0384581293 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_21_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_21_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_22">
+        <pose>-0.0450638973 0.0302146549 0.0648279108 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_22_000.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_0">
+          <geometry>
+            <mesh>
+              <uri>../single_wheel/meshes/W1_Roller_22_000_collision.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="Anchor">
+        <pose>0.219791618 0.219791618 0.077 0 0 0</pose>
+        <inertial>
+          <mass>0.10000000149011612</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0010000000474974513</ixx>
+            <iyy>0.0010000000474974513</iyy>
+            <izz>0.0010000000474974513</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <joint name="W1_Suspension" type="prismatic">
+        <parent>Chassis</parent>
+        <child>W1_Carrier</child>
+        <pose relative_to="__model__">-3.09978573e-09 -3.09978673e-09 0.08 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">1.34358857e-07 0 1</xyz>
+          <limit>
+            <lower>-0.009050000458955765</lower>
+            <upper>0.021050000563263893</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>4000</spring_stiffness>
+            <damping>80</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="W1_Wheel" type="revolute">
+        <parent>W1_Carrier</parent>
+        <child>W1_Hub</child>
+        <pose relative_to="__model__">0 0 0.08 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.707106745 -0.707106817 -2.8912061e-16</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_01" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_01</child>
+        <pose relative_to="__model__">-0.0253317617 0.0401810035 0.110292924 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997814 -0.386997911 0.836938056</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_02" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_02</child>
+        <pose relative_to="__model__">-0.00855109468 0.0234003365 0.130528958 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517083 -0.645517012 0.408185599</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_03" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_03</child>
+        <pose relative_to="__model__">0.0133017479 0.00154749409 0.134722402 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089032 -0.699089154 -0.150162846</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_04" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_04</child>
+        <pose relative_to="__model__">0.0332886465 -0.0184394028 0.121541871 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705351 -0.530705263 -0.660835648</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_05" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_05</child>
+        <pose relative_to="__model__">0.045063898 -0.0302146543 0.0951720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826294 -0.193826321 -0.961697835</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_06" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_06</child>
+        <pose relative_to="__model__">0.0448889434 -0.0300397035 0.0639852769 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591119 -0.204591152 0.957227734</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_07" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_07</child>
+        <pose relative_to="__model__">0.0328193344 -0.0179700926 0.0378830265 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.538052378 -0.538052359 0.648844586</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_08" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_08</child>
+        <pose relative_to="__model__">0.0126870824 0.00216216012 0.025152618 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.700685687 -0.700685839 0.13445789</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_09" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_09</child>
+        <pose relative_to="__model__">-0.00911596417 0.023965206 0.029835863 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856524 -0.640856276 -0.422618208</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_10" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_10</child>
+        <pose relative_to="__model__">-0.0256674923 0.0405167341 0.0504458695 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.37755972 -0.377559613 -0.845516054</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_11" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_11</child>
+        <pose relative_to="__model__">-0.031712506 0.0465617515 0.0804391039 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560963271 -0.00560964149 0.999968531</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_12" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_12</child>
+        <pose relative_to="__model__">-0.0448889434 0.0300397035 0.0960147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591119 -0.204591152 0.957227734</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_13" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_13</child>
+        <pose relative_to="__model__">-0.0328193344 0.0179700926 0.122116974 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.538052378 -0.538052359 0.648844586</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_14" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_14</child>
+        <pose relative_to="__model__">-0.0126870824 -0.00216216012 0.134847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.700685687 -0.700685839 0.13445789</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_15" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_15</child>
+        <pose relative_to="__model__">0.00911596417 -0.023965206 0.130164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856524 -0.640856276 -0.422618208</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_16" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_16</child>
+        <pose relative_to="__model__">0.0256674923 -0.0405167341 0.109554131 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.37755972 -0.377559613 -0.845516054</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_17" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_17</child>
+        <pose relative_to="__model__">0.031712506 -0.0465617515 0.0795608961 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560963271 -0.00560964149 0.999968531</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_18" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_18</child>
+        <pose relative_to="__model__">0.0253317617 -0.0401810035 0.0497070755 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997814 -0.386997911 0.836938056</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_19" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_19</child>
+        <pose relative_to="__model__">0.00855109468 -0.0234003365 0.0294710416 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517083 -0.645517012 0.408185599</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_20" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_20</child>
+        <pose relative_to="__model__">-0.0133017479 -0.00154749409 0.0252775978 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089032 -0.699089154 -0.150162846</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_21" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_21</child>
+        <pose relative_to="__model__">-0.0332886465 0.0184394028 0.0384581293 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705351 -0.530705263 -0.660835648</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_22" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_22</child>
+        <pose relative_to="__model__">-0.045063898 0.0302146543 0.0648279105 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826294 -0.193826321 -0.961697835</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="FixtureWorld" type="fixed">
+        <parent>world</parent>
+        <child>Anchor</child>
+        <pose relative_to="__model__">0.219791621 0.219791621 0.0769999996 0 0 0</pose>
+      </joint>
+      <joint name="FixtureLift" type="prismatic">
+        <parent>Anchor</parent>
+        <child>Chassis</child>
+        <pose relative_to="__model__">0.219791618 0.219791618 0.077 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">1.34358857e-07 0 1</xyz>
+          <limit>
+            <lower>0.04</lower>
+            <upper>0.04</upper>
+          </limit>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>W1_Wheel</joint_name>
+        <use_force_commands>true</use_force_commands>
+        <p_gain>1.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <cmd_min>-0.3</cmd_min>
+        <cmd_max>0.3</cmd_max>
+      </plugin>
+    </model>
+  </world>
+</sdf>

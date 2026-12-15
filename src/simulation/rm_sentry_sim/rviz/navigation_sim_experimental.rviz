@@ -1,0 +1,85 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/MarkerArray
+      Name: 3D overhead candidates (unverified)
+      Enabled: true
+      Topic:
+        Value: /sim/tunnel_candidates_markers
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+      Alpha: 0.3
+    - Class: rviz_default_plugins/MarkerArray
+      Name: 2D planning map (preview)
+      Enabled: true
+      Topic:
+        Value: /sim/map_2d_markers
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Saved 3D point cloud (floor hidden)
+      Enabled: true
+      Topic:
+        Value: /sim/prior_map_display
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Style: Flat Squares
+      Size (m): 0.025
+      Color Transformer: AxisColor
+      Axis: Z
+      Autocompute Bounds: true
+      Use rainbow: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: 3D terrain obstacles
+      Enabled: true
+      Topic:
+        Value: /terrain_map_ext
+        Reliability Policy: Reliable
+      Style: Flat Squares
+      Size (m): 0.05
+      Color Transformer: AxisColor
+      Axis: Z
+      Autocompute Bounds: true
+      Use rainbow: true
+    - Class: rviz_default_plugins/Path
+      Name: Planned path
+      Enabled: true
+      Topic:
+        Value: /plan
+        Reliability Policy: Reliable
+      Color: 255; 196; 30
+      Line Style: Lines
+    - Class: rviz_default_plugins/TF
+      Name: Localization frames
+      Enabled: true
+      Show Axes: true
+      Show Names: false
+      Marker Scale: 0.4
+  Global Options:
+    Fixed Frame: sim_lio_map
+    Background Color: 36; 38; 42
+    Frame Rate: 20
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 16
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Pitch: 0.8
+      Yaw: 0.8
+Window Geometry:
+  Width: 1200
+  Height: 800

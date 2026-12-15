@@ -1,0 +1,131 @@
+{
+  "source": "35_vehicle_assembly/vehicle_assembly.usda",
+  "scene_sha256": "36dc8347c14763d21948a11a715a21a463b446960035dc894a487d219e69ed56",
+  "gimbal_to_chassis_matrix": [
+    [
+      -0.16562969500042257,
+      0.986188016624653,
+      -1.6265705073177095e-16,
+      0.09937337579871493
+    ],
+    [
+      -0.9861880166246533,
+      -0.16562969500042257,
+      3.4303159617792105e-17,
+      -0.037421636976434844
+    ],
+    [
+      6.888527245057824e-18,
+      2.275823462542542e-18,
+      1.0,
+      0.004699999999998497
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "visible_chassis_meshes": 933,
+  "hidden_chassis_meshes": 1,
+  "scope": "visual-only stage 35 chassis and fixed mount; mass and collision are unchanged",
+  "groups": [
+    {
+      "material": "Chassis",
+      "file": "chassis_chassis.obj",
+      "color": [
+        0.3799999952316284,
+        0.4300000071525574,
+        0.47999998927116394
+      ],
+      "source_meshes": 839,
+      "vertices": 1034484,
+      "triangles": 1116286
+    },
+    {
+      "material": "Fixed",
+      "file": "chassis_fixed.obj",
+      "color": [
+        0.18000000715255737,
+        0.41999998688697815,
+        0.28999999165534973
+      ],
+      "source_meshes": 42,
+      "vertices": 49240,
+      "triangles": 45644
+    },
+    {
+      "material": "Spring",
+      "file": "chassis_spring.obj",
+      "color": [
+        0.6499999761581421,
+        0.41999998688697815,
+        0.14000000059604645
+      ],
+      "source_meshes": 8,
+      "vertices": 41392,
+      "triangles": 78520
+    },
+    {
+      "material": "Base",
+      "file": "chassis_base.obj",
+      "color": [
+        0.20000000298023224,
+        0.25,
+        0.30000001192092896
+      ],
+      "source_meshes": 40,
+      "vertices": 210342,
+      "triangles": 70114
+    },
+    {
+      "material": "TPU",
+      "file": "chassis_tpu.obj",
+      "color": [
+        0.6499999761581421,
+        0.2199999988079071,
+        0.18000000715255737
+      ],
+      "source_meshes": 1,
+      "vertices": 4296,
+      "triangles": 1432
+    },
+    {
+      "material": "MountMetal",
+      "file": "chassis_mountmetal.obj",
+      "color": [
+        0.550000011920929,
+        0.5799999833106995,
+        0.6100000143051147
+      ],
+      "source_meshes": 1,
+      "vertices": 2703954,
+      "triangles": 901318
+    },
+    {
+      "material": "MountPanels",
+      "file": "chassis_mountpanels.obj",
+      "color": [
+        0.18000000715255737,
+        0.23000000417232513,
+        0.25
+      ],
+      "source_meshes": 1,
+      "vertices": 483936,
+      "triangles": 161312
+    },
+    {
+      "material": "MountElectronics",
+      "file": "chassis_mountelectronics.obj",
+      "color": [
+        0.10000000149011612,
+        0.30000001192092896,
+        0.18000000715255737
+      ],
+      "source_meshes": 1,
+      "vertices": 24,
+      "triangles": 36
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "isolated stage-35 gimbal skeleton bench, no contact geometry and no integration into vehicle",
+  "input": "stage35 vehicle_assembly.usda and mass_readback_after_merge.json; 10 bodies and 12 source joints",
+  "source_max_anchor_difference_m": 3.4832726860406095e-07,
+  "closed_dart": {
+    "result": "failed: DART refused ArmBase, ArmUWB, GasSlide because their child links already have a parent",
+    "usable": false
+  },
+  "tree_dart": {
+    "result": "loads the open tree, but DART reports no support for mimic constraints",
+    "usable": false
+  },
+  "tree_bullet_featherstone": {
+    "removed_joints": ["ArmBase", "ArmUWB", "GasSlide"],
+    "mimics": "FoldDrive drives three relative joints; 1:1 yaw mimic",
+    "zero_gravity": {
+      "fold_command_rad": [0.1, 0.2],
+      "fold_max_rad": 0.230089,
+      "fold_final_rad": 0.199998,
+      "max_joint_mimic_error_rad": 9.685754776000977e-08,
+      "note": "diagnostic position controller cap 3 N m; not source motor specification"
+    },
+    "gravity_9_81": {
+      "fold_command_rad": [0.1, 0.2],
+      "fold_final_rad": 0.5235989,
+      "arm_base_max_anchor_error_mm": 0.0051736,
+      "arm_uwb_max_anchor_error_mm": 0.0112021,
+      "note": "joint remained at upper limit despite diagnostic 3 N m command cap; gas slide closure absent"
+    },
+    "usable_for_vehicle": false
+  },
+  "important_limits": ["stage-35 inertias and masses are provisional", "gas slide closure missing", "no gear flexibility or slip", "no robot or self collision", "no calibrated drive or holding force", "no vehicle dynamics validated"]
+}

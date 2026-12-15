@@ -1,0 +1,4271 @@
+{
+  "format": "rm_single_wheel_neutral_v1",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "inertia": "kg*m^2",
+    "angle": "rad",
+    "quaternion": "w,x,y,z"
+  },
+  "coordinates": {
+    "world": "right-handed, Z up; original bench world orientation retained",
+    "matrices": "4x4 column-vector convention: p_world = world_from_body @ p_body",
+    "mesh_vertices": "body-local; no additional scale; OBJ units are metres",
+    "joint_positive_axis": "axis X/Y/Z rotated by localRot0, then by parent body world rotation",
+    "joint_positions": "authored initial pose (q=0), not settled/compressed state"
+  },
+  "source_sha256": "ee166e5d5a47ad9791c8c6d010e811c36f1e36c621fca06bc3a8b311e358f3fd",
+  "bodies": [
+    {
+      "name": "Chassis",
+      "source_path": "/World/Bench/Chassis",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.2197916178699866
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.2197916178699856
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.07699999999999899
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 4.0,
+      "center_of_mass_body_m": [
+        -0.21979162096977234,
+        -0.21979162096977234,
+        0.16300000250339508
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.009600000455975533
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/Chassis_000.obj",
+          "source_path": "/World/Bench/Chassis/Springs/W1_069/Mesh_000",
+          "vertices": 5174,
+          "faces": 9815,
+          "diffuse_color_linear_rgb": [
+            0.6499999761581421,
+            0.41999998688697815,
+            0.14000000059604645
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": true
+        },
+        {
+          "file": "meshes/Chassis_001.obj",
+          "source_path": "/World/Bench/Chassis/Springs/W1_081/Mesh_000",
+          "vertices": 5174,
+          "faces": 9815,
+          "diffuse_color_linear_rgb": [
+            0.6499999761581421,
+            0.41999998688697815,
+            0.14000000059604645
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": true
+        },
+        {
+          "file": "meshes/Chassis_002.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_063/Mesh_000",
+          "vertices": 2038,
+          "faces": 1790,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_003.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_065/Mesh_000",
+          "vertices": 1398,
+          "faces": 1406,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_004.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_067/Mesh_000",
+          "vertices": 2038,
+          "faces": 1790,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_005.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_068/Mesh_000",
+          "vertices": 1398,
+          "faces": 1406,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_006.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_084/Mesh_000",
+          "vertices": 436,
+          "faces": 420,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_007.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_085/Mesh_000",
+          "vertices": 436,
+          "faces": 420,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_008.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_086/Mesh_000",
+          "vertices": 436,
+          "faces": 420,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_009.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_087/Mesh_000",
+          "vertices": 436,
+          "faces": 420,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_010.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_172/Mesh_000",
+          "vertices": 522,
+          "faces": 518,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/Chassis_011.obj",
+          "source_path": "/World/Bench/Chassis/Fixed/Part_173/Mesh_000",
+          "vertices": 522,
+          "faces": 518,
+          "diffuse_color_linear_rgb": [
+            0.18000000715255737,
+            0.41999998688697815,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Hub",
+      "source_path": "/World/Bench/W1_Hub",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.2800000011920929,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.0003499999875202775,
+        0.0003499999875202775,
+        0.0003499999875202775
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Hub_000.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_000/Mesh_000",
+          "vertices": 3844,
+          "faces": 3848,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_001.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_001/Mesh_000",
+          "vertices": 2676,
+          "faces": 2768,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_002.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_002/Mesh_000",
+          "vertices": 2676,
+          "faces": 2768,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_003.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_003/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_004.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_005/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_005.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_006/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_006.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_007/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_007.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_008/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_008.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_009/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_009.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_010/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_010.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_011/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_011.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_012/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_012.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_013/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_013.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_014/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_014.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_026/Mesh_000",
+          "vertices": 2686,
+          "faces": 2768,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_015.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_027/Mesh_000",
+          "vertices": 3866,
+          "faces": 3848,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_016.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_028/Mesh_000",
+          "vertices": 2686,
+          "faces": 2768,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_017.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_029/Mesh_000",
+          "vertices": 1280,
+          "faces": 1328,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_018.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_031/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_019.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_032/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_020.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_033/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_021.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_034/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_022.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_035/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_023.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_036/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_024.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_037/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_025.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_038/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_026.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_039/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_027.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_040/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Hub_028.obj",
+          "source_path": "/World/Bench/W1_Hub/CAD/W1_Part_041/Mesh_000",
+          "vertices": 128,
+          "faces": 124,
+          "diffuse_color_linear_rgb": [
+            0.2199999988079071,
+            0.25,
+            0.28999999165534973
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_01",
+      "source_path": "/World/Bench/W1_Roller_01",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.025331761227155747
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.04018100363207311
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.1102929252507856
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_01_000.obj",
+          "source_path": "/World/Bench/W1_Roller_01/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_02",
+      "source_path": "/World/Bench/W1_Roller_02",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.008551094967941764
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.02340033737285921
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.1305289569028058
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_02_000.obj",
+          "source_path": "/World/Bench/W1_Roller_02/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_03",
+      "source_path": "/World/Bench/W1_Roller_03",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.013301748296357996
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0015474941085593386
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.13472240175873407
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_03_000.obj",
+          "source_path": "/World/Bench/W1_Roller_03/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_04",
+      "source_path": "/World/Bench/W1_Roller_04",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.033288645234140435
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.01843940282922299
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.12154187070627871
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_04_000.obj",
+          "source_path": "/World/Bench/W1_Roller_04/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_05",
+      "source_path": "/World/Bench/W1_Roller_05",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.04506389728832508
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.03021465488340755
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.09517208922541212
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_05_000.obj",
+          "source_path": "/World/Bench/W1_Roller_05/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_06",
+      "source_path": "/World/Bench/W1_Roller_06",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.04488894513166339
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.030039702726745804
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.06398527661633692
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_06_000.obj",
+          "source_path": "/World/Bench/W1_Roller_06/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_07",
+      "source_path": "/World/Bench/W1_Roller_07",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0328193348377428
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.017970092432825185
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.03788302552694656
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_07_000.obj",
+          "source_path": "/World/Bench/W1_Roller_07/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_08",
+      "source_path": "/World/Bench/W1_Roller_08",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.012687082395091587
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.002162160009825609
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.025152616248429356
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_08_000.obj",
+          "source_path": "/World/Bench/W1_Roller_08/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_09",
+      "source_path": "/World/Bench/W1_Roller_09",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.00911596429344616
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.023965206698363772
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.02983586377794086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_09_000.obj",
+          "source_path": "/World/Bench/W1_Roller_09/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_10",
+      "source_path": "/World/Bench/W1_Roller_10",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.025667491957226785
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.04051673436214415
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.050445870115106956
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_10_000.obj",
+          "source_path": "/World/Bench/W1_Roller_10/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_11",
+      "source_path": "/World/Bench/W1_Roller_11",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.03171250751050561
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.04656174991542289
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.08043910387122348
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_11_000.obj",
+          "source_path": "/World/Bench/W1_Roller_11/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Carrier",
+      "source_path": "/World/Bench/W1_Carrier",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.5,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Carrier_000.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_000",
+          "vertices": 256,
+          "faces": 252,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_001.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_001",
+          "vertices": 1251,
+          "faces": 1620,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_002.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_002",
+          "vertices": 1250,
+          "faces": 1620,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_003.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_003",
+          "vertices": 1250,
+          "faces": 1620,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_004.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_004",
+          "vertices": 1250,
+          "faces": 1620,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_005.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_005",
+          "vertices": 512,
+          "faces": 512,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_006.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_006",
+          "vertices": 512,
+          "faces": 512,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_007.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_007",
+          "vertices": 512,
+          "faces": 512,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_008.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_008",
+          "vertices": 512,
+          "faces": 512,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_009.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_009",
+          "vertices": 512,
+          "faces": 512,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_010.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_010",
+          "vertices": 512,
+          "faces": 512,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_011.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_011",
+          "vertices": 256,
+          "faces": 252,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_012.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_012",
+          "vertices": 23621,
+          "faces": 21877,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_013.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_013",
+          "vertices": 256,
+          "faces": 252,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_014.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_014",
+          "vertices": 2744,
+          "faces": 2266,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_015.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_015",
+          "vertices": 1133,
+          "faces": 1100,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_016.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_016",
+          "vertices": 272,
+          "faces": 268,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_017.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_017",
+          "vertices": 273,
+          "faces": 268,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_018.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_018",
+          "vertices": 272,
+          "faces": 268,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_019.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_025/Mesh_019",
+          "vertices": 7239,
+          "faces": 8048,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_020.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_055/Mesh_000",
+          "vertices": 1416,
+          "faces": 1438,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_021.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_056/Mesh_000",
+          "vertices": 1136,
+          "faces": 1160,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_022.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_057/Mesh_000",
+          "vertices": 1140,
+          "faces": 1150,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_023.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_058/Mesh_000",
+          "vertices": 1140,
+          "faces": 1150,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_024.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_064/Mesh_000",
+          "vertices": 358,
+          "faces": 322,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_025.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_064/Mesh_001",
+          "vertices": 358,
+          "faces": 322,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_026.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_064/Mesh_002",
+          "vertices": 378,
+          "faces": 334,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_027.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_064/Mesh_003",
+          "vertices": 378,
+          "faces": 334,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_028.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_064/Mesh_004",
+          "vertices": 932,
+          "faces": 760,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_029.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_066/Mesh_000",
+          "vertices": 358,
+          "faces": 322,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_030.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_066/Mesh_001",
+          "vertices": 358,
+          "faces": 322,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_031.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_066/Mesh_002",
+          "vertices": 378,
+          "faces": 334,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_032.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_066/Mesh_003",
+          "vertices": 378,
+          "faces": 334,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_033.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/W1_Part_066/Mesh_004",
+          "vertices": 932,
+          "faces": 760,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_034.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/Spring_069_2/Mesh_000",
+          "vertices": 2367,
+          "faces": 2660,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_035.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/Spring_069_3/Mesh_000",
+          "vertices": 1434,
+          "faces": 1648,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_036.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/Spring_081_2/Mesh_000",
+          "vertices": 2367,
+          "faces": 2660,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        },
+        {
+          "file": "meshes/W1_Carrier_037.obj",
+          "source_path": "/World/Bench/W1_Carrier/CAD/Spring_081_3/Mesh_000",
+          "vertices": 1434,
+          "faces": 1648,
+          "diffuse_color_linear_rgb": [
+            0.12999999523162842,
+            0.36000001430511475,
+            0.6000000238418579
+          ],
+          "collision_enabled": false,
+          "collision_approximation": null,
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_12",
+      "source_path": "/World/Bench/W1_Roller_12",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.044888945131663666
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.030039702726746026
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.09601472338366272
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_12_000.obj",
+          "source_path": "/World/Bench/W1_Roller_12/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_13",
+      "source_path": "/World/Bench/W1_Roller_13",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.03281933483774305
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.01797009243282549
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.12211697447305328
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_13_000.obj",
+          "source_path": "/World/Bench/W1_Roller_13/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_14",
+      "source_path": "/World/Bench/W1_Roller_14",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.012687082395092003
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.002162160009825387
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.13484738375157074
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_14_000.obj",
+          "source_path": "/World/Bench/W1_Roller_14/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_15",
+      "source_path": "/World/Bench/W1_Roller_15",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.009115964293445994
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.023965206698363606
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.13016413622205936
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_15_000.obj",
+          "source_path": "/World/Bench/W1_Roller_15/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_16",
+      "source_path": "/World/Bench/W1_Roller_16",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.025667491957226785
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.04051673436214423
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.10955412988489342
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_16_000.obj",
+          "source_path": "/World/Bench/W1_Roller_16/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_17",
+      "source_path": "/World/Bench/W1_Roller_17",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.03171250751050578
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.04656174991542314
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0795608961287769
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_17_000.obj",
+          "source_path": "/World/Bench/W1_Roller_17/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_18",
+      "source_path": "/World/Bench/W1_Roller_18",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.02533176122715572
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.04018100363207314
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.04970707474921404
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_18_000.obj",
+          "source_path": "/World/Bench/W1_Roller_18/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_19",
+      "source_path": "/World/Bench/W1_Roller_19",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.008551094967941514
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.023400337372859015
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.02947104309719399
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_19_000.obj",
+          "source_path": "/World/Bench/W1_Roller_19/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_20",
+      "source_path": "/World/Bench/W1_Roller_20",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.013301748296358301
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0015474941085591443
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.025277598241265867
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_20_000.obj",
+          "source_path": "/World/Bench/W1_Roller_20/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_21",
+      "source_path": "/World/Bench/W1_Roller_21",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.03328864523414063
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.018439402829223267
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.038458129293721444
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_21_000.obj",
+          "source_path": "/World/Bench/W1_Roller_21/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "W1_Roller_22",
+      "source_path": "/World/Bench/W1_Roller_22",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.0450638972883253
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.030214654883407688
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.06482791077458824
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.009999999776482582,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        3.000000106112566e-07,
+        3.000000106112566e-07,
+        3.000000106112566e-07
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": [
+        {
+          "file": "meshes/W1_Roller_22_000.obj",
+          "source_path": "/World/Bench/W1_Roller_22/CAD/Mesh_000",
+          "vertices": 2304,
+          "faces": 3708,
+          "diffuse_color_linear_rgb": [
+            0.05999999865889549,
+            0.06499999761581421,
+            0.07000000029802322
+          ],
+          "collision_enabled": true,
+          "collision_approximation": "convexHull",
+          "spring_visual_only": false
+        }
+      ]
+    },
+    {
+      "name": "Anchor",
+      "source_path": "/World/Bench/Anchor",
+      "world_from_body": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.2197916178699866
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.2197916178699856
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.07699999999999899
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mass_kg": 0.10000000149011612,
+      "center_of_mass_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diagonal_inertia_kg_m2": [
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513
+      ],
+      "principal_axes_body_wxyz": null,
+      "principal_axes_authored": false,
+      "principal_axes_source_raw_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_note": "about COM; provisional simulation values. Null principal axes means USD automatic sentinel, not a valid quaternion. Body-aligned axes for Gazebo are a migration assumption; isotropic tensors are unaffected.",
+      "meshes": []
+    }
+  ],
+  "joints": [
+    {
+      "name": "W1_Suspension",
+      "type": "PhysicsPrismaticJoint",
+      "parent": "/World/Bench/Chassis",
+      "child": "/World/Bench/W1_Carrier",
+      "parent_anchor_body_m": [
+        -0.21979162096977234,
+        -0.21979162096977234,
+        0.003000000026077032
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7071067690849304,
+        0.0,
+        -0.7071067690849304,
+        0.0
+      ],
+      "child_frame_body_wxyz": [
+        0.7071067690849304,
+        0.0,
+        -0.7071067690849304,
+        0.0
+      ],
+      "anchor_world_m": [
+        -3.099785733651217e-09,
+        -3.099786732851939e-09,
+        0.08000000002607602
+      ],
+      "axis_world": [
+        1.3435885659607297e-07,
+        0.0,
+        0.9999999999999911
+      ],
+      "anchor_closure_error_m": 4.383837285112325e-09,
+      "source_raw_attributes": {
+        "drive:linear:physics:damping": 80.0,
+        "drive:linear:physics:maxForce": 1000.0,
+        "drive:linear:physics:stiffness": 4000.0,
+        "drive:linear:physics:targetPosition": 0.0,
+        "drive:linear:physics:targetVelocity": 0.0,
+        "drive:linear:physics:type": "force",
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -0.009050000458955765,
+        "physics:upperLimit": 0.021050000563263893,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_Wheel",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Carrier",
+      "child": "/World/Bench/W1_Hub",
+      "parent_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.3826834261417389,
+        0.0,
+        3.777542481023157e-16,
+        -0.9238795042037964
+      ],
+      "child_frame_body_wxyz": [
+        0.3826834261417389,
+        0.0,
+        3.777542481023157e-16,
+        -0.9238795042037964
+      ],
+      "anchor_world_m": [
+        0.0,
+        0.0,
+        0.08
+      ],
+      "axis_world": [
+        -0.7071067450934194,
+        -0.707106817279674,
+        -2.891206097311727e-16
+      ],
+      "anchor_closure_error_m": 0.0,
+      "source_raw_attributes": {
+        "drive:angular:physics:damping": 2.0,
+        "drive:angular:physics:maxForce": 0.30000001192092896,
+        "drive:angular:physics:stiffness": 0.0,
+        "drive:angular:physics:targetPosition": 0.0,
+        "drive:angular:physics:targetVelocity": 0.0,
+        "drive:angular:physics:type": "force",
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_01",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_01",
+      "parent_anchor_body_m": [
+        -0.025331761687994003,
+        0.040181003510951996,
+        0.030292924493551254
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.8327658176422119,
+        0.0,
+        -0.5025050044059753,
+        -0.2323569655418396
+      ],
+      "child_frame_body_wxyz": [
+        0.8327658176422119,
+        0.0,
+        -0.5025050044059753,
+        -0.2323569655418396
+      ],
+      "anchor_world_m": [
+        -0.025331761687994003,
+        0.040181003510951996,
+        0.11029292449355126
+      ],
+      "axis_world": [
+        0.3869978140666035,
+        -0.38699791092881647,
+        0.8369380555599096
+      ],
+      "anchor_closure_error_m": 8.946765199793769e-10,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_02",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_02",
+      "parent_anchor_body_m": [
+        -0.008551094681024551,
+        0.023400336503982544,
+        0.050528958439826965
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.9070603847503662,
+        0.0,
+        -0.2250046581029892,
+        -0.3558291494846344
+      ],
+      "child_frame_body_wxyz": [
+        0.9070603847503662,
+        0.0,
+        -0.2250046581029892,
+        -0.3558291494846344
+      ],
+      "anchor_world_m": [
+        -0.008551094681024551,
+        0.023400336503982544,
+        0.13052895843982698
+      ],
+      "axis_world": [
+        0.6455170831669648,
+        -0.6455170115507042,
+        0.408185598886416
+      ],
+      "anchor_closure_error_m": 1.788771154815125e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_03",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_03",
+      "parent_anchor_body_m": [
+        0.013301747851073742,
+        0.0015474940882995725,
+        0.05472240224480629
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.9217073917388916,
+        0.0,
+        0.08145906031131744,
+        -0.3792359232902527
+      ],
+      "child_frame_body_wxyz": [
+        0.9217073917388916,
+        0.0,
+        0.08145906031131744,
+        -0.3792359232902527
+      ],
+      "anchor_world_m": [
+        0.013301747851073742,
+        0.0015474940882995725,
+        0.1347224022448063
+      ],
+      "axis_world": [
+        0.6990890319722213,
+        -0.699089153868329,
+        -0.15016284600328572
+      ],
+      "anchor_closure_error_m": 6.595109896540475e-10,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_04",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_04",
+      "parent_anchor_body_m": [
+        0.03328864648938179,
+        -0.01843940280377865,
+        0.041541870683431625
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.8748443722724915,
+        0.0,
+        0.37768757343292236,
+        -0.30331411957740784
+      ],
+      "child_frame_body_wxyz": [
+        0.8748443722724915,
+        0.0,
+        0.37768757343292236,
+        -0.30331411957740784
+      ],
+      "anchor_world_m": [
+        0.03328864648938179,
+        -0.01843940280377865,
+        0.12154187068343163
+      ],
+      "axis_world": [
+        0.5307053513936993,
+        -0.5307052626850585,
+        -0.6608356483729321
+      ],
+      "anchor_closure_error_m": 1.255707077252757e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_05",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_05",
+      "parent_anchor_body_m": [
+        0.04506389796733856,
+        -0.03021465428173542,
+        0.015172089450061321
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7726015448570251,
+        0.0,
+        0.6223763227462769,
+        -0.1254374384880066
+      ],
+      "child_frame_body_wxyz": [
+        0.7726015448570251,
+        0.0,
+        0.6223763227462769,
+        -0.1254374384880066
+      ],
+      "anchor_world_m": [
+        0.04506389796733856,
+        -0.03021465428173542,
+        0.09517208945006132
+      ],
+      "axis_world": [
+        0.19382629423092385,
+        -0.19382632107459138,
+        -0.9616978345215285
+      ],
+      "anchor_closure_error_m": 9.346314388169401e-10,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_06",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_06",
+      "parent_anchor_body_m": [
+        0.0448889434337616,
+        -0.030039703473448753,
+        -0.016014723107218742
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7760770320892334,
+        0.0,
+        -0.6167092323303223,
+        -0.13181111216545105
+      ],
+      "child_frame_body_wxyz": [
+        0.7760770320892334,
+        0.0,
+        -0.6167092323303223,
+        -0.13181111216545105
+      ],
+      "anchor_world_m": [
+        0.0448889434337616,
+        -0.030039703473448753,
+        0.06398527689278126
+      ],
+      "axis_world": [
+        0.204591119472866,
+        -0.2045911518392178,
+        0.9572277338345049
+      ],
+      "anchor_closure_error_m": 1.875328574107548e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_07",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_07",
+      "parent_anchor_body_m": [
+        0.03281933441758156,
+        -0.017970092594623566,
+        -0.04211697354912758
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.8769413828849792,
+        0.0,
+        -0.36994752287864685,
+        -0.30677783489227295
+      ],
+      "child_frame_body_wxyz": [
+        0.8769413828849792,
+        0.0,
+        -0.36994752287864685,
+        -0.30677783489227295
+      ],
+      "anchor_world_m": [
+        0.03281933441758156,
+        -0.017970092594623566,
+        0.03788302645087242
+      ],
+      "axis_world": [
+        0.5380523780324397,
+        -0.5380523590735486,
+        0.648844586468151
+      ],
+      "anchor_closure_error_m": 1.0277904403470636e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_08",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_08",
+      "parent_anchor_body_m": [
+        0.012687082402408123,
+        0.0021621601190418005,
+        -0.05484738200902939
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.92214035987854,
+        0.0,
+        -0.07290531694889069,
+        -0.37992358207702637
+      ],
+      "child_frame_body_wxyz": [
+        0.92214035987854,
+        0.0,
+        -0.07290531694889069,
+        -0.37992358207702637
+      ],
+      "anchor_world_m": [
+        0.012687082402408123,
+        0.0021621601190418005,
+        0.025152617990970613
+      ],
+      "axis_world": [
+        0.7006856866338468,
+        -0.7006858385951253,
+        0.1344578898343301
+      ],
+      "anchor_closure_error_m": 1.7459758706783704e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_09",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_09",
+      "parent_anchor_body_m": [
+        -0.00911596417427063,
+        0.023965205997228622,
+        -0.05016413703560829
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.9057748913764954,
+        0.0,
+        0.23329100012779236,
+        -0.35376137495040894
+      ],
+      "child_frame_body_wxyz": [
+        0.9057748913764954,
+        0.0,
+        0.23329100012779236,
+        -0.35376137495040894
+      ],
+      "anchor_world_m": [
+        -0.00911596417427063,
+        0.023965205997228622,
+        0.02983586296439171
+      ],
+      "axis_world": [
+        0.6408565236497736,
+        -0.6408562756981173,
+        -0.42261820830847546
+      ],
+      "anchor_closure_error_m": 1.080581106499827e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_10",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_10",
+      "parent_anchor_body_m": [
+        -0.025667492300271988,
+        0.04051673412322998,
+        -0.029554130509495735
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.8299276232719421,
+        0.0,
+        0.5093914866447449,
+        -0.2274654060602188
+      ],
+      "child_frame_body_wxyz": [
+        0.8299276232719421,
+        0.0,
+        0.5093914866447449,
+        -0.2274654060602188
+      ],
+      "anchor_world_m": [
+        -0.025667492300271988,
+        0.04051673412322998,
+        0.050445869490504266
+      ],
+      "axis_world": [
+        0.37755971973962943,
+        -0.3775596127839667,
+        -0.8455160535581531
+      ],
+      "anchor_closure_error_m": 7.51590652877911e-10,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_11",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_11",
+      "parent_anchor_body_m": [
+        -0.03171250596642494,
+        0.04656175151467323,
+        0.000439103867392987
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7090873122215271,
+        0.0,
+        -0.7051095962524414,
+        -0.003955536521971226
+      ],
+      "child_frame_body_wxyz": [
+        0.7090873122215271,
+        0.0,
+        -0.7051095962524414,
+        -0.003955536521971226
+      ],
+      "anchor_world_m": [
+        -0.03171250596642494,
+        0.04656175151467323,
+        0.08043910386739299
+      ],
+      "axis_world": [
+        0.0056096327070989105,
+        -0.005609641491336405,
+        0.9999685314764812
+      ],
+      "anchor_closure_error_m": 2.223016294386577e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_12",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_12",
+      "parent_anchor_body_m": [
+        -0.0448889434337616,
+        0.030039703473448753,
+        0.016014723107218742
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7760770320892334,
+        0.0,
+        -0.6167092323303223,
+        -0.13181111216545105
+      ],
+      "child_frame_body_wxyz": [
+        0.7760770320892334,
+        0.0,
+        -0.6167092323303223,
+        -0.13181111216545105
+      ],
+      "anchor_world_m": [
+        -0.0448889434337616,
+        0.030039703473448753,
+        0.09601472310721874
+      ],
+      "axis_world": [
+        0.204591119472866,
+        -0.2045911518392178,
+        0.9572277338345049
+      ],
+      "anchor_closure_error_m": 1.875328683802375e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_13",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_13",
+      "parent_anchor_body_m": [
+        -0.03281933441758156,
+        0.017970092594623566,
+        0.04211697354912758
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.8769413828849792,
+        0.0,
+        -0.36994752287864685,
+        -0.30677783489227295
+      ],
+      "child_frame_body_wxyz": [
+        0.8769413828849792,
+        0.0,
+        -0.36994752287864685,
+        -0.30677783489227295
+      ],
+      "anchor_world_m": [
+        -0.03281933441758156,
+        0.017970092594623566,
+        0.12211697354912758
+      ],
+      "axis_world": [
+        0.5380523780324397,
+        -0.5380523590735486,
+        0.648844586468151
+      ],
+      "anchor_closure_error_m": 1.0277903446981841e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_14",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_14",
+      "parent_anchor_body_m": [
+        -0.012687082402408123,
+        -0.0021621601190418005,
+        0.05484738200902939
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.92214035987854,
+        0.0,
+        -0.07290531694889069,
+        -0.37992358207702637
+      ],
+      "child_frame_body_wxyz": [
+        0.92214035987854,
+        0.0,
+        -0.07290531694889069,
+        -0.37992358207702637
+      ],
+      "anchor_world_m": [
+        -0.012687082402408123,
+        -0.0021621601190418005,
+        0.1348473820090294
+      ],
+      "axis_world": [
+        0.7006856866338468,
+        -0.7006858385951253,
+        0.1344578898343301
+      ],
+      "anchor_closure_error_m": 1.7459759590010425e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_15",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_15",
+      "parent_anchor_body_m": [
+        0.00911596417427063,
+        -0.023965205997228622,
+        0.05016413703560829
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.9057748913764954,
+        0.0,
+        0.23329100012779236,
+        -0.35376137495040894
+      ],
+      "child_frame_body_wxyz": [
+        0.9057748913764954,
+        0.0,
+        0.23329100012779236,
+        -0.35376137495040894
+      ],
+      "anchor_world_m": [
+        0.00911596417427063,
+        -0.023965205997228622,
+        0.1301641370356083
+      ],
+      "axis_world": [
+        0.6408565236497736,
+        -0.6408562756981173,
+        -0.42261820830847546
+      ],
+      "anchor_closure_error_m": 1.0805808285771743e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_16",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_16",
+      "parent_anchor_body_m": [
+        0.025667492300271988,
+        -0.04051673412322998,
+        0.029554130509495735
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.8299276232719421,
+        0.0,
+        0.5093914866447449,
+        -0.2274654060602188
+      ],
+      "child_frame_body_wxyz": [
+        0.8299276232719421,
+        0.0,
+        0.5093914866447449,
+        -0.2274654060602188
+      ],
+      "anchor_world_m": [
+        0.025667492300271988,
+        -0.04051673412322998,
+        0.10955413050949574
+      ],
+      "axis_world": [
+        0.37755971973962943,
+        -0.3775596127839667,
+        -0.8455160535581531
+      ],
+      "anchor_closure_error_m": 7.515903679553109e-10,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_17",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_17",
+      "parent_anchor_body_m": [
+        0.03171250596642494,
+        -0.04656175151467323,
+        -0.000439103867392987
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7090873122215271,
+        0.0,
+        -0.7051095962524414,
+        -0.003955536521971226
+      ],
+      "child_frame_body_wxyz": [
+        0.7090873122215271,
+        0.0,
+        -0.7051095962524414,
+        -0.003955536521971226
+      ],
+      "anchor_world_m": [
+        0.03171250596642494,
+        -0.04656175151467323,
+        0.07956089613260701
+      ],
+      "axis_world": [
+        0.0056096327070989105,
+        -0.005609641491336405,
+        0.9999685314764812
+      ],
+      "anchor_closure_error_m": 2.2230162297054898e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_18",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_18",
+      "parent_anchor_body_m": [
+        0.025331761687994003,
+        -0.040181003510951996,
+        -0.030292924493551254
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.8327658176422119,
+        0.0,
+        -0.5025050044059753,
+        -0.2323569655418396
+      ],
+      "child_frame_body_wxyz": [
+        0.8327658176422119,
+        0.0,
+        -0.5025050044059753,
+        -0.2323569655418396
+      ],
+      "anchor_world_m": [
+        0.025331761687994003,
+        -0.040181003510951996,
+        0.04970707550644875
+      ],
+      "axis_world": [
+        0.3869978140666035,
+        -0.38699791092881647,
+        0.8369380555599096
+      ],
+      "anchor_closure_error_m": 8.946768434256738e-10,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_19",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_19",
+      "parent_anchor_body_m": [
+        0.008551094681024551,
+        -0.023400336503982544,
+        -0.050528958439826965
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.9070603847503662,
+        0.0,
+        -0.2250046581029892,
+        -0.3558291494846344
+      ],
+      "child_frame_body_wxyz": [
+        0.9070603847503662,
+        0.0,
+        -0.2250046581029892,
+        -0.3558291494846344
+      ],
+      "anchor_world_m": [
+        0.008551094681024551,
+        -0.023400336503982544,
+        0.029471041560173036
+      ],
+      "axis_world": [
+        0.6455170831669648,
+        -0.6455170115507042,
+        0.408185598886416
+      ],
+      "anchor_closure_error_m": 1.7887708295793274e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_20",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_20",
+      "parent_anchor_body_m": [
+        -0.013301747851073742,
+        -0.0015474940882995725,
+        -0.05472240224480629
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.9217073917388916,
+        0.0,
+        0.08145906031131744,
+        -0.3792359232902527
+      ],
+      "child_frame_body_wxyz": [
+        0.9217073917388916,
+        0.0,
+        0.08145906031131744,
+        -0.3792359232902527
+      ],
+      "anchor_world_m": [
+        -0.013301747851073742,
+        -0.0015474940882995725,
+        0.025277597755193712
+      ],
+      "axis_world": [
+        0.6990890319722213,
+        -0.699089153868329,
+        -0.15016284600328572
+      ],
+      "anchor_closure_error_m": 6.595111284546054e-10,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_21",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_21",
+      "parent_anchor_body_m": [
+        -0.03328864648938179,
+        0.01843940280377865,
+        -0.041541870683431625
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.8748443722724915,
+        0.0,
+        0.37768757343292236,
+        -0.30331411957740784
+      ],
+      "child_frame_body_wxyz": [
+        0.8748443722724915,
+        0.0,
+        0.37768757343292236,
+        -0.30331411957740784
+      ],
+      "anchor_world_m": [
+        -0.03328864648938179,
+        0.01843940280377865,
+        0.038458129316568376
+      ],
+      "axis_world": [
+        0.5307053513936993,
+        -0.5307052626850585,
+        -0.6608356483729321
+      ],
+      "anchor_closure_error_m": 1.2557068858824192e-09,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "W1_RollerJoint_22",
+      "type": "PhysicsRevoluteJoint",
+      "parent": "/World/Bench/W1_Hub",
+      "child": "/World/Bench/W1_Roller_22",
+      "parent_anchor_body_m": [
+        -0.04506389796733856,
+        0.03021465428173542,
+        -0.015172089450061321
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7726015448570251,
+        0.0,
+        0.6223763227462769,
+        -0.1254374384880066
+      ],
+      "child_frame_body_wxyz": [
+        0.7726015448570251,
+        0.0,
+        0.6223763227462769,
+        -0.1254374384880066
+      ],
+      "anchor_world_m": [
+        -0.04506389796733856,
+        0.03021465428173542,
+        0.06482791054993868
+      ],
+      "axis_world": [
+        0.19382629423092385,
+        -0.19382632107459138,
+        -0.9616978345215285
+      ],
+      "anchor_closure_error_m": 9.34631453567228e-10,
+      "source_raw_attributes": {
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -Infinity,
+        "physics:upperLimit": Infinity,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "FixtureWorld",
+      "type": "PhysicsFixedJoint",
+      "parent": null,
+      "child": "/World/Bench/Anchor",
+      "parent_anchor_body_m": [
+        0.21979162096977234,
+        0.21979162096977234,
+        0.07699999958276749
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7071067690849304,
+        0.0,
+        -0.7071067690849304,
+        0.0
+      ],
+      "child_frame_body_wxyz": [
+        0.7071067690849304,
+        0.0,
+        -0.7071067690849304,
+        0.0
+      ],
+      "anchor_world_m": [
+        0.21979162096977234,
+        0.21979162096977234,
+        0.07699999958276749
+      ],
+      "axis_world": null,
+      "anchor_closure_error_m": 4.403570313707092e-09,
+      "source_raw_attributes": {
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physxJoint:jointFriction": 0.0
+      }
+    },
+    {
+      "name": "FixtureLift",
+      "type": "PhysicsPrismaticJoint",
+      "parent": "/World/Bench/Anchor",
+      "child": "/World/Bench/Chassis",
+      "parent_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "child_anchor_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_frame_body_wxyz": [
+        0.7071067690849304,
+        0.0,
+        -0.7071067690849304,
+        0.0
+      ],
+      "child_frame_body_wxyz": [
+        0.7071067690849304,
+        0.0,
+        -0.7071067690849304,
+        0.0
+      ],
+      "anchor_world_m": [
+        0.2197916178699866,
+        0.2197916178699856,
+        0.07699999999999899
+      ],
+      "axis_world": [
+        1.3435885659607297e-07,
+        0.0,
+        0.9999999999999911
+      ],
+      "anchor_closure_error_m": 0.0,
+      "source_raw_attributes": {
+        "drive:linear:physics:damping": 0.0,
+        "drive:linear:physics:maxForce": 2000.0,
+        "drive:linear:physics:stiffness": 0.0,
+        "drive:linear:physics:targetPosition": 0.05000000074505806,
+        "drive:linear:physics:targetVelocity": 0.0,
+        "drive:linear:physics:type": "force",
+        "physics:axis": "X",
+        "physics:breakForce": Infinity,
+        "physics:breakTorque": Infinity,
+        "physics:collisionEnabled": false,
+        "physics:excludeFromArticulation": false,
+        "physics:jointEnabled": true,
+        "physics:lowerLimit": -0.05999999865889549,
+        "physics:upperLimit": 0.10000000149011612,
+        "physxJoint:jointFriction": 0.0
+      }
+    }
+  ],
+  "parameters": {
+    "scene": "single_wheel_motion.usda",
+    "wheel_id": "W1",
+    "physics_hz": 240,
+    "suspension_limits_m": [
+      -0.00905,
+      0.02105
+    ],
+    "spring_stiffness_N_m": 4000,
+    "spring_damping_Ns_m": 80,
+    "wheel_radius_m": 0.06505083377214196,
+    "motor_reduction_ratio": {
+      "numerator": 268,
+      "denominator": 17,
+      "value": 15.764705882352942,
+      "source": "user_confirmed_actual_hardware",
+      "meaning": "motor rotor speed divided by wheel output shaft speed"
+    },
+    "wheel_demo_speed_rad_s": 3.0,
+    "wheel_demo_torque_limit_Nm": 0.3,
+    "fixture_lift_target_m": 0.05,
+    "fixture_extra_load_N": 20.0,
+    "cycle_duration_s": 16.0,
+    "moving_mass_kg": 5.0,
+    "mass_measurement_status": "provisional; glass-fiber hardware weight pending",
+    "spring_mesh_paths": [
+      "/World/Bench/Chassis/Springs/W1_069/Mesh_000",
+      "/World/Bench/Chassis/Springs/W1_081/Mesh_000"
+    ],
+    "roller_axis": [
+      0.38699788907479576,
+      -0.38699788907479615,
+      0.8369380309815676
+    ],
+    "fixed_components": [
+      "26.MGN9-H微小型滚珠直线导轨-1",
+      "26.哨兵.悬挂挂载板-1",
+      "26.MGN9-H微小型滚珠直线导轨-2",
+      "26.哨兵.悬挂挂载板-2",
+      "26.哨兵.导轨安装块-1",
+      "26.哨兵.导轨安装块-2",
+      "26.哨兵.导轨安装块-3",
+      "26.哨兵.导轨安装块-4",
+      "26.哨兵.悬挂固定垫高打印件-1",
+      "26.哨兵.悬挂固定垫高打印件-2"
+    ],
+    "source_chassis_config": "D:\\Desktopp\\RM\\IsaacUSD\\chassis_sim\\05_arena_teleop\\chassis_config.json"
+  },
+  "controller": {
+    "period_s": 16,
+    "phases": [
+      {
+        "start_s": 0,
+        "end_s": 2,
+        "fixture_lift": false,
+        "extra_down_force_N": 0,
+        "wheel_target_rad_s": 0
+      },
+      {
+        "start_s": 2,
+        "end_s": 4,
+        "fixture_lift": false,
+        "extra_down_force_N": 20,
+        "wheel_target_rad_s": 0
+      },
+      {
+        "start_s": 4,
+        "end_s": 6,
+        "fixture_lift": false,
+        "extra_down_force_N": 0,
+        "wheel_target_rad_s": 0
+      },
+      {
+        "start_s": 6,
+        "end_s": 7,
+        "fixture_lift": true,
+        "extra_down_force_N": 0,
+        "wheel_target_rad_s": 0
+      },
+      {
+        "start_s": 7,
+        "end_s": 10,
+        "fixture_lift": true,
+        "extra_down_force_N": 0,
+        "wheel_target_rad_s": 3
+      },
+      {
+        "start_s": 10,
+        "end_s": 13,
+        "fixture_lift": true,
+        "extra_down_force_N": 0,
+        "wheel_target_rad_s": -3
+      },
+      {
+        "start_s": 13,
+        "end_s": 14,
+        "fixture_lift": true,
+        "extra_down_force_N": 0,
+        "wheel_target_rad_s": 0
+      },
+      {
+        "start_s": 14,
+        "end_s": 16,
+        "fixture_lift": false,
+        "extra_down_force_N": 0,
+        "wheel_target_rad_s": 0
+      }
+    ],
+    "fixture_lift": {
+      "target_m": 0.05,
+      "stiffness_N_m": 20000,
+      "damping_Ns_m": 200,
+      "force_limit_N": 2000,
+      "released": "both stiffness and damping zero; freely slides under gravity/contact"
+    },
+    "extra_down_force_body": "Chassis; world -Z; apply every physics step in load phase",
+    "roller_test": {
+      "joint": "W1_RollerJoint_01",
+      "pulses": [
+        {
+          "start_s": 9.2,
+          "end_s": 9.3,
+          "torque_Nm": 1e-05
+        },
+        {
+          "start_s": 9.6,
+          "end_s": 9.7,
+          "torque_Nm": -1e-05
+        }
+      ],
+      "note": "demo test excitation only; rollers otherwise passive"
+    },
+    "wheel": {
+      "speed_unit": "rad/s at output shaft",
+      "torque_limit_Nm": 0.3,
+      "note": "port as torque-limited velocity controller; PhysX raw angular drive gain is not a Gazebo PID gain"
+    }
+  },
+  "contact": {
+    "static_friction": 0.7,
+    "dynamic_friction": 0.6,
+    "restitution": 0,
+    "contact_offset_m": 0.0003,
+    "rest_offset_m": 0,
+    "self_collision": false,
+    "collision_geometry": "only 22 roller meshes and ground; rollers use convexHull",
+    "note": "Gazebo mu/mu2 mean friction directions, not static/dynamic coefficients; map for the chosen physics engine and tune"
+  },
+  "ground": {
+    "size_m": [
+      1.6,
+      1.6,
+      0.04
+    ],
+    "center_world_m": [
+      0,
+      0,
+      -0.02
+    ],
+    "static": true
+  },
+  "physics": {
+    "gravity_world_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "step_s": 0.004166666666666667,
+    "source_solver": "PhysX TGS",
+    "position_iterations": 32,
+    "velocity_iterations": 8,
+    "note": "solver iteration counts and gains are not portable engine equivalence guarantees"
+  }
+}

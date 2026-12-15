@@ -1,0 +1,5098 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="rmul2027_sensors_fast">
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="sentry_four_wheel">
+      <pose>-4 -2 0.082 0 0 0</pose>
+      <self_collide>false</self_collide>
+      <link name="Chassis">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <mass>16.0</mass>
+          <pose>0 0 0.119999997 0 0 0</pose>
+          <inertia>
+            <ixx>0.41999998688697815</ixx>
+            <iyy>0.41999998688697815</iyy>
+            <izz>0.6700000166893005</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/Chassis.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.379999995 0.430000007 0.479999989 1</ambient>
+            <diffuse>0.379999995 0.430000007 0.479999989 1</diffuse>
+          </material>
+        </visual>
+        <collision name="frame_guard">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <sensor name="sim_planar_lidar" type="gpu_lidar">
+          <pose>0 0 0.2 0 0 0</pose>
+          <topic>/sim/scan</topic>
+          <gz_frame_id>sim_laser_link</gz_frame_id>
+          <update_rate>5</update_rate>
+          <always_on>true</always_on>
+          <visualize>false</visualize>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.14159265359</min_angle>
+                <max_angle>3.14159265359</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.35</min>
+              <max>12.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </lidar>
+        </sensor>
+      </link>
+      <link name="W1_Hub">
+        <pose>-0.219791618 -0.219791618 0.003 0 0 0</pose>
+        <inertial>
+          <mass>0.2800000011920929</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0003499999875202775</ixx>
+            <iyy>0.0003499999875202775</iyy>
+            <izz>0.0003499999875202775</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Hub.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W1_Roller_01">
+        <pose>-0.245123379 -0.179610614 0.0332929253 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_01.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_01_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_02">
+        <pose>-0.228342713 -0.19639128 0.0535289569 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_02.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_02_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_03">
+        <pose>-0.20648987 -0.218244124 0.0577224018 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_03.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_03_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_04">
+        <pose>-0.186502973 -0.238231021 0.0445418707 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_04.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_04_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_05">
+        <pose>-0.174727721 -0.250006273 0.0181720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_05.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_05_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_06">
+        <pose>-0.174902673 -0.249831321 -0.0130147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_06.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_06_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_07">
+        <pose>-0.186972283 -0.23776171 -0.0391169745 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_07.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_07_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_08">
+        <pose>-0.207104535 -0.217629458 -0.0518473838 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_08.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_08_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_09">
+        <pose>-0.228907582 -0.195826411 -0.0471641362 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_09.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_09_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_10">
+        <pose>-0.24545911 -0.179274884 -0.0265541299 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_10.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_10_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_11">
+        <pose>-0.251504125 -0.173229868 0.00343910387 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_11.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_11_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Carrier">
+        <pose>-0.219791618 -0.219791618 0.003 0 0 0</pose>
+        <inertial>
+          <mass>0.5</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0010000000474974513</ixx>
+            <iyy>0.0010000000474974513</iyy>
+            <izz>0.0010000000474974513</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Carrier.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W1_Roller_12">
+        <pose>-0.264680563 -0.189751915 0.0190147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_12.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_12_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_13">
+        <pose>-0.252610953 -0.201821525 0.0451169745 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_13.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_13_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_14">
+        <pose>-0.2324787 -0.221953778 0.0578473838 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_14.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_14_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_15">
+        <pose>-0.210675654 -0.243756825 0.0531641362 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_15.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_15_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_16">
+        <pose>-0.194124126 -0.260308352 0.0325541299 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_16.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_16_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_17">
+        <pose>-0.18807911 -0.266353368 0.00256089613 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_17.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_17_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_18">
+        <pose>-0.194459857 -0.259972622 -0.0272929253 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_18.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_18_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_19">
+        <pose>-0.211240523 -0.243191955 -0.0475289569 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_19.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_19_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_20">
+        <pose>-0.233093366 -0.221339112 -0.0517224018 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_20.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_20_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_21">
+        <pose>-0.253080263 -0.201352215 -0.0385418707 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_21.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_21_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W1_Roller_22">
+        <pose>-0.264855515 -0.189576963 -0.0121720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_22.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W1_Roller_22_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Hub">
+        <pose>0.219791618 0.219791618 0.003 0 0 0</pose>
+        <inertial>
+          <mass>0.2800000011920929</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0003499999875202775</ixx>
+            <iyy>0.0003499999875202775</iyy>
+            <izz>0.0003499999875202775</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Hub.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W2_Roller_01">
+        <pose>0.245123379 0.179610614 0.0332929253 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_01.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_01_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_02">
+        <pose>0.228342713 0.19639128 0.0535289569 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_02.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_02_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_03">
+        <pose>0.20648987 0.218244124 0.0577224018 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_03.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_03_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_04">
+        <pose>0.186502973 0.238231021 0.0445418707 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_04.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_04_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_05">
+        <pose>0.174727721 0.250006273 0.0181720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_05.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_05_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_06">
+        <pose>0.174902673 0.249831321 -0.0130147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_06.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_06_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_07">
+        <pose>0.186972283 0.23776171 -0.0391169745 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_07.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_07_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_08">
+        <pose>0.207104535 0.217629458 -0.0518473838 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_08.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_08_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_09">
+        <pose>0.228907582 0.195826411 -0.0471641362 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_09.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_09_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_10">
+        <pose>0.24545911 0.179274884 -0.0265541299 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_10.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_10_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_11">
+        <pose>0.251504125 0.173229868 0.00343910387 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_11.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_11_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Carrier">
+        <pose>0.219791618 0.219791618 0.003 0 0 0</pose>
+        <inertial>
+          <mass>0.5</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0010000000474974513</ixx>
+            <iyy>0.0010000000474974513</iyy>
+            <izz>0.0010000000474974513</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Carrier.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W2_Roller_12">
+        <pose>0.264680563 0.189751915 0.0190147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_12.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_12_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_13">
+        <pose>0.252610953 0.201821525 0.0451169745 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_13.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_13_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_14">
+        <pose>0.2324787 0.221953778 0.0578473838 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_14.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_14_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_15">
+        <pose>0.210675654 0.243756825 0.0531641362 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_15.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_15_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_16">
+        <pose>0.194124126 0.260308352 0.0325541299 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_16.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_16_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_17">
+        <pose>0.18807911 0.266353368 0.00256089613 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_17.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_17_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_18">
+        <pose>0.194459857 0.259972622 -0.0272929253 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_18.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_18_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_19">
+        <pose>0.211240523 0.243191955 -0.0475289569 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_19.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_19_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_20">
+        <pose>0.233093366 0.221339112 -0.0517224018 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_20.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_20_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_21">
+        <pose>0.253080263 0.201352215 -0.0385418707 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_21.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_21_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W2_Roller_22">
+        <pose>0.264855515 0.189576963 -0.0121720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_22.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W2_Roller_22_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Hub">
+        <pose>0.219791618 -0.219791618 0.003 0 0 0</pose>
+        <inertial>
+          <mass>0.2800000011920929</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0003499999875202775</ixx>
+            <iyy>0.0003499999875202775</iyy>
+            <izz>0.0003499999875202775</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Hub.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W3_Roller_01">
+        <pose>0.179610614 -0.245123379 0.0332929253 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_01.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_01_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_02">
+        <pose>0.19639128 -0.228342713 0.0535289569 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_02.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_02_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_03">
+        <pose>0.218244124 -0.20648987 0.0577224018 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_03.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_03_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_04">
+        <pose>0.238231021 -0.186502973 0.0445418707 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_04.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_04_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_05">
+        <pose>0.250006273 -0.174727721 0.0181720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_05.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_05_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_06">
+        <pose>0.249831321 -0.174902673 -0.0130147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_06.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_06_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_07">
+        <pose>0.23776171 -0.186972283 -0.0391169745 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_07.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_07_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_08">
+        <pose>0.217629458 -0.207104535 -0.0518473838 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_08.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_08_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_09">
+        <pose>0.195826411 -0.228907582 -0.0471641362 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_09.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_09_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_10">
+        <pose>0.179274884 -0.24545911 -0.0265541299 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_10.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_10_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_11">
+        <pose>0.173229868 -0.251504125 0.00343910387 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_11.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_11_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Carrier">
+        <pose>0.219791618 -0.219791618 0.003 0 0 0</pose>
+        <inertial>
+          <mass>0.5</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0010000000474974513</ixx>
+            <iyy>0.0010000000474974513</iyy>
+            <izz>0.0010000000474974513</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Carrier.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W3_Roller_12">
+        <pose>0.189751915 -0.264680563 0.0190147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_12.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_12_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_13">
+        <pose>0.201821525 -0.252610953 0.0451169745 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_13.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_13_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_14">
+        <pose>0.221953778 -0.2324787 0.0578473838 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_14.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_14_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_15">
+        <pose>0.243756825 -0.210675654 0.0531641362 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_15.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_15_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_16">
+        <pose>0.260308352 -0.194124126 0.0325541299 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_16.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_16_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_17">
+        <pose>0.266353368 -0.18807911 0.00256089613 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_17.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_17_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_18">
+        <pose>0.259972622 -0.194459857 -0.0272929253 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_18.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_18_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_19">
+        <pose>0.243191955 -0.211240523 -0.0475289569 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_19.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_19_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_20">
+        <pose>0.221339112 -0.233093366 -0.0517224018 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_20.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_20_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_21">
+        <pose>0.201352215 -0.253080263 -0.0385418707 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_21.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_21_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W3_Roller_22">
+        <pose>0.189576963 -0.264855515 -0.0121720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_22.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W3_Roller_22_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Hub">
+        <pose>-0.219791618 0.219791618 0.003 0 0 0</pose>
+        <inertial>
+          <mass>0.2800000011920929</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0003499999875202775</ixx>
+            <iyy>0.0003499999875202775</iyy>
+            <izz>0.0003499999875202775</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Hub.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.25 0.289999992 1</ambient>
+            <diffuse>0.219999999 0.25 0.289999992 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W4_Roller_01">
+        <pose>-0.179610614 0.245123379 0.0332929253 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_01.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_01_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_02">
+        <pose>-0.19639128 0.228342713 0.0535289569 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_02.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_02_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_03">
+        <pose>-0.218244124 0.20648987 0.0577224018 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_03.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_03_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_04">
+        <pose>-0.238231021 0.186502973 0.0445418707 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_04.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_04_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_05">
+        <pose>-0.250006273 0.174727721 0.0181720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_05.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_05_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_06">
+        <pose>-0.249831321 0.174902673 -0.0130147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_06.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_06_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_07">
+        <pose>-0.23776171 0.186972283 -0.0391169745 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_07.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_07_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_08">
+        <pose>-0.217629458 0.207104535 -0.0518473838 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_08.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_08_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_09">
+        <pose>-0.195826411 0.228907582 -0.0471641362 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_09.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_09_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_10">
+        <pose>-0.179274884 0.24545911 -0.0265541299 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_10.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_10_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_11">
+        <pose>-0.173229868 0.251504125 0.00343910387 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_11.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_11_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Carrier">
+        <pose>-0.219791618 0.219791618 0.003 0 0 0</pose>
+        <inertial>
+          <mass>0.5</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.0010000000474974513</ixx>
+            <iyy>0.0010000000474974513</iyy>
+            <izz>0.0010000000474974513</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Carrier.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.129999995 0.360000014 0.600000024 1</ambient>
+            <diffuse>0.129999995 0.360000014 0.600000024 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="W4_Roller_12">
+        <pose>-0.189751915 0.264680563 0.0190147234 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_12.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_12_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_13">
+        <pose>-0.201821525 0.252610953 0.0451169745 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_13.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_13_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_14">
+        <pose>-0.221953778 0.2324787 0.0578473838 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_14.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_14_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_15">
+        <pose>-0.243756825 0.210675654 0.0531641362 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_15.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_15_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_16">
+        <pose>-0.260308352 0.194124126 0.0325541299 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_16.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_16_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_17">
+        <pose>-0.266353368 0.18807911 0.00256089613 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_17.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_17_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_18">
+        <pose>-0.259972622 0.194459857 -0.0272929253 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_18.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_18_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_19">
+        <pose>-0.243191955 0.211240523 -0.0475289569 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_19.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_19_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_20">
+        <pose>-0.221339112 0.233093366 -0.0517224018 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_20.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_20_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_21">
+        <pose>-0.201352215 0.253080263 -0.0385418707 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_21.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_21_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <link name="W4_Roller_22">
+        <pose>-0.189576963 0.264855515 -0.0121720892 0 0 0</pose>
+        <inertial>
+          <mass>0.009999999776482582</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>3.000000106112566e-07</ixx>
+            <iyy>3.000000106112566e-07</iyy>
+            <izz>3.000000106112566e-07</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_22.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0599999987 0.0649999976 0.0700000003 1</ambient>
+            <diffuse>0.0599999987 0.0649999976 0.0700000003 1</diffuse>
+          </material>
+        </visual>
+        <collision name="roller_contact">
+          <geometry>
+            <mesh>
+              <uri>../full_chassis/meshes/W4_Roller_22_collision_fast.obj</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.7</mu>
+                <mu2>0.7</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+      <joint name="W1_Suspension" type="prismatic">
+        <parent>Chassis</parent>
+        <child>W1_Carrier</child>
+        <pose relative_to="__model__">-0.219791621 -0.219791621 0.00300000003 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0 0 1</xyz>
+          <limit>
+            <lower>-0.009050000458955765</lower>
+            <upper>0.021050000563263893</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>4000</spring_stiffness>
+            <damping>80</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="W1_Wheel" type="revolute">
+        <parent>W1_Carrier</parent>
+        <child>W1_Hub</child>
+        <pose relative_to="__model__">-0.219791618 -0.219791618 0.003 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.707106774 -0.707106788 -2.89120596e-16</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_01" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_01</child>
+        <pose relative_to="__model__">-0.24512338 -0.179610614 0.0332929245 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997889 -0.386997898 0.836938027</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_02" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_02</child>
+        <pose relative_to="__model__">-0.228342713 -0.196391281 0.0535289584 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517048 -0.645517037 0.408185615</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_03" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_03</child>
+        <pose relative_to="__model__">-0.20648987 -0.218244124 0.0577224022 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089066 -0.699089121 -0.150162839</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_04" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_04</child>
+        <pose relative_to="__model__">-0.186502971 -0.238231021 0.0445418707 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705299 -0.530705283 -0.660835674</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_05" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_05</child>
+        <pose relative_to="__model__">-0.17472772 -0.250006272 0.0181720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826312 -0.19382632 -0.961697831</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_06" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_06</child>
+        <pose relative_to="__model__">-0.174902674 -0.249831321 -0.0130147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591112 -0.204591152 0.957227735</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_07" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_07</child>
+        <pose relative_to="__model__">-0.186972283 -0.23776171 -0.0391169735 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.53805238 -0.538052358 0.648844585</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_08" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_08</child>
+        <pose relative_to="__model__">-0.207104535 -0.217629458 -0.051847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.70068576 -0.700685768 0.134457876</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_09" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_09</child>
+        <pose relative_to="__model__">-0.228907582 -0.195826412 -0.047164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856382 -0.640856371 -0.42261828</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_10" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_10</child>
+        <pose relative_to="__model__">-0.24545911 -0.179274884 -0.0265541305 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.377559641 -0.377559626 -0.845516083</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_11" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_11</child>
+        <pose relative_to="__model__">-0.251504124 -0.173229866 0.00343910387 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560962733 -0.00560964149 0.999968532</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_12" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_12</child>
+        <pose relative_to="__model__">-0.264680561 -0.189751914 0.0190147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591112 -0.204591152 0.957227735</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_13" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_13</child>
+        <pose relative_to="__model__">-0.252610952 -0.201821525 0.0451169735 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.53805238 -0.538052358 0.648844585</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_14" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_14</child>
+        <pose relative_to="__model__">-0.2324787 -0.221953778 0.057847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.70068576 -0.700685768 0.134457876</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_15" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_15</child>
+        <pose relative_to="__model__">-0.210675654 -0.243756824 0.053164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856382 -0.640856371 -0.42261828</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_16" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_16</child>
+        <pose relative_to="__model__">-0.194124126 -0.260308352 0.0325541305 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.377559641 -0.377559626 -0.845516083</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_17" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_17</child>
+        <pose relative_to="__model__">-0.188079112 -0.266353369 0.00256089613 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560962733 -0.00560964149 0.999968532</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_18" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_18</child>
+        <pose relative_to="__model__">-0.194459856 -0.259972621 -0.0272929245 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997889 -0.386997898 0.836938027</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_19" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_19</child>
+        <pose relative_to="__model__">-0.211240523 -0.243191954 -0.0475289584 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517048 -0.645517037 0.408185615</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_20" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_20</child>
+        <pose relative_to="__model__">-0.233093366 -0.221339112 -0.0517224022 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089066 -0.699089121 -0.150162839</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_21" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_21</child>
+        <pose relative_to="__model__">-0.253080264 -0.201352215 -0.0385418707 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705299 -0.530705283 -0.660835674</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W1_RollerJoint_22" type="revolute">
+        <parent>W1_Hub</parent>
+        <child>W1_Roller_22</child>
+        <pose relative_to="__model__">-0.264855516 -0.189576964 -0.0121720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826312 -0.19382632 -0.961697831</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_Suspension" type="prismatic">
+        <parent>Chassis</parent>
+        <child>W2_Carrier</child>
+        <pose relative_to="__model__">0.219791621 0.219791621 0.00300000003 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0 0 1</xyz>
+          <limit>
+            <lower>-0.009050000458955765</lower>
+            <upper>0.021050000563263893</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>4000</spring_stiffness>
+            <damping>80</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="W2_Wheel" type="revolute">
+        <parent>W2_Carrier</parent>
+        <child>W2_Hub</child>
+        <pose relative_to="__model__">0.219791618 0.219791618 0.003 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.707106774 0.707106788 -2.89120582e-16</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_01" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_01</child>
+        <pose relative_to="__model__">0.24512338 0.179610614 0.0332929245 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997889 -0.386997898 -0.836938027</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_02" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_02</child>
+        <pose relative_to="__model__">0.228342713 0.196391281 0.0535289584 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517048 -0.645517037 -0.408185615</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_03" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_03</child>
+        <pose relative_to="__model__">0.20648987 0.218244124 0.0577224022 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089066 -0.699089121 0.150162839</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_04" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_04</child>
+        <pose relative_to="__model__">0.186502971 0.238231021 0.0445418707 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705299 -0.530705283 0.660835674</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_05" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_05</child>
+        <pose relative_to="__model__">0.17472772 0.250006272 0.0181720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826312 -0.19382632 0.961697831</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_06" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_06</child>
+        <pose relative_to="__model__">0.174902674 0.249831321 -0.0130147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591112 -0.204591152 -0.957227735</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_07" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_07</child>
+        <pose relative_to="__model__">0.186972283 0.23776171 -0.0391169735 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.53805238 -0.538052358 -0.648844585</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_08" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_08</child>
+        <pose relative_to="__model__">0.207104535 0.217629458 -0.051847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.70068576 -0.700685768 -0.134457876</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_09" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_09</child>
+        <pose relative_to="__model__">0.228907582 0.195826412 -0.047164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856382 -0.640856371 0.42261828</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_10" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_10</child>
+        <pose relative_to="__model__">0.24545911 0.179274884 -0.0265541305 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.377559641 -0.377559626 0.845516083</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_11" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_11</child>
+        <pose relative_to="__model__">0.251504124 0.173229866 0.00343910387 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560962733 -0.00560964149 -0.999968532</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_12" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_12</child>
+        <pose relative_to="__model__">0.264680561 0.189751914 0.0190147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591112 -0.204591152 -0.957227735</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_13" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_13</child>
+        <pose relative_to="__model__">0.252610952 0.201821525 0.0451169735 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.53805238 -0.538052358 -0.648844585</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_14" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_14</child>
+        <pose relative_to="__model__">0.2324787 0.221953778 0.057847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.70068576 -0.700685768 -0.134457876</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_15" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_15</child>
+        <pose relative_to="__model__">0.210675654 0.243756824 0.053164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856382 -0.640856371 0.42261828</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_16" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_16</child>
+        <pose relative_to="__model__">0.194124126 0.260308352 0.0325541305 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.377559641 -0.377559626 0.845516083</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_17" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_17</child>
+        <pose relative_to="__model__">0.188079112 0.266353369 0.00256089613 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560962733 -0.00560964149 -0.999968532</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_18" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_18</child>
+        <pose relative_to="__model__">0.194459856 0.259972621 -0.0272929245 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997889 -0.386997898 -0.836938027</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_19" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_19</child>
+        <pose relative_to="__model__">0.211240523 0.243191954 -0.0475289584 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517048 -0.645517037 -0.408185615</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_20" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_20</child>
+        <pose relative_to="__model__">0.233093366 0.221339112 -0.0517224022 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089066 -0.699089121 0.150162839</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_21" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_21</child>
+        <pose relative_to="__model__">0.253080264 0.201352215 -0.0385418707 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705299 -0.530705283 0.660835674</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W2_RollerJoint_22" type="revolute">
+        <parent>W2_Hub</parent>
+        <child>W2_Roller_22</child>
+        <pose relative_to="__model__">0.264855516 0.189576964 -0.0121720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826312 -0.19382632 0.961697831</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_Suspension" type="prismatic">
+        <parent>Chassis</parent>
+        <child>W3_Carrier</child>
+        <pose relative_to="__model__">0.219791621 -0.219791621 0.00300000003 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0 0 1</xyz>
+          <limit>
+            <lower>-0.009050000458955765</lower>
+            <upper>0.021050000563263893</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>4000</spring_stiffness>
+            <damping>80</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="W3_Wheel" type="revolute">
+        <parent>W3_Carrier</parent>
+        <child>W3_Hub</child>
+        <pose relative_to="__model__">0.219791618 -0.219791618 0.003 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.707106774 -0.707106788 -2.89120582e-16</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_01" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_01</child>
+        <pose relative_to="__model__">0.179610614 -0.24512338 0.0332929245 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997889 0.386997898 0.836938027</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_02" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_02</child>
+        <pose relative_to="__model__">0.196391281 -0.228342713 0.0535289584 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517048 0.645517037 0.408185615</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_03" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_03</child>
+        <pose relative_to="__model__">0.218244124 -0.20648987 0.0577224022 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089066 0.699089121 -0.150162839</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_04" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_04</child>
+        <pose relative_to="__model__">0.238231021 -0.186502971 0.0445418707 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705299 0.530705283 -0.660835674</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_05" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_05</child>
+        <pose relative_to="__model__">0.250006272 -0.17472772 0.0181720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826312 0.19382632 -0.961697831</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_06" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_06</child>
+        <pose relative_to="__model__">0.249831321 -0.174902674 -0.0130147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591112 0.204591152 0.957227735</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_07" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_07</child>
+        <pose relative_to="__model__">0.23776171 -0.186972283 -0.0391169735 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.53805238 0.538052358 0.648844585</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_08" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_08</child>
+        <pose relative_to="__model__">0.217629458 -0.207104535 -0.051847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.70068576 0.700685768 0.134457876</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_09" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_09</child>
+        <pose relative_to="__model__">0.195826412 -0.228907582 -0.047164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856382 0.640856371 -0.42261828</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_10" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_10</child>
+        <pose relative_to="__model__">0.179274884 -0.24545911 -0.0265541305 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.377559641 0.377559626 -0.845516083</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_11" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_11</child>
+        <pose relative_to="__model__">0.173229866 -0.251504124 0.00343910387 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560962733 0.00560964149 0.999968532</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_12" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_12</child>
+        <pose relative_to="__model__">0.189751914 -0.264680561 0.0190147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591112 0.204591152 0.957227735</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_13" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_13</child>
+        <pose relative_to="__model__">0.201821525 -0.252610952 0.0451169735 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.53805238 0.538052358 0.648844585</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_14" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_14</child>
+        <pose relative_to="__model__">0.221953778 -0.2324787 0.057847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.70068576 0.700685768 0.134457876</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_15" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_15</child>
+        <pose relative_to="__model__">0.243756824 -0.210675654 0.053164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856382 0.640856371 -0.42261828</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_16" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_16</child>
+        <pose relative_to="__model__">0.260308352 -0.194124126 0.0325541305 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.377559641 0.377559626 -0.845516083</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_17" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_17</child>
+        <pose relative_to="__model__">0.266353369 -0.188079112 0.00256089613 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560962733 0.00560964149 0.999968532</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_18" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_18</child>
+        <pose relative_to="__model__">0.259972621 -0.194459856 -0.0272929245 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.386997914 -0.386997903 -0.836938013</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_19" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_19</child>
+        <pose relative_to="__model__">0.243191954 -0.211240523 -0.0475289584 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517048 0.645517037 0.408185615</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_20" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_20</child>
+        <pose relative_to="__model__">0.221339112 -0.233093366 -0.0517224022 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089066 0.699089121 -0.150162839</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_21" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_21</child>
+        <pose relative_to="__model__">0.201352215 -0.253080264 -0.0385418707 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705299 0.530705283 -0.660835674</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W3_RollerJoint_22" type="revolute">
+        <parent>W3_Hub</parent>
+        <child>W3_Roller_22</child>
+        <pose relative_to="__model__">0.189576964 -0.264855516 -0.0121720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826312 0.19382632 -0.961697831</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_Suspension" type="prismatic">
+        <parent>Chassis</parent>
+        <child>W4_Carrier</child>
+        <pose relative_to="__model__">-0.219791621 0.219791621 0.00300000003 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0 0 1</xyz>
+          <limit>
+            <lower>-0.009050000458955765</lower>
+            <upper>0.021050000563263893</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>4000</spring_stiffness>
+            <damping>80</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="W4_Wheel" type="revolute">
+        <parent>W4_Carrier</parent>
+        <child>W4_Hub</child>
+        <pose relative_to="__model__">-0.219791618 0.219791618 0.003 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.707106774 0.707106788 -2.89120596e-16</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_01" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_01</child>
+        <pose relative_to="__model__">-0.179610614 0.24512338 0.0332929245 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997889 0.386997898 -0.836938027</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_02" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_02</child>
+        <pose relative_to="__model__">-0.196391281 0.228342713 0.0535289584 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517048 0.645517037 -0.408185615</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_03" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_03</child>
+        <pose relative_to="__model__">-0.218244124 0.20648987 0.0577224022 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089066 0.699089121 0.150162839</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_04" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_04</child>
+        <pose relative_to="__model__">-0.238231021 0.186502971 0.0445418707 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705299 0.530705283 0.660835674</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_05" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_05</child>
+        <pose relative_to="__model__">-0.250006272 0.17472772 0.0181720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826312 0.19382632 0.961697831</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_06" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_06</child>
+        <pose relative_to="__model__">-0.249831321 0.174902674 -0.0130147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591112 0.204591152 -0.957227735</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_07" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_07</child>
+        <pose relative_to="__model__">-0.23776171 0.186972283 -0.0391169735 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.53805238 0.538052358 -0.648844585</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_08" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_08</child>
+        <pose relative_to="__model__">-0.217629458 0.207104535 -0.051847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.70068576 0.700685768 -0.134457876</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_09" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_09</child>
+        <pose relative_to="__model__">-0.195826412 0.228907582 -0.047164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856382 0.640856371 0.42261828</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_10" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_10</child>
+        <pose relative_to="__model__">-0.179274884 0.24545911 -0.0265541305 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.377559665 -0.377559621 -0.845516074</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_11" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_11</child>
+        <pose relative_to="__model__">-0.173229866 0.251504124 0.00343910387 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560962733 0.00560964149 -0.999968532</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_12" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_12</child>
+        <pose relative_to="__model__">-0.189751914 0.264680561 0.0190147231 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.204591112 0.204591152 -0.957227735</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_13" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_13</child>
+        <pose relative_to="__model__">-0.201821525 0.252610952 0.0451169735 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.53805238 0.538052358 -0.648844585</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_14" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_14</child>
+        <pose relative_to="__model__">-0.221953778 0.2324787 0.057847382 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.700685778 -0.700685751 0.134457869</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_15" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_15</child>
+        <pose relative_to="__model__">-0.243756824 0.210675654 0.053164137 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.640856382 0.640856371 0.42261828</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_16" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_16</child>
+        <pose relative_to="__model__">-0.260308352 0.194124126 0.0325541305 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.377559641 0.377559626 0.845516083</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_17" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_17</child>
+        <pose relative_to="__model__">-0.266353369 0.188079112 0.00256089613 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.00560962733 0.00560964149 -0.999968532</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_18" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_18</child>
+        <pose relative_to="__model__">-0.259972621 0.194459856 -0.0272929245 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.386997889 0.386997898 -0.836938027</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_19" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_19</child>
+        <pose relative_to="__model__">-0.243191954 0.211240523 -0.0475289584 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.645517048 0.645517037 -0.408185615</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_20" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_20</child>
+        <pose relative_to="__model__">-0.221339112 0.233093366 -0.0517224022 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.699089066 0.699089121 0.150162839</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_21" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_21</child>
+        <pose relative_to="__model__">-0.201352215 0.253080264 -0.0385418707 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.530705299 0.530705283 0.660835674</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="W4_RollerJoint_22" type="revolute">
+        <parent>W4_Hub</parent>
+        <child>W4_Roller_22</child>
+        <pose relative_to="__model__">-0.189576964 0.264855516 -0.0121720895 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">0.193826312 0.19382632 0.961697831</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+      <plugin filename="libfour_wheel_drive.so" name="rm_sentry_sim::FourWheelDrive" />
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>sim_odom</odom_frame>
+        <robot_base_frame>sim_base_link</robot_base_frame>
+        <odom_publish_frequency>20</odom_publish_frequency>
+        <odom_topic>/sim/ground_truth/odom</odom_topic>
+        <tf_topic>/tf</tf_topic>
+        <dimensions>3</dimensions>
+      </plugin>
+    </model>
+    <model name="rmul2027_arena">
+      <static>true</static>
+      <link name="arena">
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>../meshes/rmul2027_arena.obj</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>../meshes/rmul2027_arena.obj</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+  </world>
+</sdf>

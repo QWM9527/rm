@@ -1,0 +1,140 @@
+{
+  "scope": "Skeletal joint experiment: no collision, CAD visual, belt coupling or chassis",
+  "bodies": 10,
+  "joints": 12,
+  "source_joints": [
+    {
+      "joint": "FoldDrive",
+      "source_anchor_error_m": 7.404962300305485e-08,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "YawCarrier",
+      "child": "Crank"
+    },
+    {
+      "joint": "CrankCoupler",
+      "source_anchor_error_m": 6.397591274254244e-08,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "Crank",
+      "child": "Coupler"
+    },
+    {
+      "joint": "CouplerArm",
+      "source_anchor_error_m": 8.739340932796656e-08,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "Coupler",
+      "child": "Arm"
+    },
+    {
+      "joint": "ArmBase",
+      "source_anchor_error_m": 7.310465920434717e-08,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "YawCarrier",
+      "child": "Arm"
+    },
+    {
+      "joint": "CrankUWB",
+      "source_anchor_error_m": 3.4832726860380917e-07,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "Crank",
+      "child": "UWB"
+    },
+    {
+      "joint": "ArmUWB",
+      "source_anchor_error_m": 2.031671177851626e-07,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "Arm",
+      "child": "UWB"
+    },
+    {
+      "joint": "HeadPitch",
+      "source_anchor_error_m": 4.929195744277169e-08,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "Arm",
+      "child": "Head"
+    },
+    {
+      "joint": "GasBase",
+      "source_anchor_error_m": 8.354755632864458e-08,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "YawCarrier",
+      "child": "GasBarrel"
+    },
+    {
+      "joint": "GasArm",
+      "source_anchor_error_m": 8.637940393412132e-08,
+      "axis": [
+        8.762356977704356e-18,
+        -0.9999999999999998,
+        0.0
+      ],
+      "parent": "Arm",
+      "child": "GasRod"
+    },
+    {
+      "joint": "GasSlide",
+      "source_anchor_error_m": 9.251277761784815e-08,
+      "axis": [
+        -0.10029459889389807,
+        -1.8831365109616407e-16,
+        0.9949577847490376
+      ],
+      "parent": "GasBarrel",
+      "child": "GasRod"
+    },
+    {
+      "joint": "GM6020Input",
+      "source_anchor_error_m": 7.605444197055159e-10,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "Base",
+      "child": "MotorRotor"
+    },
+    {
+      "joint": "Yaw2Output",
+      "source_anchor_error_m": 8.258915915916887e-10,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": "Base",
+      "child": "YawCarrier"
+    }
+  ],
+  "max_source_anchor_error_m": 3.4832726860380917e-07
+}

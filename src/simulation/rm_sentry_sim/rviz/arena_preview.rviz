@@ -1,0 +1,55 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+      Alpha: 0.35
+    - Class: rviz_default_plugins/Marker
+      Name: Arena preview (not navigation map)
+      Enabled: true
+      Topic:
+        Value: /sim/preview_map_markers
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/LaserScan
+      Name: Simulated planar lidar
+      Enabled: true
+      Topic:
+        Value: /sim/scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+      Size (Pixels): 3
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 255; 30; 20
+    - Class: rviz_default_plugins/TF
+      Name: Simulation frames
+      Enabled: true
+      Show Names: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: sim_odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: TopDownOrtho
+      Scale: 40
+      Target Frame: sim_odom
+      X: 0
+      Y: 0
+Window Geometry:
+  Width: 1200
+  Height: 800

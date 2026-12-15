@@ -1,0 +1,106 @@
+{
+  "scope": "visual-only temporary gimbal; no physical mass, collision, joints or sensors",
+  "temporary_chassis_pose_xyz_rpy": [
+    0,
+    0,
+    0.34,
+    0,
+    0,
+    0
+  ],
+  "cad_mesh_count": 332,
+  "groups": {
+    "Base": {
+      "file": "gimbal_base.obj",
+      "color": [
+        0.20000000298023224,
+        0.25,
+        0.30000001192092896
+      ],
+      "vertices": 818502,
+      "triangles": 272834
+    },
+    "TPU": {
+      "file": "gimbal_tpu.obj",
+      "color": [
+        0.6499999761581421,
+        0.2199999988079071,
+        0.18000000715255737
+      ],
+      "vertices": 14166,
+      "triangles": 4722
+    },
+    "Crank": {
+      "file": "gimbal_crank.obj",
+      "color": [
+        0.8500000238418579,
+        0.5199999809265137,
+        0.1599999964237213
+      ],
+      "vertices": 20796,
+      "triangles": 6932
+    },
+    "Coupler": {
+      "file": "gimbal_coupler.obj",
+      "color": [
+        0.3100000023841858,
+        0.6100000143051147,
+        0.6600000262260437
+      ],
+      "vertices": 50196,
+      "triangles": 16732
+    },
+    "Arm": {
+      "file": "gimbal_arm.obj",
+      "color": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7699999809265137
+      ],
+      "vertices": 519414,
+      "triangles": 173138
+    },
+    "UWB": {
+      "file": "gimbal_uwb.obj",
+      "color": [
+        0.25,
+        0.5699999928474426,
+        0.3700000047683716
+      ],
+      "vertices": 145962,
+      "triangles": 48654
+    },
+    "Head": {
+      "file": "gimbal_head.obj",
+      "color": [
+        0.3100000023841858,
+        0.3499999940395355,
+        0.4000000059604645
+      ],
+      "vertices": 1038204,
+      "triangles": 346068
+    },
+    "GasRod": {
+      "file": "gimbal_gasrod.obj",
+      "color": [
+        0.7200000286102295,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "vertices": 2340,
+      "triangles": 780
+    },
+    "GasBarrel": {
+      "file": "gimbal_gasbarrel.obj",
+      "color": [
+        0.46000000834465027,
+        0.30000001192092896,
+        0.15000000596046448
+      ],
+      "vertices": 2988,
+      "triangles": 996
+    }
+  },
+  "source_geometry_usdc_sha256": "86be89cefa74b8d1e089dea8f2ff3d397163a553e0711b485ee7cf41fc96c6d3",
+  "source_scene_usda_sha256": "bf760854e409bb2cd9cb1a37d20533fcc1589eb4dd97af186d5222c9be992be5"
+}

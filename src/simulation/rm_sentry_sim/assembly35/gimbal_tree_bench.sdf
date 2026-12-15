@@ -1,0 +1,367 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.11">
+  <world name="stage35_gimbal_tree">
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <model name="stage35_gimbal">
+      <self_collide>false</self_collide>
+      <link name="Chassis">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <mass>16.44573974609375</mass>
+          <pose>0.0018138573505 0.00125034863595 0.118592076004 0 0 0</pose>
+          <inertia>
+            <ixx>0.423385739326</ixx>
+            <iyy>0.423679798841</iyy>
+            <izz>0.674503862858</izz>
+            <ixy>-0.00137408857699</ixy>
+            <ixz>0.00143945601303</ixz>
+            <iyz>0.00107711844612</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="Crank">
+        <pose>0.0248148579346 -0.0773444304539 0.142981211257 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.00315562984906</ixx>
+            <iyy>0.00345497298986</iyy>
+            <izz>0.000387509906432</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="Coupler">
+        <pose>0.0381147939239 -0.075302653788 0.165927956414 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.000879516534042</ixx>
+            <iyy>0.00241797277704</iyy>
+            <izz>0.00196349783801</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="Arm">
+        <pose>0.151962678063 -0.0231494986777 0.217319632483 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.00788613315672</ixx>
+            <iyy>0.00565666891634</iyy>
+            <izz>0.00320615619421</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="UWB">
+        <pose>0.0453584762983 0.0590614872812 0.290739918661 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.00085905904416</ixx>
+            <iyy>0.0045610377565</iyy>
+            <izz>0.00441157212481</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="Head">
+        <pose>0.0992977406198 -0.0836785877313 0.312564487171 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.00243496289477</ixx>
+            <iyy>0.00699225999415</iyy>
+            <izz>0.00830729771405</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="GasRod">
+        <pose>0.101181386899 -0.00200281745717 0.185884649467 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.000257664272794</ixx>
+            <iyy>0.00019110593712</iyy>
+            <izz>9.46433428908e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="GasBarrel">
+        <pose>0.100415306745 -0.00654658378643 0.14097935946 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.000410191481933</ixx>
+            <iyy>0.000306445494061</iyy>
+            <izz>0.000164143712027</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="YawCarrier">
+        <pose>0.084 -0.024 0.078 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>0.4051443338394165</mass>
+          <pose>0.0114483432844 -0.00306884711608 0.0282183047384 0 0 0</pose>
+          <inertia>
+            <ixx>0.000548262672964</ixx>
+            <iyy>0.000660223769955</iyy>
+            <izz>0.00100744259544</izz>
+            <ixy>0.000145381709444</ixy>
+            <ixz>-9.66346706264e-05</ixz>
+            <iyz>3.14709031954e-05</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <link name="MotorRotor">
+        <pose>0.06 0.0575414005276 0.078 0 0 -1.73719281806</pose>
+        <inertial>
+          <mass>0.14911556243896484</mass>
+          <pose>2.94501387543e-06 -9.53060776965e-08 -0.00724456971511 0 0 0</pose>
+          <inertia>
+            <ixx>8.91286399565e-05</ixx>
+            <iyy>8.91388044693e-05</iyy>
+            <izz>0.000125494843815</izz>
+            <ixy>1.27131242816e-12</ixy>
+            <ixz>-6.35733243826e-09</ixz>
+            <iyz>1.85550241838e-09</iyz>
+          </inertia>
+        </inertial>
+        <visual name="origin">
+          <geometry>
+            <sphere>
+              <radius>0.008</radius>
+            </sphere>
+          </geometry>
+        </visual>
+      </link>
+      <joint name="world_to_chassis" type="fixed">
+        <parent>world</parent>
+        <child>Chassis</child>
+      </joint>
+      <joint name="FoldDrive" type="revolute">
+        <parent>YawCarrier</parent>
+        <child>Crank</child>
+        <pose relative_to="__model__">0.135469696437 -0.0934846293267 0.120500000447 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.986188016625 0.165629695 -2.27582346254e-18</xyz>
+          <limit>
+            <lower>0.0</lower>
+            <upper>0.5235987755982988</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="CrankCoupler" type="revolute">
+        <parent>Crank</parent>
+        <child>Coupler</child>
+        <pose relative_to="__model__">0.0231565652545 -0.102506867456 0.168131471214 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.986188016625 0.165629695 -2.27582346254e-18</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <mimic joint="FoldDrive" axis="axis">
+            <multiplier>-1</multiplier>
+            <offset>0</offset>
+            <reference>0</reference>
+          </mimic>
+        </axis>
+      </joint>
+      <joint name="CouplerArm" type="revolute">
+        <parent>Coupler</parent>
+        <child>Arm</child>
+        <pose relative_to="__model__">0.0330943506429 -0.0433355827716 0.163631407379 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.986188016625 0.165629695 -2.27582346254e-18</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <mimic joint="FoldDrive" axis="axis">
+            <multiplier>1</multiplier>
+            <offset>0</offset>
+            <reference>0</reference>
+          </mimic>
+        </axis>
+      </joint>
+      <joint name="CrankUWB" type="revolute">
+        <parent>Crank</parent>
+        <child>UWB</child>
+        <pose relative_to="__model__">0.0341014266766 -0.055451951459 0.289232919526 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.986188016625 0.165629695 -2.27582346254e-18</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <mimic joint="FoldDrive" axis="axis">
+            <multiplier>-1</multiplier>
+            <offset>0</offset>
+            <reference>0</reference>
+          </mimic>
+        </axis>
+      </joint>
+      <joint name="HeadPitch" type="revolute">
+        <parent>Arm</parent>
+        <child>Head</child>
+        <pose relative_to="__model__">0.0475110622158 -0.0178716816805 0.320999930215 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.986188016625 0.165629695 -2.27582346254e-18</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="GasBase" type="revolute">
+        <parent>YawCarrier</parent>
+        <child>GasBarrel</child>
+        <pose relative_to="__model__">0.0860444557501 -0.00609126825201 0.12100000146 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.986188016625 0.165629695 -2.27582346254e-18</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="GasArm" type="revolute">
+        <parent>Arm</parent>
+        <child>GasRod</child>
+        <pose relative_to="__model__">0.0872686789478 0.0011978812624 0.194323411745 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-0.986188016625 0.165629695 -2.27582346254e-18</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="GM6020Input" type="revolute">
+        <parent>Chassis</parent>
+        <child>MotorRotor</child>
+        <pose relative_to="__model__">0.0599999986589 0.0575414001942 0.0780000016093 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-9.33581988739e-17 -4.76049582286e-17 1</xyz>
+          <limit>
+            <lower>-0.17453292519943295</lower>
+            <upper>0.17453292519943295</upper>
+          </limit>
+        </axis>
+      </joint>
+      <joint name="Yaw2Output" type="revolute">
+        <parent>Chassis</parent>
+        <child>YawCarrier</child>
+        <pose relative_to="__model__">0.0839999988675 -0.0240000002086 0.0780000016093 0 0 0</pose>
+        <axis>
+          <xyz expressed_in="__model__">-9.33581988739e-17 -4.76049582286e-17 1</xyz>
+          <limit>
+            <lower>-0.17453292519943295</lower>
+            <upper>0.17453292519943295</upper>
+          </limit>
+          <mimic joint="GM6020Input" axis="axis">
+            <multiplier>1</multiplier>
+            <offset>0</offset>
+            <reference>0</reference>
+          </mimic>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+    </model>
+  </world>
+</sdf>

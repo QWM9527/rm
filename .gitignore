@@ -9,3 +9,18 @@ __pycache__/
 *.mcap
 *.pcd
 external/
+
+# Generated CAD preview mesh exceeds GitHub's single-file limit.
+src/simulation/rm_sentry_sim/meshes/sentry_*.obj
+
+# Regenerated from the user-provided Isaac Sim archive.
+src/simulation/rm_sentry_sim/full_chassis/meshes/
+
+# CAD-derived gimbal preview meshes; regenerate from the supplied archive.
+src/simulation/rm_sentry_sim/gimbal_preview/meshes/
+
+# Per-body CAD meshes for the kinematic pose preview.
+src/simulation/rm_sentry_sim/gimbal_preview/parts/
+
+# Stage-35 generated visual meshes.
+src/simulation/rm_sentry_sim/assembly35/meshes/

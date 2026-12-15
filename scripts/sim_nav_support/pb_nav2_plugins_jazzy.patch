@@ -1,0 +1,55 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c7aa8cd..b5b3994 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -14,13 +14,13 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+ find_package(ament_cmake_auto REQUIRED)
+ ament_auto_find_build_dependencies()
+ 
+-ament_auto_add_library(pb_back_up_frees_space_behavior SHARED
+-  src/behaviors/back_up_free_space.cpp
+-)
++# Jazzy simulation build: the Humble behavior uses incompatible Nav2 APIs.
++# The costmap layer remains enabled; the custom backup behavior is unavailable.
+ 
+-ament_auto_add_library(layers SHARED
++ament_auto_add_library(pb_intensity_voxel_layer SHARED
+   src/layers/intensity_voxel_layer.cpp
+ )
++target_link_libraries(pb_intensity_voxel_layer nav2_costmap_2d::layers)
+ 
+ if(BUILD_TESTING)
+   set(ament_cmake_clang_format_CONFIG_FILE "${CMAKE_SOURCE_DIR}/.clang-format")
+@@ -29,7 +29,6 @@ if(BUILD_TESTING)
+   ament_lint_auto_find_test_dependencies()
+ endif()
+ 
+-pluginlib_export_plugin_description_file(nav2_core behavior_plugin.xml)
+ pluginlib_export_plugin_description_file(nav2_costmap_2d costmap_plugins.xml)
+ 
+ ament_auto_package(
+diff --git a/costmap_plugins.xml b/costmap_plugins.xml
+index 4d3a411..7a25a29 100644
+--- a/costmap_plugins.xml
++++ b/costmap_plugins.xml
+@@ -1,5 +1,5 @@
+ <class_libraries>
+-  <library path="layers">
++  <library path="pb_intensity_voxel_layer">
+     <class type="pb_nav2_costmap_2d::IntensityVoxelLayer"     base_class_type="nav2_costmap_2d::Layer">
+       <description>Similar to obstacle costmap, but uses 3D voxel grid to store data.</description>
+     </class>
+diff --git a/src/layers/intensity_voxel_layer.cpp b/src/layers/intensity_voxel_layer.cpp
+index 6421db5..6ddd3a5 100644
+--- a/src/layers/intensity_voxel_layer.cpp
++++ b/src/layers/intensity_voxel_layer.cpp
+@@ -39,7 +39,8 @@ void IntensityVoxelLayer::onInitialize()
+     node->get_parameter(name_ + ".footprint_clearing_enabled").as_bool();
+   enabled_ = node->get_parameter(name_ + ".enabled").as_bool();
+   max_obstacle_height_ = node->get_parameter(name_ + ".max_obstacle_height").as_double();
+-  combination_method_ = node->get_parameter(name_ + ".combination_method").as_int();
++  combination_method_ = static_cast<nav2_costmap_2d::CombinationMethod>(
++    node->get_parameter(name_ + ".combination_method").as_int());
+ 
+   size_z_ = node->declare_parameter(name_ + ".z_voxels", 16);
+   origin_z_ = node->declare_parameter(name_ + ".origin_z", 16.0);
