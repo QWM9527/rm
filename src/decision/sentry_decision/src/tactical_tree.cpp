@@ -9,6 +9,7 @@
 #include <sentry_interfaces/msg/tactical_intent.hpp>
 #include <sentry_interfaces/msg/safety_status.hpp>
 #include <sentry_interfaces/msg/localization_status.hpp>
+#include <sentry_interfaces/msg/strategy_state.hpp>
 #include <chrono>
 #include <cmath>
 #include <iostream>
@@ -20,6 +21,7 @@ struct Engine {
   Input input; bool fresh=false, localized=false, motion=false, fire=false;
   std::string safety="SAFE_STOP",task="SAFE_STOP";bool recover=false;
   bool allow_operator_goal=false;
+  bool strategy_fresh=false,strategy_goal_valid=false;double strategy_goal_age_s=0.;std::string strategy_route_key;
   double hp_low=.30,hp_high=.75;int ammo_low=20,ammo_high=50;
   BT::BehaviorTreeFactory factory;BT::Tree tree;
   explicit Engine(const std::string& xml) {
@@ -30,6 +32,7 @@ struct Engine {
     condition("Interlock",[this]{return !motion||safety!="NORMAL";});
     condition("ResourcesLow",[this]{return recover;});
     condition("OperatorGoal",[this]{return allow_operator_goal&&input.operator_goal_valid&&std::isfinite(input.operator_goal_age_s)&&input.operator_goal_age_s>=0&&input.operator_goal_age_s<1.;});
+    condition("StrategyGoal",[this]{return strategy_fresh&&strategy_goal_valid&&std::isfinite(strategy_goal_age_s)&&strategy_goal_age_s>=0&&strategy_goal_age_s<.5&&!strategy_route_key.empty();});
     condition("BaseThreat",[this]{return input.base_threat;});
     condition("NeedsTunnel",[this]{return input.tunnel_required;});
     condition("EnemyValid",[this]{return input.target_tracking&&std::isfinite(input.target_age_s)&&input.target_age_s>=0&&input.target_age_s<.3&&std::isfinite(input.target_confidence)&&input.target_confidence>=.7&&input.target_confidence<=1&&std::isfinite(input.target_range_m)&&input.target_range_m>=.5&&input.target_range_m<=8.;});
@@ -51,7 +54,7 @@ struct Engine {
     tree.tickRoot();
 #endif
   }
-  bool nav()const{return task=="PATROL"||task=="RESUPPLY"||task=="RETREAT"||task=="DEFEND"||task=="OPERATOR_GOAL"||task=="TUNNEL_APPROACH";}
+  bool nav()const{return task=="PATROL"||task=="RESUPPLY"||task=="RETREAT"||task=="DEFEND"||task=="OPERATOR_GOAL"||task=="TUNNEL_APPROACH"||task=="STRATEGY_GOAL";}
   bool fire_allowed()const{return fresh&&localized&&motion&&safety=="NORMAL"&&fire&&task=="ENGAGE"&&input.aim_ready&&input.fire_solution_valid&&!input.heat_blocked&&!input.ally_in_line_of_fire&&input.ammo_remaining>0;}
 };
 class Decision:public rclcpp::Node{
@@ -60,6 +63,7 @@ class Decision:public rclcpp::Node{
  rclcpp::Subscription<Input>::SharedPtr state_sub_;
  rclcpp::Subscription<sentry_interfaces::msg::SafetyStatus>::SharedPtr safe_sub_;
  rclcpp::Subscription<sentry_interfaces::msg::LocalizationStatus>::SharedPtr loc_sub_;
+ rclcpp::Subscription<sentry_interfaces::msg::StrategyState>::SharedPtr strategy_sub_;sentry_interfaces::msg::StrategyState strategy_;Clock::time_point strategy_at_{};
  rclcpp::Publisher<sentry_interfaces::msg::TacticalIntent>::SharedPtr pub_;rclcpp::TimerBase::SharedPtr timer_;
  bool current(const std_msgs::msg::Header& h){double age=(now()-rclcpp::Time(h.stamp)).seconds();return age>=0&&age<.5;}
  public:Decision():Node("tactical_tree"),engine_(ament_index_cpp::get_package_share_directory("sentry_decision")+"/trees/rmul_3v3.xml"){
@@ -71,12 +75,15 @@ class Decision:public rclcpp::Node{
    state_sub_=create_subscription<Input>("tactical/state",10,[this](Input::SharedPtr m){input_=*m;state_at_=Clock::now();});
    safe_sub_=create_subscription<sentry_interfaces::msg::SafetyStatus>("safety/status",10,[this](sentry_interfaces::msg::SafetyStatus::SharedPtr m){safety_=*m;safe_at_=Clock::now();});
    loc_sub_=create_subscription<sentry_interfaces::msg::LocalizationStatus>("localization/status",10,[this](sentry_interfaces::msg::LocalizationStatus::SharedPtr m){loc_=*m;loc_at_=Clock::now();});
+   strategy_sub_=create_subscription<sentry_interfaces::msg::StrategyState>("strategy/state",10,[this](sentry_interfaces::msg::StrategyState::SharedPtr m){strategy_=*m;strategy_at_=Clock::now();});
    pub_=create_publisher<sentry_interfaces::msg::TacticalIntent>("tactical/intent",10);
    timer_=create_wall_timer(std::chrono::milliseconds(100),[this]{
      auto fresh=[](Clock::time_point t){return std::chrono::duration<double>(Clock::now()-t).count()<.5;};
      engine_.input=input_;engine_.fresh=fresh(state_at_)&&fresh(safe_at_)&&fresh(loc_at_)&&current(input_.header)&&current(safety_.header)&&current(loc_.header)&&input_.source_version==1&&safety_.source_version==1&&loc_.source_version==1&&input_.valid&&std::isfinite(input_.hp_ratio)&&input_.hp_ratio>=0&&input_.hp_ratio<=1;
-     engine_.localized=loc_.tracking_ok&&!loc_.relocalizing;engine_.safety=safety_.state;engine_.motion=safety_.motion_permitted;engine_.fire=safety_.fire_permitted;engine_.tick();
-     sentry_interfaces::msg::TacticalIntent m;m.header.stamp=now();m.header.frame_id="map";m.source_version=1;m.sequence=seq_++;m.task=engine_.task;m.route_key=m.task;m.reason="Reactive priority: "+m.task;m.valid_for_s=.3;m.navigation_requested=engine_.fresh&&engine_.nav();m.fire_permitted=engine_.fire_allowed();pub_->publish(m);
+     engine_.localized=loc_.tracking_ok&&!loc_.relocalizing;engine_.safety=safety_.state;engine_.motion=safety_.motion_permitted;engine_.fire=safety_.fire_permitted;
+     engine_.strategy_fresh=fresh(strategy_at_)&&current(strategy_.header)&&strategy_.source_version==1&&strategy_.valid;engine_.strategy_goal_valid=strategy_.strategy_goal_valid;engine_.strategy_goal_age_s=strategy_.strategy_goal_age_s;engine_.strategy_route_key=strategy_.strategy_goal_route_key;
+     engine_.tick();
+     sentry_interfaces::msg::TacticalIntent m;m.header.stamp=now();m.header.frame_id="map";m.source_version=1;m.sequence=seq_++;m.task=engine_.task;m.route_key=engine_.task=="STRATEGY_GOAL"?engine_.strategy_route_key:m.task;m.reason="Reactive priority: "+m.task;m.valid_for_s=.3;m.navigation_requested=engine_.fresh&&engine_.nav();m.fire_permitted=engine_.fire_allowed();pub_->publish(m);
    });
  }
 };
@@ -97,6 +104,9 @@ int scenarios(const std::string& xml){
  e.input.match_active=true;e.input.hp_ratio=1.;e.input.ammo_remaining=100;e.input.at_supply=false;e.input.tunnel_required=false;e.input.target_tracking=false;e.input.operator_goal_valid=false;expect("PATROL");
  e.input.operator_goal_valid=true;e.input.operator_goal_age_s=.1;e.allow_operator_goal=false;expect("PATROL");
  e.allow_operator_goal=true;expect("OPERATOR_GOAL");e.input.operator_goal_valid=false;expect("PATROL");
+ e.strategy_fresh=true;e.strategy_goal_valid=true;e.strategy_goal_age_s=.1;e.strategy_route_key="STRATEGY_GOAL";expect("STRATEGY_GOAL");
+ e.strategy_goal_age_s=.6;expect("PATROL");
+ e.strategy_goal_age_s=.1;e.strategy_goal_valid=false;expect("PATROL");
  std::cout<<"PASS: "<<count<<" tactical scenarios plus firing interlock checks\n";return 0;
 }
 int main(int argc,char**argv){try{
