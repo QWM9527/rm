@@ -12,6 +12,7 @@ from sentry_interfaces.msg import (
     MatchState,
     PerceptionContact,
     PerceptionContacts,
+    StrategyState,
     TacticalState,
 )
 
@@ -66,11 +67,15 @@ def main():
     aim.target_confidence = 0.9
     aim.target_range_m = 3.0
     aim.heat_blocked = False
+    strategy = StrategyState()
+    strategy.source_version = 1
+    strategy.valid = True
     latest = []
     for cls, topic in (
         (MatchState, "match/state"),
         (PerceptionContacts, "perception/contacts"),
         (AimStatus, "vision/aim_status"),
+        (StrategyState, "strategy/state"),
     ):
         setattr(node, "pub_" + topic.split("/")[0], node.create_publisher(cls, topic, 10))
     node.create_subscription(TacticalState, "tactical/state", lambda m: latest.append(m), 10)
@@ -87,11 +92,12 @@ def main():
 
     def publish():
         now = node.get_clock().now().to_msg()
-        for message in (match, contacts, aim):
+        for message in (match, contacts, aim, strategy):
             message.header.stamp = now
         node.pub_match.publish(match)
         node.pub_perception.publish(contacts)
         node.pub_vision.publish(aim)
+        node.pub_strategy.publish(strategy)
 
     def spin(seconds):
         end = time.monotonic() + seconds
@@ -150,9 +156,18 @@ def main():
         contacts.coverage_complete = True
         aim.valid = False
         expect(lambda m: not m.target_tracking and m.heat_blocked)
+        strategy.base_threat = True
+        strategy.tunnel_required = True
+        strategy.tunnel_route_confirmed = True
+        expect(
+            lambda m: m.base_threat
+            and m.tunnel_required
+            and m.tunnel_route_confirmed
+        )
         print(
             "PASS: tactical input target handoff, friend/unknown line-of-fire, "
-            "coverage gating, target-class rejection, invalid aim fail-closed"
+            "coverage gating, target-class rejection, invalid aim fail-closed, "
+            "strategy base-threat/tunnel field copy"
         )
     finally:
         process.terminate()

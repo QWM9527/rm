@@ -39,9 +39,21 @@ def perception(*contacts, valid=True, coverage_complete=True):
     )
 
 
-def contact(classification, confidence=0.9, age_s=0.1):
+def contact(
+    classification,
+    confidence=0.9,
+    age_s=0.1,
+    map_position_valid=False,
+    map_x_m=0.0,
+    map_y_m=0.0,
+):
     return ContactSnapshot(
-        classification=classification, confidence=confidence, age_s=age_s
+        classification=classification,
+        confidence=confidence,
+        age_s=age_s,
+        map_x_m=map_x_m,
+        map_y_m=map_y_m,
+        map_position_valid=map_position_valid,
     )
 
 
@@ -140,3 +152,79 @@ def test_invalid_confidences_do_not_change_posture():
         result = evaluate(match(), perception(contact('ENEMY', confidence), contact('ENEMY', confidence)))
         assert result.local_enemy_count == 0
         assert result.posture == AGGRESSIVE
+
+
+def test_enemy_near_defended_point_sets_base_threat():
+    cfg = StrategyConfig(defended_points=((1.0, 2.0),), base_threat_radius_m=0.5)
+    enemy = contact(
+        "ENEMY",
+        map_position_valid=True,
+        map_x_m=1.1,
+        map_y_m=2.2,
+    )
+    result = evaluate(match(), perception(enemy), config=cfg)
+    assert result.base_threat
+
+
+def test_enemy_far_or_without_map_position_does_not_set_base_threat():
+    cfg = StrategyConfig(defended_points=((1.0, 2.0),), base_threat_radius_m=0.5)
+    for enemy in (
+        contact("ENEMY", map_position_valid=True, map_x_m=4.0, map_y_m=4.0),
+        contact("ENEMY", map_position_valid=False, map_x_m=1.0, map_y_m=2.0),
+    ):
+        result = evaluate(match(), perception(enemy), config=cfg)
+        assert not result.base_threat
+
+
+def test_friend_or_untrusted_contact_does_not_set_base_threat():
+    cfg = StrategyConfig(defended_points=((1.0, 2.0),), base_threat_radius_m=0.5)
+    for contact_value in (
+        contact("FRIEND", map_position_valid=True, map_x_m=1.0, map_y_m=2.0),
+        contact(
+            "ENEMY",
+            confidence=0.2,
+            map_position_valid=True,
+            map_x_m=1.0,
+            map_y_m=2.0,
+        ),
+        contact(
+            "ENEMY",
+            age_s=2.0,
+            map_position_valid=True,
+            map_x_m=1.0,
+            map_y_m=2.0,
+        ),
+    ):
+        result = evaluate(match(), perception(contact_value), config=cfg)
+        assert not result.base_threat
+
+
+def test_base_threat_does_not_require_full_coverage_for_visible_enemy():
+    cfg = StrategyConfig(defended_points=((1.0, 2.0),), base_threat_radius_m=0.5)
+    enemy = contact("ENEMY", map_position_valid=True, map_x_m=1.0, map_y_m=2.0)
+    result = evaluate(
+        match(phase="MID"), perception(enemy, coverage_complete=False), config=cfg
+    )
+    assert result.base_threat
+    assert result.local_enemy_count == 0
+
+
+def test_tunnel_route_requirement_and_confirmation():
+    enemy_goal = match(phase="EARLY")
+    required_only = StrategyConfig(
+        tunnel_required_routes=("STRATEGY_GOAL",),
+        tunnel_confirmed_routes=(),
+    )
+    result = evaluate(enemy_goal, config=required_only)
+    assert result.tunnel_required
+    assert not result.tunnel_route_confirmed
+
+    confirmed = StrategyConfig(
+        tunnel_required_routes=("STRATEGY_GOAL",),
+        tunnel_confirmed_routes=("STRATEGY_GOAL",),
+    )
+    result = evaluate(enemy_goal, config=confirmed)
+    assert result.tunnel_required and result.tunnel_route_confirmed
+
+    result = evaluate(enemy_goal, config=StrategyConfig())
+    assert not result.tunnel_required and not result.tunnel_route_confirmed

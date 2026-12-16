@@ -11,6 +11,9 @@ string posture               # AGGRESSIVE / BALANCED / DEFENSIVE
 bool strategy_goal_valid
 float32 strategy_goal_age_s
 string strategy_goal_route_key
+bool base_threat             # an observed ENEMY is within the configured defended area
+bool tunnel_required         # the selected strategy route crosses a tunnel
+bool tunnel_route_confirmed  # the selected tunnel route was pre-confirmed/validated
 uint32 local_enemy_count
 uint32 local_friend_count
 bool local_superiority_ok

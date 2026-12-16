@@ -41,6 +41,9 @@ class ContactSnapshot:
     classification: str = UNKNOWN
     confidence: float = 0.0
     age_s: float = 0.0
+    map_x_m: float = 0.0
+    map_y_m: float = 0.0
+    map_position_valid: bool = False
 
 
 @dataclass(frozen=True)
@@ -60,6 +63,10 @@ class StrategyConfig:
     perception_confidence_min: float = 0.7
     perception_age_max_s: float = 0.5
     local_superiority_margin: int = 0
+    defended_points: tuple = ()
+    base_threat_radius_m: float = 1.5
+    tunnel_required_routes: tuple = ()
+    tunnel_confirmed_routes: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -73,6 +80,9 @@ class StrategyDecision:
     local_friend_count: int
     local_superiority_ok: bool
     reason: str
+    base_threat: bool = False
+    tunnel_required: bool = False
+    tunnel_route_confirmed: bool = False
 
 
 def _finite(value):
@@ -95,7 +105,8 @@ def evaluate(match, perception=None, config=None):
     usable = bool(perception.valid and perception.coverage_complete)
     enemies = 0
     friends = 0
-    if usable:
+    accepted_enemies = []
+    if perception.valid:
         for contact in perception.contacts:
             if contact.classification not in (FRIEND, ENEMY):
                 continue
@@ -108,15 +119,33 @@ def evaluate(match, perception=None, config=None):
             if not 0.0 <= contact.age_s <= cfg.perception_age_max_s:
                 continue
             if contact.classification == ENEMY:
-                enemies += 1
-            else:
+                accepted_enemies.append(contact)
+                if usable:
+                    enemies += 1
+            elif usable:
                 friends += 1
     local_superiority_ok = bool(
         usable and enemies <= friends + 1 + cfg.local_superiority_margin
     )
+    base_threat = False
+    if match.valid and perception.valid and cfg.defended_points:
+        for contact in accepted_enemies:
+            if (
+                not contact.map_position_valid
+                or not _finite(contact.map_x_m)
+                or not _finite(contact.map_y_m)
+            ):
+                continue
+            if any(
+                math.hypot(contact.map_x_m - point[0], contact.map_y_m - point[1])
+                <= cfg.base_threat_radius_m
+                for point in cfg.defended_points
+            ):
+                base_threat = True
+                break
     local_text = (
         f"local usable={usable}, enemy={enemies}, friend={friends}, "
-        f"superiority_ok={local_superiority_ok}"
+        f"superiority_ok={local_superiority_ok}, base_threat={base_threat}"
     )
 
     if not match.valid:
@@ -128,13 +157,13 @@ def evaluate(match, perception=None, config=None):
         reason = "not playing"
         return StrategyDecision(
             True, phase, BALANCED, False, "", enemies, friends,
-            local_superiority_ok, f"{reason}; {local_text}"
+            local_superiority_ok, f"{reason}; {local_text}", base_threat=base_threat
         )
     if not phase_known or phase in ("PREP", "PAUSED", "ENDED"):
         reason = "phase has no active strategy"
         return StrategyDecision(
             True, phase, BALANCED, False, "", enemies, friends,
-            local_superiority_ok, f"{reason}; {local_text}"
+            local_superiority_ok, f"{reason}; {local_text}", base_threat=base_threat
         )
 
     if not cfg.aggressive_enabled:
@@ -164,7 +193,11 @@ def evaluate(match, perception=None, config=None):
         and not match.paused
         and match.alive
     )
-    reason = f"phase={phase}, posture={posture}; {local_text}"
+    tunnel_required = bool(goal_valid and route in cfg.tunnel_required_routes)
+    tunnel_route_confirmed = bool(
+        tunnel_required and route in cfg.tunnel_confirmed_routes
+    )
+    reason = f"phase={phase}, posture={posture}, base_threat={base_threat}; {local_text}"
     return StrategyDecision(
         True,
         phase,
@@ -175,4 +208,7 @@ def evaluate(match, perception=None, config=None):
         friends,
         local_superiority_ok,
         reason,
+        base_threat=base_threat,
+        tunnel_required=tunnel_required,
+        tunnel_route_confirmed=tunnel_route_confirmed,
     )

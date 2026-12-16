@@ -1,14 +1,19 @@
 """ROS 2 adapter for the autonomous strategy policy."""
 
+import json
+import math
+
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.time import Time
+from tf2_ros import Buffer, TransformException, TransformListener
 
 from sentry_interfaces.msg import (
     MatchState,
     PerceptionContact,
     PerceptionContacts,
+    SafetyStatus,
     StrategyState,
 )
 
@@ -22,6 +27,50 @@ from .logic import (
     StrategyConfig,
     evaluate,
 )
+
+TUNNEL_ACTIVE_STATES = (
+    "APPROACH_TUNNEL",
+    "ALIGN",
+    "FOLD_WHILE_MOVING",
+    "STOP_AND_FOLD",
+    "VERIFY_FOLDED",
+    "PASS_TUNNEL",
+    "EXIT_AND_UNFOLD",
+    "VERIFY_READY",
+)
+TUNNEL_PASSED_STATES = ("PASS_TUNNEL", "EXIT_AND_UNFOLD", "VERIFY_READY")
+
+
+def _parse_json(raw, label):
+    try:
+        return json.loads(raw)
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"{label} must be valid JSON") from error
+
+
+def _parse_points(raw):
+    value = _parse_json(raw, "defended_points_json")
+    if not isinstance(value, list):
+        raise ValueError("defended_points_json must be a list of [x, y]")
+    points = []
+    for item in value:
+        if not isinstance(item, (list, tuple)) or len(item) != 2:
+            raise ValueError("each defended point must be [x, y]")
+        try:
+            x, y = float(item[0]), float(item[1])
+        except (TypeError, ValueError) as error:
+            raise ValueError("each defended point must be numeric") from error
+        if not (math.isfinite(x) and math.isfinite(y)):
+            raise ValueError("defended points must be finite")
+        points.append((x, y))
+    return tuple(points)
+
+
+def _parse_routes(raw, label):
+    value = _parse_json(raw, label)
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise ValueError(f"{label} must be a list of route-key strings")
+    return tuple(value)
 
 
 class StrategyAdapter(Node):
@@ -38,10 +87,40 @@ class StrategyAdapter(Node):
         lead_threshold = float(
             self.declare_parameter("control_degree_lead_threshold", 0.0).value
         )
-        if self._timeout_s <= 0 or age_max <= 0 or margin < 0 or lead_threshold < 0:
+        defended_points = _parse_points(
+            str(self.declare_parameter("defended_points_json", "[]").value)
+        )
+        threat_radius = float(
+            self.declare_parameter("base_threat_radius_m", 1.5).value
+        )
+        required_routes = _parse_routes(
+            str(
+                self.declare_parameter("tunnel_required_routes_json", "[]").value
+            ),
+            "tunnel_required_routes_json",
+        )
+        confirmed_routes = _parse_routes(
+            str(
+                self.declare_parameter("tunnel_confirmed_routes_json", "[]").value
+            ),
+            "tunnel_confirmed_routes_json",
+        )
+        self._map_frame = str(self.declare_parameter("map_frame", "map").value)
+        self._perception_frame = str(
+            self.declare_parameter("perception_frame", "base_link").value
+        )
+        if (
+            self._timeout_s <= 0
+            or age_max <= 0
+            or margin < 0
+            or lead_threshold < 0
+            or threat_radius <= 0
+        ):
             raise ValueError("invalid strategy input/limit parameters")
         if not 0.0 <= confidence <= 1.0:
             raise ValueError("perception_confidence_min must be in [0, 1]")
+        if not self._map_frame or not self._perception_frame:
+            raise ValueError("map_frame and perception_frame must be non-empty")
 
         self._cfg = StrategyConfig(
             aggressive_enabled=bool(
@@ -60,16 +139,28 @@ class StrategyAdapter(Node):
             perception_confidence_min=confidence,
             perception_age_max_s=age_max,
             local_superiority_margin=margin,
+            defended_points=defended_points,
+            base_threat_radius_m=threat_radius,
+            tunnel_required_routes=required_routes,
+            tunnel_confirmed_routes=confirmed_routes,
         )
 
         self._match = None
         self._match_at = None
         self._contacts = None
         self._contacts_at = None
+        self._safety = None
+        self._safety_at = None
+        self._tunnel_active_route = None
+        self._tunnel_pass_seen = False
+        self._tunnel_done_route = None
+        self._tf_buffer = Buffer()
+        self._tf_listener = TransformListener(self._tf_buffer, self)
         self.create_subscription(MatchState, "match/state", self._on_match, 10)
         self.create_subscription(
             PerceptionContacts, "perception/contacts", self._on_contacts, 10
         )
+        self.create_subscription(SafetyStatus, "safety/status", self._on_safety, 10)
         self._pub = self.create_publisher(StrategyState, "strategy/state", 10)
         self.create_timer(0.1, self._tick)
         self.get_logger().info(
@@ -84,6 +175,10 @@ class StrategyAdapter(Node):
     def _on_contacts(self, msg):
         self._contacts = msg
         self._contacts_at = self.get_clock().now()
+
+    def _on_safety(self, msg):
+        self._safety = msg
+        self._safety_at = self.get_clock().now()
 
     def _fresh(self, stamp):
         age = (self.get_clock().now() - Time.from_msg(stamp)).nanoseconds * 1e-9
@@ -124,7 +219,28 @@ class StrategyAdapter(Node):
             or not msg.valid
         ):
             return PerceptionSnapshot()
-        transit_age = max(0.0, (self.get_clock().now() - Time.from_msg(msg.header.stamp)).nanoseconds * 1e-9)
+        transit_age = max(
+            0.0,
+            (self.get_clock().now() - Time.from_msg(msg.header.stamp)).nanoseconds
+            * 1e-9,
+        )
+        frame = str(msg.header.frame_id) or getattr(
+            self, "_perception_frame", "base_link"
+        )
+        transform = None
+        needs_transform = any(
+            item.position_valid
+            and math.isfinite(float(item.relative_x_m))
+            and math.isfinite(float(item.relative_y_m))
+            for item in msg.contacts
+        )
+        try:
+            if needs_transform and frame != self._map_frame:
+                transform = self._tf_buffer.lookup_transform(
+                    self._map_frame, frame, Time.from_msg(msg.header.stamp)
+                )
+        except TransformException:
+            transform = None
         contents = []
         for item in msg.contacts:
             if item.classification == PerceptionContact.CLASS_FRIEND:
@@ -133,11 +249,46 @@ class StrategyAdapter(Node):
                 classification = ENEMY
             else:
                 classification = UNKNOWN
+            map_x = 0.0
+            map_y = 0.0
+            map_valid = False
+            if (
+                item.position_valid
+                and math.isfinite(float(item.relative_x_m))
+                and math.isfinite(float(item.relative_y_m))
+            ):
+                x = float(item.relative_x_m)
+                y = float(item.relative_y_m)
+                if frame == self._map_frame:
+                    map_x, map_y, map_valid = x, y, True
+                elif transform is not None:
+                    q = transform.transform.rotation
+                    norm = math.sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w)
+                    if norm > 0.0:
+                        qx, qy, qz, qw = q.x / norm, q.y / norm, q.z / norm, q.w / norm
+                        xr = (
+                            (1.0 - 2.0 * (qy * qy + qz * qz)) * x
+                            + 2.0 * (qx * qy - qz * qw) * y
+                        )
+                        yr = (
+                            2.0 * (qx * qy + qz * qw) * x
+                            + (1.0 - 2.0 * (qx * qx + qz * qz)) * y
+                        )
+                        map_x = xr + transform.transform.translation.x
+                        map_y = yr + transform.transform.translation.y
+                        map_valid = True
             contents.append(
                 ContactSnapshot(
                     classification=classification,
                     confidence=float(item.confidence),
-                    age_s=(float(item.age_s) + transit_age if float(item.age_s) >= 0 else float(item.age_s)),
+                    age_s=(
+                        float(item.age_s) + transit_age
+                        if float(item.age_s) >= 0
+                        else float(item.age_s)
+                    ),
+                    map_x_m=map_x,
+                    map_y_m=map_y,
+                    map_position_valid=map_valid,
                 )
             )
         return PerceptionSnapshot(
@@ -150,6 +301,43 @@ class StrategyAdapter(Node):
         match = self._match_snapshot()
         perception = self._perception_snapshot()
         decision = evaluate(match, perception, self._cfg)
+        safety_state = None
+        if (
+            self._safety is not None
+            and self._safety_at is not None
+            and self._fresh(self._safety.header.stamp)
+            and self._safety.source_version == 1
+        ):
+            safety_state = str(self._safety.state)
+        tunnel_required = decision.tunnel_required
+        route_key = decision.strategy_goal_route_key
+        if not decision.tunnel_required:
+            self._tunnel_active_route = None
+            self._tunnel_pass_seen = False
+            self._tunnel_done_route = None
+        else:
+            if (
+                self._tunnel_done_route is not None
+                and self._tunnel_done_route != route_key
+            ):
+                self._tunnel_done_route = None
+                self._tunnel_active_route = None
+                self._tunnel_pass_seen = False
+            if self._tunnel_done_route == route_key:
+                tunnel_required = False
+            if safety_state in TUNNEL_ACTIVE_STATES and tunnel_required:
+                if self._tunnel_active_route is None:
+                    self._tunnel_active_route = route_key
+                if safety_state in TUNNEL_PASSED_STATES:
+                    self._tunnel_pass_seen = True
+            elif safety_state == "NORMAL" and self._tunnel_active_route is not None:
+                if self._tunnel_pass_seen:
+                    self._tunnel_done_route = self._tunnel_active_route
+                self._tunnel_active_route = None
+                self._tunnel_pass_seen = False
+                if self._tunnel_done_route == route_key:
+                    tunnel_required = False
+        tunnel_confirmed = bool(tunnel_required and decision.tunnel_route_confirmed)
         out = StrategyState()
         out.header.stamp = self.get_clock().now().to_msg()
         out.header.frame_id = "map"
@@ -166,6 +354,9 @@ class StrategyAdapter(Node):
             goal_age = (self.get_clock().now() - Time.from_msg(self._match.header.stamp)).nanoseconds * 1e-9
         out.strategy_goal_age_s = max(0.0, min(goal_age, self._timeout_s))
         out.strategy_goal_route_key = decision.strategy_goal_route_key
+        out.base_threat = decision.base_threat
+        out.tunnel_required = tunnel_required
+        out.tunnel_route_confirmed = tunnel_confirmed
         out.local_enemy_count = decision.local_enemy_count
         out.local_friend_count = decision.local_friend_count
         out.local_superiority_ok = decision.local_superiority_ok

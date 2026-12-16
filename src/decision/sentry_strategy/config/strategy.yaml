@@ -10,3 +10,12 @@ strategy_adapter:
     perception_age_max_s: 0.5
     local_superiority_margin: 0
     input_timeout_s: 0.5
+    # Map coordinates of defended control points and the threat radius.
+    defended_points_json: "[]"
+    base_threat_radius_m: 1.5
+    # Route keys whose configured path crosses a tunnel. A route must be in
+    # both lists for tunnel_route_confirmed to be true.
+    tunnel_required_routes_json: "[]"
+    tunnel_confirmed_routes_json: "[]"
+    map_frame: map
+    perception_frame: base_link

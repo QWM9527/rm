@@ -10,6 +10,7 @@ from sentry_interfaces.msg import (
     MatchState,
     PerceptionContact,
     PerceptionContacts,
+    StrategyState,
     TacticalState,
 )
 
@@ -69,11 +70,16 @@ class TacticalInputAdapter(Node):
         self._contacts_at = None
         self._aim = None
         self._aim_at = None
+        self._strategy = None
+        self._strategy_at = None
         self.create_subscription(MatchState, "match/state", self._on_match, 10)
         self.create_subscription(
             PerceptionContacts, "perception/contacts", self._on_contacts, 10
         )
         self.create_subscription(AimStatus, "vision/aim_status", self._on_aim, 10)
+        self.create_subscription(
+            StrategyState, "strategy/state", self._on_strategy, 10
+        )
         self._pub = self.create_publisher(TacticalState, "tactical/state", 10)
         self.create_timer(0.1, self._tick)
         self.get_logger().info("tactical input adapter ready")
@@ -89,6 +95,10 @@ class TacticalInputAdapter(Node):
     def _on_aim(self, msg):
         self._aim = msg
         self._aim_at = self.get_clock().now()
+
+    def _on_strategy(self, msg):
+        self._strategy = msg
+        self._strategy_at = self.get_clock().now()
 
     def _fresh(self, stamp):
         age = (self.get_clock().now() - Time.from_msg(stamp)).nanoseconds * 1e-9
@@ -196,6 +206,19 @@ class TacticalInputAdapter(Node):
             self._aim_snapshot(),
             self._cfg,
         )
+        base_threat = False
+        tunnel_required = False
+        tunnel_route_confirmed = False
+        if (
+            self._strategy is not None
+            and self._strategy_at is not None
+            and self._fresh(self._strategy.header.stamp)
+            and self._strategy.source_version == 1
+            and self._strategy.valid
+        ):
+            base_threat = bool(self._strategy.base_threat)
+            tunnel_required = bool(self._strategy.tunnel_required)
+            tunnel_route_confirmed = bool(self._strategy.tunnel_route_confirmed)
         out = TacticalState()
         out.header.stamp = self.get_clock().now().to_msg()
         out.header.frame_id = "map"
@@ -207,7 +230,7 @@ class TacticalInputAdapter(Node):
         out.ammo_remaining = snapshot.ammo_remaining
         out.at_supply = snapshot.at_supply
         out.supply_available = snapshot.supply_available
-        out.base_threat = False
+        out.base_threat = base_threat
         out.target_tracking = snapshot.target_tracking
         out.target_age_s = snapshot.target_age_s
         out.target_confidence = snapshot.target_confidence
@@ -218,8 +241,8 @@ class TacticalInputAdapter(Node):
         out.heat_blocked = snapshot.heat_blocked
         out.operator_goal_valid = False
         out.operator_goal_age_s = 0.0
-        out.tunnel_required = False
-        out.tunnel_route_confirmed = False
+        out.tunnel_required = tunnel_required
+        out.tunnel_route_confirmed = tunnel_route_confirmed
         self._pub.publish(out)
 
 
