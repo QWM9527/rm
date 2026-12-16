@@ -11,11 +11,30 @@ jobs:
       - name: Dependencies
         shell: bash
         run: |
+          set -eo pipefail
           source /opt/ros/humble/setup.bash
           apt-get update
-          apt-get install -y python3-colcon-common-extensions python3-pytest python3-serial
-          rosdep update
-          rosdep install --from-paths src --ignore-src --rosdistro humble -y
+          apt-get install -y python3-colcon-common-extensions python3-pytest python3-serial python3-rosdep
+          update_ok=0
+          for attempt in 1 2 3; do
+            if rosdep update > /tmp/rosdep_update.log 2>&1; then
+              update_ok=1
+              break
+            fi
+            echo "rosdep update attempt ${attempt} failed"
+            sleep 10
+          done
+          if [ "${update_ok}" -ne 1 ]; then
+            tail -n 20 /tmp/rosdep_update.log
+            echo "::error title=rosdep update failed::$(tail -n 20 /tmp/rosdep_update.log | tr '\n' ' ' | head -c 900)"
+            exit 1
+          fi
+          if ! rosdep install --from-paths src --ignore-src --rosdistro humble -y > /tmp/rosdep_install.log 2>&1; then
+            tail -n 20 /tmp/rosdep_install.log
+            echo "::error title=rosdep install failed::$(tail -n 20 /tmp/rosdep_install.log | tr '\n' ' ' | head -c 900)"
+            exit 1
+          fi
+          tail -n 20 /tmp/rosdep_install.log
       - name: Build and test own packages
         shell: bash
         run: |
