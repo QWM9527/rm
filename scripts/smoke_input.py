@@ -159,15 +159,23 @@ def main():
         strategy.base_threat = True
         strategy.tunnel_required = True
         strategy.tunnel_route_confirmed = True
+        strategy.pursue_valid = True
+        strategy.pursue_target_id = 7
+        strategy.pursue_target_x_m = 1.25
+        strategy.pursue_target_y_m = 2.5
         expect(
             lambda m: m.base_threat
             and m.tunnel_required
             and m.tunnel_route_confirmed
+            and m.pursue_valid
+            and m.pursue_target_id == 7
+            and abs(m.pursue_target_x_m - 1.25) < 1e-6
+            and abs(m.pursue_target_y_m - 2.5) < 1e-6
         )
         print(
             "PASS: tactical input target handoff, friend/unknown line-of-fire, "
             "coverage gating, target-class rejection, invalid aim fail-closed, "
-            "strategy base-threat/tunnel field copy"
+            "strategy base-threat/tunnel/pursue field copy"
         )
     finally:
         process.terminate()

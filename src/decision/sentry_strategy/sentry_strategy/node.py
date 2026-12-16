@@ -2,6 +2,7 @@
 
 import json
 import math
+import time
 
 import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -20,6 +21,7 @@ from sentry_interfaces.msg import (
 from .logic import (
     FRIEND,
     ENEMY,
+    GOAL_PHASES,
     UNKNOWN,
     ContactSnapshot,
     MatchSnapshot,
@@ -109,18 +111,42 @@ class StrategyAdapter(Node):
         self._perception_frame = str(
             self.declare_parameter("perception_frame", "base_link").value
         )
+        self._robot_frame = str(
+            self.declare_parameter("robot_frame", "base_link").value
+        )
+        self._pursue_enabled = bool(
+            self.declare_parameter("pursue_enabled", False).value
+        )
+        self._chase_leash_m = float(
+            self.declare_parameter("chase_leash_m", 3.0).value
+        )
+        self._chase_max_target_range_m = float(
+            self.declare_parameter("chase_max_target_range_m", 8.0).value
+        )
+        self._chase_max_duration_s = float(
+            self.declare_parameter("chase_max_duration_s", 8.0).value
+        )
+        self._target_lost_timeout_s = float(
+            self.declare_parameter("target_lost_timeout_s", 0.5).value
+        )
         if (
             self._timeout_s <= 0
             or age_max <= 0
             or margin < 0
             or lead_threshold < 0
             or threat_radius <= 0
+            or self._chase_leash_m <= 0
+            or self._chase_max_target_range_m <= 0
+            or self._chase_max_duration_s <= 0
+            or self._target_lost_timeout_s < 0
         ):
             raise ValueError("invalid strategy input/limit parameters")
         if not 0.0 <= confidence <= 1.0:
             raise ValueError("perception_confidence_min must be in [0, 1]")
-        if not self._map_frame or not self._perception_frame:
-            raise ValueError("map_frame and perception_frame must be non-empty")
+        if not self._map_frame or not self._perception_frame or not self._robot_frame:
+            raise ValueError(
+                "map_frame, perception_frame and robot_frame must be non-empty"
+            )
 
         self._cfg = StrategyConfig(
             aggressive_enabled=bool(
@@ -154,6 +180,10 @@ class StrategyAdapter(Node):
         self._tunnel_active_route = None
         self._tunnel_pass_seen = False
         self._tunnel_done_route = None
+        self._pursue_target_id = None
+        self._pursue_anchor = None
+        self._pursue_started_at = None
+        self._pursue_cooldown_until = 0.0
         self._tf_buffer = Buffer()
         self._tf_listener = TransformListener(self._tf_buffer, self)
         self.create_subscription(MatchState, "match/state", self._on_match, 10)
@@ -279,6 +309,7 @@ class StrategyAdapter(Node):
                         map_valid = True
             contents.append(
                 ContactSnapshot(
+                    contact_id=int(item.id),
                     classification=classification,
                     confidence=float(item.confidence),
                     age_s=(
@@ -296,6 +327,121 @@ class StrategyAdapter(Node):
             coverage_complete=bool(msg.coverage_complete),
             contacts=tuple(contents),
         )
+
+    def _robot_pose(self):
+        try:
+            transform = self._tf_buffer.lookup_transform(
+                self._map_frame, self._robot_frame, Time()
+            )
+        except TransformException:
+            return None
+        return (
+            float(transform.transform.translation.x),
+            float(transform.transform.translation.y),
+        )
+
+    def _clear_pursuit(self):
+        self._pursue_target_id = None
+        self._pursue_anchor = None
+        self._pursue_started_at = None
+
+    def _update_pursuit(self, match, perception, decision, tunnel_required):
+        if (
+            not self._pursue_enabled
+            or not decision.valid
+            or not match.valid
+            or not match.match_active
+            or match.paused
+            or not match.alive
+            or decision.phase not in GOAL_PHASES
+            or not decision.local_superiority_ok
+            or decision.base_threat
+            or tunnel_required
+            or not perception.valid
+            or not perception.coverage_complete
+        ):
+            self._clear_pursuit()
+            return None
+        robot = self._robot_pose()
+        if robot is None:
+            self._clear_pursuit()
+            return None
+
+        eligible = {}
+        for contact in perception.contacts:
+            if contact.classification != ENEMY:
+                continue
+            if not (
+                self._cfg.perception_confidence_min
+                <= contact.confidence
+                <= 1.0
+            ):
+                continue
+            if not (
+                0.0 <= contact.age_s <= self._cfg.perception_age_max_s
+            ):
+                continue
+            if (
+                not contact.map_position_valid
+                or not math.isfinite(contact.map_x_m)
+                or not math.isfinite(contact.map_y_m)
+            ):
+                continue
+            if (
+                math.hypot(robot[0] - contact.map_x_m, robot[1] - contact.map_y_m)
+                > self._chase_max_target_range_m
+            ):
+                continue
+            eligible[contact.contact_id] = (contact.map_x_m, contact.map_y_m)
+
+        now = time.monotonic()
+        if self._pursue_target_id is not None:
+            target = eligible.get(self._pursue_target_id)
+            valid = (
+                target is not None
+                and self._pursue_anchor is not None
+                and self._pursue_started_at is not None
+                and now - self._pursue_started_at
+                <= self._chase_max_duration_s
+                and math.hypot(
+                    robot[0] - self._pursue_anchor[0],
+                    robot[1] - self._pursue_anchor[1],
+                )
+                <= self._chase_leash_m
+            )
+            if not valid:
+                self._clear_pursuit()
+                self._pursue_cooldown_until = (
+                    now + self._target_lost_timeout_s
+                )
+                return None
+            return (
+                self._pursue_target_id,
+                target[0],
+                target[1],
+            )
+
+        if now < self._pursue_cooldown_until:
+            return None
+        candidates = [
+            (
+                math.hypot(robot[0] - x, robot[1] - y),
+                contact_id,
+                x,
+                y,
+            )
+            for contact_id, (x, y) in eligible.items()
+        ]
+        candidates = [
+            item for item in candidates if item[0] <= self._chase_leash_m
+        ]
+        if not candidates:
+            return None
+        _, contact_id, x, y = min(candidates)
+        self._pursue_target_id = contact_id
+        self._pursue_anchor = robot
+        self._pursue_started_at = now
+        return contact_id, x, y
 
     def _tick(self):
         match = self._match_snapshot()
@@ -338,6 +484,9 @@ class StrategyAdapter(Node):
                 if self._tunnel_done_route == route_key:
                     tunnel_required = False
         tunnel_confirmed = bool(tunnel_required and decision.tunnel_route_confirmed)
+        pursuit = self._update_pursuit(
+            match, perception, decision, tunnel_required
+        )
         out = StrategyState()
         out.header.stamp = self.get_clock().now().to_msg()
         out.header.frame_id = "map"
@@ -357,6 +506,11 @@ class StrategyAdapter(Node):
         out.base_threat = decision.base_threat
         out.tunnel_required = tunnel_required
         out.tunnel_route_confirmed = tunnel_confirmed
+        out.pursue_valid = pursuit is not None
+        if pursuit is not None:
+            out.pursue_target_id = pursuit[0]
+            out.pursue_target_x_m = pursuit[1]
+            out.pursue_target_y_m = pursuit[2]
         out.local_enemy_count = decision.local_enemy_count
         out.local_friend_count = decision.local_friend_count
         out.local_superiority_ok = decision.local_superiority_ok

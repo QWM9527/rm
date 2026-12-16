@@ -7,3 +7,6 @@ string reason
 float32 valid_for_s
 bool navigation_requested
 bool fire_permitted
+uint32 target_id
+float32 target_x_m
+float32 target_y_m

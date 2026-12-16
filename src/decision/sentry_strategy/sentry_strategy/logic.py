@@ -38,6 +38,7 @@ class MatchSnapshot:
 
 @dataclass(frozen=True)
 class ContactSnapshot:
+    contact_id: int = 0
     classification: str = UNKNOWN
     confidence: float = 0.0
     age_s: float = 0.0

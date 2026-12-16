@@ -19,3 +19,10 @@ strategy_adapter:
     tunnel_confirmed_routes_json: "[]"
     map_frame: map
     perception_frame: base_link
+    robot_frame: base_link
+    # PURSUE is disabled until the dynamic-target execution adapter is wired.
+    pursue_enabled: false
+    chase_leash_m: 3.0
+    chase_max_target_range_m: 8.0
+    chase_max_duration_s: 8.0
+    target_lost_timeout_s: 0.5

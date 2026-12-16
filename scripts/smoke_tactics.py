@@ -37,7 +37,11 @@ def main():
         expect('PATROL');assert result[-1].task!='OPERATOR_GOAL'
         strategy.strategy_goal_valid=True;strategy.strategy_goal_age_s=.1;strategy.strategy_goal_route_key='STRATEGY_GOAL'
         expect('STRATEGY_GOAL');assert result[-1].route_key=='STRATEGY_GOAL'
-        print('PASS: ROS tactical selection, recovery hysteresis, preemption, fire interlock, stale-input stop, match-mode gate, strategy-goal route')
+        state.pursue_valid=True;state.pursue_target_id=7;state.pursue_target_x_m=1.;state.pursue_target_y_m=2.
+        expect('PURSUE');assert result[-1].route_key=='PURSUE' and result[-1].target_id==7
+        assert abs(result[-1].target_x_m-1.)<1e-6 and abs(result[-1].target_y_m-2.)<1e-6
+        state.pursue_valid=False;expect('STRATEGY_GOAL')
+        print('PASS: ROS tactical selection, recovery hysteresis, preemption, fire interlock, stale-input stop, match-mode gate, strategy-goal route, pursue task/target')
     finally:
         process.terminate()
         try:process.wait(timeout=5)

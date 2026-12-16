@@ -20,3 +20,7 @@ bool operator_goal_valid
 float32 operator_goal_age_s
 bool tunnel_required
 bool tunnel_route_confirmed
+bool pursue_valid
+uint32 pursue_target_id
+float32 pursue_target_x_m
+float32 pursue_target_y_m

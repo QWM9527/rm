@@ -35,6 +35,7 @@ struct Engine {
     condition("StrategyGoal",[this]{return strategy_fresh&&strategy_goal_valid&&std::isfinite(strategy_goal_age_s)&&strategy_goal_age_s>=0&&strategy_goal_age_s<.5&&!strategy_route_key.empty();});
     condition("BaseThreat",[this]{return input.base_threat;});
     condition("NeedsTunnel",[this]{return input.tunnel_required;});
+    condition("PursueValid",[this]{return input.pursue_valid&&std::isfinite(input.pursue_target_x_m)&&std::isfinite(input.pursue_target_y_m);});
     condition("EnemyValid",[this]{return input.target_tracking&&std::isfinite(input.target_age_s)&&input.target_age_s>=0&&input.target_age_s<.3&&std::isfinite(input.target_confidence)&&input.target_confidence>=.7&&input.target_confidence<=1&&std::isfinite(input.target_range_m)&&input.target_range_m>=.5&&input.target_range_m<=8.;});
     condition("Always",[]{return true;});
     factory.registerSimpleAction("Select",[this](BT::TreeNode& n){task=n.getInput<std::string>("task").value();if(task=="RECOVER")task=input.supply_available?(input.at_supply?"SUPPLY_WAIT":"RESUPPLY"):"RETREAT";if(task=="TUNNEL_APPROACH"&&!input.tunnel_route_confirmed)task="HOLD_TUNNEL";return BT::NodeStatus::SUCCESS;},{BT::InputPort<std::string>("task")});
@@ -54,7 +55,7 @@ struct Engine {
     tree.tickRoot();
 #endif
   }
-  bool nav()const{return task=="PATROL"||task=="RESUPPLY"||task=="RETREAT"||task=="DEFEND"||task=="OPERATOR_GOAL"||task=="TUNNEL_APPROACH"||task=="STRATEGY_GOAL";}
+  bool nav()const{return task=="PATROL"||task=="RESUPPLY"||task=="RETREAT"||task=="DEFEND"||task=="OPERATOR_GOAL"||task=="TUNNEL_APPROACH"||task=="PURSUE"||task=="STRATEGY_GOAL";}
   bool fire_allowed()const{return fresh&&localized&&motion&&safety=="NORMAL"&&fire&&task=="ENGAGE"&&input.aim_ready&&input.fire_solution_valid&&!input.heat_blocked&&!input.ally_in_line_of_fire&&input.ammo_remaining>0;}
 };
 class Decision:public rclcpp::Node{
@@ -83,7 +84,9 @@ class Decision:public rclcpp::Node{
      engine_.localized=loc_.tracking_ok&&!loc_.relocalizing;engine_.safety=safety_.state;engine_.motion=safety_.motion_permitted;engine_.fire=safety_.fire_permitted;
      engine_.strategy_fresh=fresh(strategy_at_)&&current(strategy_.header)&&strategy_.source_version==1&&strategy_.valid;engine_.strategy_goal_valid=strategy_.strategy_goal_valid;engine_.strategy_goal_age_s=strategy_.strategy_goal_age_s;engine_.strategy_route_key=strategy_.strategy_goal_route_key;
      engine_.tick();
-     sentry_interfaces::msg::TacticalIntent m;m.header.stamp=now();m.header.frame_id="map";m.source_version=1;m.sequence=seq_++;m.task=engine_.task;m.route_key=engine_.task=="STRATEGY_GOAL"?engine_.strategy_route_key:m.task;m.reason="Reactive priority: "+m.task;m.valid_for_s=.3;m.navigation_requested=engine_.fresh&&engine_.nav();m.fire_permitted=engine_.fire_allowed();pub_->publish(m);
+     sentry_interfaces::msg::TacticalIntent m;m.header.stamp=now();m.header.frame_id="map";m.source_version=1;m.sequence=seq_++;m.task=engine_.task;m.route_key=engine_.task=="STRATEGY_GOAL"?engine_.strategy_route_key:m.task;m.reason="Reactive priority: "+m.task;m.valid_for_s=.3;m.navigation_requested=engine_.fresh&&engine_.nav();m.fire_permitted=engine_.fire_allowed();
+     if(engine_.task=="PURSUE"){m.target_id=input_.pursue_target_id;m.target_x_m=input_.pursue_target_x_m;m.target_y_m=input_.pursue_target_y_m;}
+     pub_->publish(m);
    });
  }
 };
@@ -107,6 +110,11 @@ int scenarios(const std::string& xml){
  e.strategy_fresh=true;e.strategy_goal_valid=true;e.strategy_goal_age_s=.1;e.strategy_route_key="STRATEGY_GOAL";expect("STRATEGY_GOAL");
  e.strategy_goal_age_s=.6;expect("PATROL");
  e.strategy_goal_age_s=.1;e.strategy_goal_valid=false;expect("PATROL");
+ e.input.pursue_target_id=7;e.input.pursue_target_x_m=1.;e.input.pursue_target_y_m=2.;e.input.pursue_valid=true;expect("PURSUE");
+ e.input.pursue_target_x_m=std::numeric_limits<float>::quiet_NaN();expect("PATROL");
+ e.input.pursue_target_x_m=1.;e.strategy_fresh=true;e.strategy_goal_valid=true;e.strategy_goal_age_s=.1;e.strategy_route_key="STRATEGY_GOAL";expect("PURSUE");
+ e.input.pursue_valid=false;expect("STRATEGY_GOAL");
+ e.strategy_goal_valid=false;expect("PATROL");
  std::cout<<"PASS: "<<count<<" tactical scenarios plus firing interlock checks\n";return 0;
 }
 int main(int argc,char**argv){try{

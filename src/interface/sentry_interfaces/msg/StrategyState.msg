@@ -14,6 +14,10 @@ string strategy_goal_route_key
 bool base_threat             # an observed ENEMY is within the configured defended area
 bool tunnel_required         # the selected strategy route crosses a tunnel
 bool tunnel_route_confirmed  # the selected tunnel route was pre-confirmed/validated
+bool pursue_valid
+uint32 pursue_target_id
+float32 pursue_target_x_m
+float32 pursue_target_y_m
 uint32 local_enemy_count
 uint32 local_friend_count
 bool local_superiority_ok

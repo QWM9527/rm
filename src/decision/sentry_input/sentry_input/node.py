@@ -209,6 +209,10 @@ class TacticalInputAdapter(Node):
         base_threat = False
         tunnel_required = False
         tunnel_route_confirmed = False
+        pursue_valid = False
+        pursue_target_id = 0
+        pursue_target_x_m = 0.0
+        pursue_target_y_m = 0.0
         if (
             self._strategy is not None
             and self._strategy_at is not None
@@ -219,6 +223,10 @@ class TacticalInputAdapter(Node):
             base_threat = bool(self._strategy.base_threat)
             tunnel_required = bool(self._strategy.tunnel_required)
             tunnel_route_confirmed = bool(self._strategy.tunnel_route_confirmed)
+            pursue_valid = bool(self._strategy.pursue_valid)
+            pursue_target_id = int(self._strategy.pursue_target_id)
+            pursue_target_x_m = float(self._strategy.pursue_target_x_m)
+            pursue_target_y_m = float(self._strategy.pursue_target_y_m)
         out = TacticalState()
         out.header.stamp = self.get_clock().now().to_msg()
         out.header.frame_id = "map"
@@ -243,6 +251,10 @@ class TacticalInputAdapter(Node):
         out.operator_goal_age_s = 0.0
         out.tunnel_required = tunnel_required
         out.tunnel_route_confirmed = tunnel_route_confirmed
+        out.pursue_valid = pursue_valid
+        out.pursue_target_id = pursue_target_id
+        out.pursue_target_x_m = pursue_target_x_m
+        out.pursue_target_y_m = pursue_target_y_m
         self._pub.publish(out)
 
 
