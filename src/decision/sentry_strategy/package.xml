@@ -5,7 +5,7 @@
   <description>Autonomous strategy layer for RMUL 3v3 sentry</description>
   <maintainer email="QWM9527@users.noreply.github.com">QWM9527</maintainer>
   <license>Apache-2.0</license>
-  <buildtool_depend>ament_python</buildtool_depend>
+  <buildtool_depend>python3-setuptools</buildtool_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>sentry_interfaces</exec_depend>
   <exec_depend>std_msgs</exec_depend>
