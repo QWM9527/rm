@@ -13,8 +13,8 @@ operator interface and never commands the chassis or weapon directly.
 - `/safety/status` (`sentry_interfaces/SafetyStatus`): tunnel state progress
   used to clear a tunnel requirement after a successful passage.
 - `/strategy/state` (`sentry_interfaces/StrategyState`): normalized phase,
-  posture, strategy goal route key, base threat, tunnel requirement,
-  local counts and diagnostics.
+  posture, strategy goal route key, base threat, tunnel requirement, bounded
+  PURSUE target fields, local counts and diagnostics.
 
 The adapter selects `AGGRESSIVE` by default for `EARLY/MID`, uses
 `control_degree` in `LATE/END`, and downgrades to `DEFENSIVE` when complete
@@ -33,6 +33,16 @@ flag, not a live route-planner answer; the safety FSM and tunnel executor still
 own all entry/clearance interlocks. Once `SafetyStatus` shows a pass sequence
 and returns to `NORMAL`, the current route's requirement is cleared.
 
+Bounded PURSUE is disabled by default. With `pursue_enabled=true`, the adapter
+selects the nearest confirmed map-positioned `ENEMY` only when coverage is
+complete, local superiority holds, the base is not threatened, no tunnel
+requirement is active, and the target is within the initial leash. The first
+robot pose is kept as the chase anchor; `chase_leash_m`,
+`chase_max_target_range_m`, `chase_max_duration_s` and an anchor-based leash
+bound the chase, and target loss clears the selection with a
+`target_lost_timeout_s` reacquire cooldown. The dynamic navigation executor is
+not part of this package yet; `TacticalIntent` carries the target id/pose.
+
 ## Run
 
 ```bash
@@ -45,6 +55,8 @@ the active navigation route configuration. Motion and fire permission remain
 controlled by the existing safety chain and `TacticalIntent`.
 
 The phase/control-degree, base-threat, tunnel-route and completion-latch rules
-are covered by `test/test_strategy_logic.py` and the ROS smoke tests. Live
-route-planner confirmation, real referee/vision publishers, TF calibration and
-hardware bridges remain external integration work.
+are covered by `test/test_strategy_logic.py`; the ROS smoke tests also cover
+TF threat detection, tunnel completion and bounded PURSUE selection. Live
+route-planner confirmation, dynamic PURSUE execution, real referee/vision
+publishers, TF calibration and hardware bridges remain external integration
+work.
