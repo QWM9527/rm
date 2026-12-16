@@ -60,7 +60,7 @@ ros2 topic pub --once /mission/run std_msgs/msg/Bool '{data: true}'
 ros2 topic pub --once /mission/run std_msgs/msg/Bool '{data: false}'
 ```
 
-任务取消使用 Nav2 cancel；需要立即停止请发布 safety/estop=true。已增加三对三战术意图树 sentry_decision 与自主策略适配器 sentry_strategy，详见 [战术任务树](docs/战术任务树.md)（V0.1 实现）与 [整车战术](docs/整车战术.md)（V1.2 全自主·主动进攻方案）。策略适配器读取 `/match/state` 与 `/perception/contacts`，输出 `/strategy/state`；意图树只发布任务/许可意图，真实裁判接入、语义地图、感知相机/自瞄接口和 Nav2 执行适配仍待联调。`tactical_tree` 已加入 `match_mode` 参数（默认 `true`，比赛模式忽略 `OPERATOR_GOAL`；调试需显式传 `match_mode:=false`），不自动运行旧 patrol 或执行射击。
+任务取消使用 Nav2 cancel；需要立即停止请发布 safety/estop=true。已增加三对三战术意图树 sentry_decision、自主策略适配器 sentry_strategy 与目标/友军输入交接 sentry_input，详见 [战术任务树](docs/战术任务树.md)（V0.1 实现）与 [整车战术](docs/整车战术.md)（V1.2 全自主·主动进攻方案）。策略适配器读取 `/match/state` 与 `/perception/contacts`，输出 `/strategy/state`；输入交接将 `/vision/aim_status` 与感知接触匹配成 `/tactical/state`。意图树只发布任务/许可意图，真实裁判接入、语义地图、感知相机/自瞄发布者和 Nav2 执行适配仍待联调。`tactical_tree` 已加入 `match_mode` 参数（默认 `true`，比赛模式忽略 `OPERATOR_GOAL`；调试需显式传 `match_mode:=false`），不自动运行旧 patrol 或执行射击。
 
 参见 [接口与联调](docs/接口与联调.md)、[验证记录](docs/验证记录.md)、[第三方来源](THIRD_PARTY.md)。原有各模块目录保留，避免和参考源码混放。大地图、数据包、构建输出不进入 Git。
 
