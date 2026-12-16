@@ -29,7 +29,8 @@ jobs:
             echo "::error title=rosdep update failed::$(tail -n 20 /tmp/rosdep_update.log | tr '\n' ' ' | head -c 900)"
             exit 1
           fi
-          if ! rosdep install --from-paths src --ignore-src --rosdistro humble -y > /tmp/rosdep_install.log 2>&1; then
+          # rm_sentry_sim targets Jazzy/Gazebo Harmonic; this workflow builds the Humble packages only.
+          if ! rosdep install --from-paths src/hardware src/decision src/interface --ignore-src --rosdistro humble -y > /tmp/rosdep_install.log 2>&1; then
             tail -n 20 /tmp/rosdep_install.log
             echo "::error title=rosdep install failed::$(tail -n 20 /tmp/rosdep_install.log | tr '\n' ' ' | head -c 900)"
             exit 1
