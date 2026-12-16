@@ -101,7 +101,7 @@ def evaluate(match, perception=None, config=None):
                 continue
             if not _finite(contact.confidence):
                 continue
-            if contact.confidence < cfg.perception_confidence_min:
+            if not cfg.perception_confidence_min <= contact.confidence <= 1.0:
                 continue
             if not _finite(contact.age_s):
                 continue

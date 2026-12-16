@@ -124,6 +124,7 @@ class StrategyAdapter(Node):
             or not msg.valid
         ):
             return PerceptionSnapshot()
+        transit_age = max(0.0, (self.get_clock().now() - Time.from_msg(msg.header.stamp)).nanoseconds * 1e-9)
         contents = []
         for item in msg.contacts:
             if item.classification == PerceptionContact.CLASS_FRIEND:
@@ -136,7 +137,7 @@ class StrategyAdapter(Node):
                 ContactSnapshot(
                     classification=classification,
                     confidence=float(item.confidence),
-                    age_s=float(item.age_s),
+                    age_s=(float(item.age_s) + transit_age if float(item.age_s) >= 0 else float(item.age_s)),
                 )
             )
         return PerceptionSnapshot(

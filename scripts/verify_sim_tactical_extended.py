@@ -11,6 +11,7 @@ from nav_msgs.msg import Odometry
 from sentry_interfaces.msg import TacticalState,TacticalIntent,SafetyStatus,LocalizationStatus
 from tactical_navigation import TacticalNavigation
 routes={'PATROL':[.33,-2.02,0.],'DEFEND':[-4.8,-2.,0.],'RESUPPLY':[-.5,-2.,0.],'RETREAT':[-4.,-2.,0.]}
+routes['STRATEGY_GOAL']=list(routes['PATROL'])
 rclpy.init(args=['--ros-args','-p','use_sim_time:=true','-p','routes_json:='+"'"+json.dumps(routes)+"'",'-p','max_retries:=0','-p','goal_timeout:=120.0'])
 n=TacticalNavigation();source=Node('simulated_tactical_inputs');ex=SingleThreadedExecutor();ex.add_node(n);ex.add_node(source)
 state=TacticalState();state.source_version=1;state.valid=True;state.match_active=True;state.alive=True;state.hp_ratio=1.;state.ammo_remaining=100

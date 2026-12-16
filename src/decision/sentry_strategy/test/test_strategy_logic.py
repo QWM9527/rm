@@ -133,3 +133,10 @@ def test_low_confidence_and_stale_contacts_are_filtered():
     )
     decision = evaluate(match(phase="MID"), contacts)
     assert decision.local_enemy_count == 0
+
+
+def test_invalid_confidences_do_not_change_posture():
+    for confidence in (-1.0, 1.01, math.inf, math.nan):
+        result = evaluate(match(), perception(contact('ENEMY', confidence), contact('ENEMY', confidence)))
+        assert result.local_enemy_count == 0
+        assert result.posture == AGGRESSIVE
