@@ -27,3 +27,4 @@ jobs:
           python3 scripts/smoke_plugins.py
           ROS_DOMAIN_ID=123 ROS_LOCALHOST_ONLY=1 python3 scripts/smoke_tactics.py
           ROS_DOMAIN_ID=124 ROS_LOCALHOST_ONLY=1 python3 scripts/smoke_strategy.py
+          ROS_DOMAIN_ID=125 ROS_LOCALHOST_ONLY=1 python3 scripts/smoke_input.py
