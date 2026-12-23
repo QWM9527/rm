@@ -1,0 +1,107 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "passed",
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.3696959018707275,
+        -2.1194705963134766
+      ],
+      "completed": true
+    },
+    {
+      "task": "DEFEND",
+      "pose": [
+        -3.7088735103607178,
+        -1.5209153890609741
+      ],
+      "completed": true
+    },
+    {
+      "task": "RESUPPLY",
+      "pose": [
+        -3.5146801471710205,
+        -1.9227226972579956
+      ],
+      "completed": true
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "pose": [
+        -3.5146827697753906,
+        -1.9227203130722046
+      ],
+      "completed": false
+    },
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.3736190795898438,
+        -1.8844735622406006
+      ],
+      "completed": true
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "pose": [
+        -3.363308906555176,
+        -1.8862978219985962
+      ],
+      "completed": false
+    },
+    {
+      "task": "RELOCALIZE",
+      "pose": [
+        -3.3633058071136475,
+        -1.8862971067428589
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 10707.501354484
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 10708.800679817
+    },
+    {
+      "task": "RESUPPLY",
+      "route": "RESUPPLY",
+      "at": 10711.200591607
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "route": null,
+      "at": 10712.900726191
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 10713.000839264
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 10713.200954153
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "route": null,
+      "at": 10714.600596985
+    }
+  ],
+  "start": [
+    -3.3697242736816406,
+    -2.1194872856140137
+  ],
+  "end": [
+    -3.363269329071045,
+    -1.8862756490707397
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "scope": "Real tactical tree + Nav2; synthetic referee/health/localization flags; Gazebo truth pose; no real firing",
+  "status": "passed",
+  "path_length_m": 9.385264719331936,
+  "events": [
+    {
+      "task": "PATROL",
+      "pose": [
+        -3.15643310546875,
+        -2.1744167804718018
+      ],
+      "completed": false
+    },
+    {
+      "task": "DEFEND",
+      "pose": [
+        -4.82637882232666,
+        -2.119323968887329
+      ],
+      "completed": true
+    },
+    {
+      "task": "RESUPPLY",
+      "pose": [
+        -0.4798603057861328,
+        -1.9721546173095703
+      ],
+      "completed": true
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "pose": [
+        -0.47812700271606445,
+        -1.9683668613433838
+      ],
+      "completed": false
+    },
+    {
+      "task": "PATROL",
+      "pose": [
+        0.1888408064842224,
+        -2.0536794662475586
+      ],
+      "completed": true
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "pose": [
+        0.1956413984298706,
+        -2.052868366241455
+      ],
+      "completed": false
+    },
+    {
+      "task": "RELOCALIZE",
+      "pose": [
+        0.19564248621463776,
+        -2.052863121032715
+      ],
+      "completed": false
+    }
+  ],
+  "execution_events": [
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 10781.804184514
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 10782.300191199
+    },
+    {
+      "task": "DEFEND",
+      "route": "DEFEND",
+      "at": 10784.903503491
+    },
+    {
+      "task": "RESUPPLY",
+      "route": "RESUPPLY",
+      "at": 10790.103599732
+    },
+    {
+      "task": "SUPPLY_WAIT",
+      "route": null,
+      "at": 10803.502950276
+    },
+    {
+      "task": "PATROL",
+      "route": "PATROL",
+      "at": 10803.603273641
+    },
+    {
+      "task": "HOLD_TUNNEL",
+      "route": null,
+      "at": 10805.502941476
+    }
+  ],
+  "start": [
+    -3.369652509689331,
+    -2.119441270828247
+  ],
+  "end": [
+    0.1956428587436676,
+    -2.0528481006622314
+  ]
+}
