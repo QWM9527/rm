@@ -1,6 +1,7 @@
 small_gicp_relocalization:
   ros__parameters:
     use_sim_time: true
+    register_per_scan: true
     num_threads: 2
     num_neighbors: 20
     global_leaf_size: 0.15

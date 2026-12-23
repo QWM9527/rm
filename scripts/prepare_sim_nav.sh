@@ -11,6 +11,10 @@ if [[ ! -d "$sim_nav_repo/.git" ]]; then
 fi
 [[ "$(git -C "$sim_nav_repo" rev-parse HEAD)" == "$sim_nav_commit" ]] || { echo '上游仓库版本不匹配，不自动修改。' >&2; exit 1; }
 git -C "$sim_nav_repo" submodule update --init --recursive
+gicp_patch="$PWD/scripts/sim_nav_support/gicp_scan.patch"
+if ! git -C "$sim_nav_repo/small_gicp_relocalization" apply --reverse --check --quiet "$gicp_patch"; then
+  git -C "$sim_nav_repo/small_gicp_relocalization" apply "$gicp_patch"
+fi
 terrain_patch="$PWD/scripts/sim_nav_support/terrain_shutdown.patch"
 if ! git -C "$sim_nav_repo" apply --reverse --check --quiet "$terrain_patch"; then
   git -C "$sim_nav_repo" apply "$terrain_patch"

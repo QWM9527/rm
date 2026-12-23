@@ -1,0 +1,55 @@
+diff --git a/include/small_gicp_relocalization/small_gicp_relocalization.hpp b/include/small_gicp_relocalization/small_gicp_relocalization.hpp
+index 391a137..02665e2 100644
+--- a/include/small_gicp_relocalization/small_gicp_relocalization.hpp
++++ b/include/small_gicp_relocalization/small_gicp_relocalization.hpp
+@@ -66,4 +66,5 @@ private:
+   std::string current_scan_frame_id_;
+   std::string input_cloud_topic_;
++  bool register_per_scan_{false};
+   rclcpp::Time last_scan_time_;
+   Eigen::Isometry3d result_t_;
+diff --git a/src/small_gicp_relocalization.cpp b/src/small_gicp_relocalization.cpp
+index 44e499d..ad88732 100644
+--- a/src/small_gicp_relocalization.cpp
++++ b/src/small_gicp_relocalization.cpp
+@@ -90,6 +90,7 @@ SmallGicpRelocalizationNode::SmallGicpRelocalizationNode(const rclcpp::NodeOptio
+     target_, small_gicp::KdTreeBuilderOMP(num_threads_));
+
++  register_per_scan_ = this->declare_parameter<bool>("register_per_scan", false);
+   pcd_sub_ = this->create_subscription<sensor_msgs::msg::PointCloud2>(
+-    input_cloud_topic_, 10,
++    input_cloud_topic_, register_per_scan_ ? 1 : 10,
+     std::bind(&SmallGicpRelocalizationNode::registeredPcdCallback, this, std::placeholders::_1));
+
+@@ -98,4 +99,6 @@ SmallGicpRelocalizationNode::SmallGicpRelocalizationNode(const rclcpp::NodeOptio
+     std::bind(&SmallGicpRelocalizationNode::initialPoseCallback, this, std::placeholders::_1));
+
++  if (register_per_scan_) return;
++
+   register_timer_ = this->create_wall_timer(
+     std::chrono::milliseconds(500),  // 2 Hz
+@@ -143,4 +146,10 @@ void SmallGicpRelocalizationNode::registeredPcdCallback(
+   pcl::PointCloud<pcl::PointXYZ>::Ptr scan(new pcl::PointCloud<pcl::PointXYZ>());
+   pcl::fromROSMsg(*msg, *scan);
++  if (register_per_scan_) {
++    if (scan->size() < static_cast<size_t>(num_neighbors_)) return;
++    accumulated_cloud_ = scan;
++    performRegistration();
++    return;
++  }
+   *accumulated_cloud_ += *scan;
+ }
+@@ -174,4 +183,5 @@ void SmallGicpRelocalizationNode::performRegistration()
+   if (result.converged) {
+     result_t_ = previous_result_t_ = result.T_target_source;
++    if (register_per_scan_) publishTransform();
+   } else {
+     RCLCPP_WARN(this->get_logger(), "GICP did not converge.");
+@@ -189,5 +199,6 @@ void SmallGicpRelocalizationNode::publishTransform()
+   geometry_msgs::msg::TransformStamped transform_stamped;
+   // `+ 0.1` means transform into future. according to https://robotics.stackexchange.com/a/96615
+-  transform_stamped.header.stamp = last_scan_time_ + rclcpp::Duration::from_seconds(0.1);
++  transform_stamped.header.stamp = register_per_scan_ ? last_scan_time_ :
++    last_scan_time_ + rclcpp::Duration::from_seconds(0.1);
+   transform_stamped.header.frame_id = map_frame_;
+   transform_stamped.child_frame_id = odom_frame_;
