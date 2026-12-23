@@ -1,10 +1,22 @@
 import sys
 from pathlib import Path
 import rclpy
+from rclpy.duration import Duration
 from action_msgs.msg import GoalStatus
+from nav_msgs.msg import OccupancyGrid
 from sentry_interfaces.msg import TacticalIntent
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from tactical_navigation import TacticalNavigation
+
+
+def set_costmap(node,values=None,frame=None,age=0.):
+    msg=OccupancyGrid()
+    msg.header.stamp=(node.get_clock().now()-Duration(seconds=age)).to_msg()
+    msg.header.frame_id=node.frame if frame is None else frame
+    msg.info.resolution=1.;msg.info.width=10;msg.info.height=10
+    msg.info.origin.position.x=0.;msg.info.origin.position.y=0.
+    msg.data=[0]*100 if values is None else values
+    node._on_costmap(msg)
 
 
 def test_known_strategy_route_runs_unknown_route_reports_error():
@@ -56,6 +68,7 @@ def test_pursue_requires_arena_and_tracks_target():
         assert n.task=='PURSUE' and not n.active and n.error=='pursue_arena_unconfigured'
 
         n.pursue_arena=[(-5.,-5.),(5.,-5.),(5.,5.),(-5.,5.)]
+        set_costmap(n)
         m.sequence=2;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
         assert n.active and n.error is None and n.points==[1.,2.,0.]
 
@@ -64,6 +77,39 @@ def test_pursue_requires_arena_and_tracks_target():
 
         m.sequence=4;m.target_x_m=2.;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
         assert n.active and n.error is None and n.points==[2.,2.,0.]
+    finally:
+        n.destroy_node();rclpy.try_shutdown()
+
+
+def test_pursue_rejects_invalid_costmap():
+    rclpy.init()
+    n=TacticalNavigation()
+    try:
+        n.pursue_arena=[(-5.,-5.),(5.,-5.),(5.,5.),(-5.,5.)]
+        m=TacticalIntent();m.source_version=1;m.sequence=1;m.valid_for_s=.3
+        m.task='PURSUE';m.route_key='PURSUE';m.navigation_requested=True
+        m.header.frame_id=n.frame;m.target_id=7;m.target_x_m=1.;m.target_y_m=2.
+        m.header.stamp=n.get_clock().now().to_msg()
+        n.intent(m)
+        assert n.error=='pursue_costmap_unavailable'
+
+        values=[0]*100;values[2*10+1]=-1
+        set_costmap(n,values)
+        m.sequence=2;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
+        assert n.error=='pursue_target_unknown'
+
+        values=[0]*100;values[2*10+1]=100
+        set_costmap(n,values)
+        m.sequence=3;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
+        assert n.error=='pursue_target_occupied'
+
+        set_costmap(n,age=5.)
+        m.sequence=4;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
+        assert n.error=='pursue_costmap_stale'
+
+        set_costmap(n,frame='other_frame')
+        m.sequence=5;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
+        assert n.error=='costmap_frame_mismatch'
     finally:
         n.destroy_node();rclpy.try_shutdown()
 

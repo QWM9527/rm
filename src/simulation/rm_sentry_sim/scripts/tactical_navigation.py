@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Simulation-only tactical intent to bounded route/PURSUE adapter."""
 import json,time,math
+from nav_msgs.msg import OccupancyGrid
 from std_msgs.msg import Bool,String
 from sentry_interfaces.msg import TacticalIntent
 from rm_sentry_control.patrol import Patrol
@@ -27,6 +28,11 @@ class TacticalNavigation(Patrol):
         self.pursue_arena=_parse_arena(self.declare_parameter('pursue_arena_json','[]').value)
         self.pursue_goal_update_m=float(self.declare_parameter('pursue_goal_update_m',.5).value)
         if self.pursue_goal_update_m<=0:raise ValueError('pursue_goal_update_m must be positive')
+        self.pursue_costmap_required=bool(self.declare_parameter('pursue_costmap_required',True).value)
+        self.pursue_costmap_timeout_s=float(self.declare_parameter('pursue_costmap_timeout_s',1.0).value)
+        if self.pursue_costmap_timeout_s<=0:raise ValueError('pursue_costmap_timeout_s must be positive')
+        self._costmap=None
+        self.create_subscription(OccupancyGrid,self.declare_parameter('pursue_costmap_topic','global_costmap/costmap').value,self._on_costmap,10)
         self._route_loop=self.loop
         self.pursue_goal_xy=None;self.pursue_target_id=None;self._rearm=False
         self.error=None;self.task=None;self.deadline=None;self.ros_deadline_ns=None;self.last_sequence=None;self.events=[]
@@ -34,6 +40,25 @@ class TacticalNavigation(Patrol):
         self.create_subscription(TacticalIntent,'tactical/intent',self.intent,10)
         self.create_timer(.1,self.watch)
         self.create_timer(.1,self._rearm_tick)
+    def _on_costmap(self,msg):
+        self._costmap=msg
+    def _costmap_ok(self,x,y):
+        if not self.pursue_costmap_required:return True,None
+        msg=self._costmap
+        if msg is None:return False,'pursue_costmap_unavailable'
+        stamp=msg.header.stamp.sec*1000000000+msg.header.stamp.nanosec
+        age=(self.get_clock().now().nanoseconds-stamp)*1e-9
+        if not 0.<=age<=self.pursue_costmap_timeout_s:return False,'pursue_costmap_stale'
+        if msg.header.frame_id!=self.frame:return False,'costmap_frame_mismatch'
+        info=msg.info
+        if info.resolution<=0 or info.width<=0 or info.height<=0:return False,'pursue_costmap_invalid'
+        mx=math.floor((x-info.origin.position.x)/info.resolution)
+        my=math.floor((y-info.origin.position.y)/info.resolution)
+        if not (0<=mx<info.width and 0<=my<info.height):return False,'pursue_target_outside_costmap'
+        value=int(msg.data[my*info.width+mx])
+        if value<0:return False,'pursue_target_unknown'
+        if value!=0:return False,'pursue_target_occupied'
+        return True,None
     def _inside_arena(self,x,y):
         if not self.pursue_arena:return False
         inside=False
@@ -78,6 +103,9 @@ class TacticalNavigation(Patrol):
         if m.header.frame_id!=self.frame:
             self.stop();self.task='PURSUE';self.error='target_frame_mismatch';return
         target=(float(m.target_x_m),float(m.target_y_m));target_id=int(m.target_id)
+        costmap_ok,reason=self._costmap_ok(target[0],target[1])
+        if not costmap_ok:
+            self.stop();self.task='PURSUE';self.error=reason;return
         if self.task!='PURSUE':
             self.stop();self.task='PURSUE';self.error=None
             self.events.append(dict(task=m.task,route='PURSUE',at=time.monotonic()))
