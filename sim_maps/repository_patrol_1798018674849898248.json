@@ -1,0 +1,38 @@
+{
+  "waypoint_endpoints": [
+    {
+      "index": 1,
+      "truth": [
+        -3.873318672180176,
+        -1.944505214691162
+      ]
+    },
+    {
+      "index": 2,
+      "truth": [
+        -3.2963576316833496,
+        -1.8807419538497925
+      ]
+    },
+    {
+      "index": 3,
+      "truth": [
+        -3.4461276531219482,
+        -1.5572632551193237
+      ]
+    }
+  ],
+  "path_length_m": 1.793728813583658,
+  "status": "passed",
+  "completed_waypoints": 3,
+  "total_waypoints": 3,
+  "start": [
+    -3.52140212059021,
+    -1.6330628395080566
+  ],
+  "end": [
+    -3.4461276531219482,
+    -1.5572632551193237
+  ],
+  "scope": "Repository patrol plus Nav2 replan/follow tree, simplified Gazebo, no tunnel or tactical tree"
+}

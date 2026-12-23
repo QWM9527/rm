@@ -35,3 +35,38 @@ def test_drift_injection_stops_velocity(monkeypatch):
     finally:
         gate.destroy_node()
         rclpy.try_shutdown()
+
+
+def test_gate_rejects_old_and_future_sensor_stamps(monkeypatch):
+    rclpy.init()
+    gate=Gate()
+    try:
+        outputs=[]
+        warnings=[]
+        monkeypatch.setattr(gate.pub,'publish',outputs.append)
+        monkeypatch.setattr(gate.get_logger(),'warning',warnings.append)
+        tf=TransformStamped()
+        tf.header.stamp.sec=10
+        monkeypatch.setattr(gate.buffer,'lookup_transform',lambda *args:tf)
+        clock=Clock()
+        clock.clock.sec=10
+        gate.on_clock(clock)
+        cmd=Twist()
+        cmd.linear.x=.2
+        for odom_sec,terrain_sec in [(8,10),(12,10),(10,8),(10,12)]:
+            for recovering in (False,True):
+                odom=Odometry()
+                odom.header.stamp.sec=10 if recovering else odom_sec
+                terrain=PointCloud2()
+                terrain.header.stamp.sec=10 if recovering else terrain_sec
+                gate.odom(odom)
+                gate.terrain(terrain)
+                gate.command(cmd)
+                gate.tick()
+                assert outputs[-1]==(cmd if recovering else Twist())
+                if not recovering:
+                    assert f'odom_age={10-odom_sec:.3f}' in warnings[-1]
+                    assert f'terrain_age={10-terrain_sec:.3f}' in warnings[-1]
+    finally:
+        gate.destroy_node()
+        rclpy.try_shutdown()

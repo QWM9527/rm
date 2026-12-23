@@ -1,0 +1,1096 @@
+{
+  "scope": "Gazebo truth localization, same map and three waypoints per round. One scene per trial. 45 s wall timeout per patrol client, 100 s per gate, 0.15 m XY and 0.2 rad yaw tolerance. Five rounds requested per trial. No LIO/GICP.",
+  "trials": [
+    {
+      "reports": [
+        "sim_maps/repository_patrol_1798018321161263490.json",
+        "sim_maps/repository_patrol_1798018340237811974.json",
+        "sim_maps/repository_patrol_1798018355356618273.json",
+        "sim_maps/repository_patrol_1798018368458684665.json"
+      ],
+      "round_status": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "scope": "Single isolated headless scene, Gazebo truth localization, five separate patrol clients, 100 s gate limit. No LIO/GICP.",
+      "stale_timestamp_events": 0,
+      "stale_input_s_after_last_completion": [
+        0.553,
+        0.477,
+        0.558,
+        0.556
+      ],
+      "gate_transitions": [
+        "[WARN] [1798018310.537670269] [sim_navigation_gate]: SIMULATION ONLY: truth cross-check and short-distance watchdog enabled",
+        "[INFO] [1798018310.614823161] [sim_navigation_gate]: Navigation gate: waiting for inputs",
+        "[INFO] [1798018316.214488342] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018321.714356550] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018328.214258353] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018340.714156243] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018347.014018725] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018355.914325677] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018362.214110355] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018369.014228526] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018374.814612303] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018410.514008801] [sim_navigation_gate]: Navigation gate: test time limit"
+      ],
+      "probe": {
+        "scope": "Independent 5 Hz latest-message samples, not per-message latency. Signed age = ROS clock minus message stamp. Wall age = time since callback.",
+        "samples": 551,
+        "/cloud_registered": {
+          "min_age_s": 0.001,
+          "max_age_s": 0.361,
+          "max_wall_age_s": 0.36
+        },
+        "/registered_scan": {
+          "min_age_s": 0.001,
+          "max_age_s": 0.361,
+          "max_wall_age_s": 0.36
+        },
+        "/terrain_map": {
+          "min_age_s": 0.011,
+          "max_age_s": 0.361,
+          "max_wall_age_s": 0.35
+        },
+        "/clock": {
+          "min_age_s": 0.0,
+          "max_age_s": 0.0,
+          "max_wall_age_s": 0.26
+        },
+        "/sim/ground_truth/odom": {
+          "min_age_s": -0.009,
+          "max_age_s": 0.041,
+          "max_wall_age_s": 0.27
+        },
+        "/sim/lidar3d/points": {
+          "min_age_s": 0.001,
+          "max_age_s": 0.361,
+          "max_wall_age_s": 0.36
+        }
+      },
+      "nav": {
+        "clean": 16,
+        "abnormal": 0
+      },
+      "gz": {
+        "clean": 8,
+        "abnormal": 0
+      },
+      "goal_weight": 5,
+      "completed_waypoints": 13,
+      "distance_completed_rounds_m": 6.651250814103125,
+      "last_round_interrupted": true,
+      "round5_waypoint2_trace": []
+    },
+    {
+      "reports": [
+        "sim_maps/repository_patrol_1798018480074741651.json",
+        "sim_maps/repository_patrol_1798018499600321157.json",
+        "sim_maps/repository_patrol_1798018512483803064.json",
+        "sim_maps/repository_patrol_1798018525608472539.json"
+      ],
+      "round_status": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "scope": "Single isolated headless scene, Gazebo truth localization, five separate patrol clients, 100 s gate limit. No LIO/GICP.",
+      "stale_timestamp_events": 0,
+      "stale_input_s_after_last_completion": [
+        0.552,
+        0.527,
+        0.543,
+        0.518
+      ],
+      "gate_transitions": [
+        "[WARN] [1798018470.446068595] [sim_navigation_gate]: SIMULATION ONLY: truth cross-check and short-distance watchdog enabled",
+        "[INFO] [1798018470.844568474] [sim_navigation_gate]: Navigation gate: waiting for inputs",
+        "[INFO] [1798018475.326637633] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018480.626444242] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018487.026555917] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018500.126667592] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018506.926057877] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018513.026890873] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018519.226810136] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018526.126476992] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018532.326869988] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018569.726853851] [sim_navigation_gate]: Navigation gate: test time limit"
+      ],
+      "segments": [
+        {
+          "round": 1,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 0.053
+        },
+        {
+          "round": 1,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 1.852,
+          "last_xy_yaw": [
+            -3.461,
+            -1.998,
+            -0.0
+          ],
+          "last_error_m": 0.161,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.081
+        },
+        {
+          "round": 1,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 2.653,
+          "last_xy_yaw": [
+            -3.55,
+            -1.665,
+            -0.002
+          ],
+          "last_error_m": 0.165,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.181
+        },
+        {
+          "round": 2,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 2.053,
+          "last_xy_yaw": [
+            -3.944,
+            -1.876,
+            -0.003
+          ],
+          "last_error_m": 0.136,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.081
+        },
+        {
+          "round": 2,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 2.053,
+          "last_xy_yaw": [
+            -3.419,
+            -1.905,
+            -0.003
+          ],
+          "last_error_m": 0.152,
+          "max_abs_odom_age_s": 0.021,
+          "max_abs_terrain_age_s": 0.071
+        },
+        {
+          "round": 2,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 8.264,
+          "last_xy_yaw": [
+            -3.412,
+            -1.561,
+            -0.033
+          ],
+          "last_error_m": 0.151,
+          "max_abs_odom_age_s": 0.021,
+          "max_abs_terrain_age_s": 0.071
+        },
+        {
+          "round": 3,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 1.452,
+          "last_xy_yaw": [
+            -3.834,
+            -1.942,
+            -0.031
+          ],
+          "last_error_m": 0.176,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.081
+        },
+        {
+          "round": 3,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 2.053,
+          "last_xy_yaw": [
+            -3.399,
+            -2.119,
+            -0.026
+          ],
+          "last_error_m": 0.155,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.181
+        },
+        {
+          "round": 3,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 1.853,
+          "last_xy_yaw": [
+            -3.547,
+            -1.663,
+            -0.011
+          ],
+          "last_error_m": 0.163,
+          "max_abs_odom_age_s": 0.021,
+          "max_abs_terrain_age_s": 0.071
+        },
+        {
+          "round": 4,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 2.263,
+          "last_xy_yaw": [
+            -3.927,
+            -1.89,
+            -0.01
+          ],
+          "last_error_m": 0.132,
+          "max_abs_odom_age_s": 0.021,
+          "max_abs_terrain_age_s": 0.071
+        },
+        {
+          "round": 4,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 1.853,
+          "last_xy_yaw": [
+            -3.422,
+            -2.047,
+            -0.01
+          ],
+          "last_error_m": 0.131,
+          "max_abs_odom_age_s": 0.011,
+          "max_abs_terrain_age_s": 0.061
+        },
+        {
+          "round": 4,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 2.053,
+          "last_xy_yaw": [
+            -3.595,
+            -1.646,
+            0.046
+          ],
+          "last_error_m": 0.153,
+          "max_abs_odom_age_s": 0.041,
+          "max_abs_terrain_age_s": 0.051
+        },
+        {
+          "round": 5,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 2.053,
+          "last_xy_yaw": [
+            -3.876,
+            -1.907,
+            0.046
+          ],
+          "last_error_m": 0.155,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.181
+        },
+        {
+          "round": 5,
+          "waypoint": 2,
+          "success": false,
+          "wall_s": 36.686,
+          "last_xy_yaw": [
+            -3.152,
+            -1.837,
+            -0.009
+          ],
+          "last_error_m": 0.22,
+          "max_abs_odom_age_s": 0.041,
+          "max_abs_terrain_age_s": 0.251
+        }
+      ],
+      "segment_note": "5Hz observer, last sample before result is not the exact final pose. See individual waypoint reports for endpoint values.",
+      "nav": {
+        "clean": 16,
+        "abnormal": 0
+      },
+      "gz": {
+        "clean": 8,
+        "abnormal": 0
+      },
+      "goal_weight": 5,
+      "completed_waypoints": 13,
+      "distance_completed_rounds_m": 6.786204221784722,
+      "last_round_interrupted": true,
+      "round5_waypoint2_trace": [
+        [
+          0.09,
+          -3.901,
+          -1.924,
+          0.046,
+          0.243,
+          0.019,
+          -0.017,
+          0.0,
+          0.0,
+          0.0,
+          0.606
+        ],
+        [
+          1.09,
+          -3.662,
+          -1.862,
+          0.046,
+          0.378,
+          0.16,
+          -0.202,
+          0.424,
+          0.052,
+          -0.098,
+          0.387
+        ],
+        [
+          2.09,
+          -3.315,
+          -1.796,
+          0.034,
+          0.323,
+          -0.16,
+          -0.156,
+          0.322,
+          -0.116,
+          -0.132,
+          0.205
+        ],
+        [
+          3.09,
+          -3.146,
+          -1.86,
+          0.033,
+          -0.033,
+          0.023,
+          -0.1,
+          -0.013,
+          0.032,
+          -0.112,
+          0.208
+        ],
+        [
+          4.09,
+          -3.162,
+          -1.829,
+          0.029,
+          0.044,
+          0.019,
+          -0.198,
+          -0.014,
+          -0.009,
+          -0.133,
+          0.22
+        ],
+        [
+          5.09,
+          -3.159,
+          -1.837,
+          0.025,
+          0.027,
+          -0.014,
+          -0.079,
+          -0.034,
+          0.029,
+          -0.177,
+          0.216
+        ],
+        [
+          6.09,
+          -3.152,
+          -1.847,
+          0.022,
+          0.017,
+          -0.033,
+          -0.2,
+          -0.002,
+          -0.049,
+          -0.065,
+          0.213
+        ],
+        [
+          7.09,
+          -3.151,
+          -1.847,
+          0.02,
+          -0.012,
+          0.045,
+          -0.169,
+          0.033,
+          0.018,
+          -0.173,
+          0.214
+        ],
+        [
+          8.09,
+          -3.153,
+          -1.843,
+          0.017,
+          -0.023,
+          -0.006,
+          -0.144,
+          0.024,
+          -0.013,
+          -0.098,
+          0.215
+        ],
+        [
+          9.09,
+          -3.15,
+          -1.845,
+          0.015,
+          -0.027,
+          0.029,
+          -0.159,
+          0.016,
+          -0.027,
+          -0.177,
+          0.216
+        ],
+        [
+          10.09,
+          -3.152,
+          -1.84,
+          0.013,
+          -0.003,
+          -0.022,
+          -0.071,
+          -0.006,
+          0.032,
+          -0.169,
+          0.218
+        ],
+        [
+          11.09,
+          -3.153,
+          -1.842,
+          0.012,
+          0.019,
+          -0.001,
+          -0.155,
+          -0.019,
+          -0.015,
+          -0.12,
+          0.216
+        ],
+        [
+          12.09,
+          -3.153,
+          -1.842,
+          0.011,
+          0.016,
+          0.012,
+          -0.138,
+          0.001,
+          0.015,
+          -0.164,
+          0.216
+        ],
+        [
+          13.09,
+          -3.152,
+          -1.84,
+          0.009,
+          -0.017,
+          -0.023,
+          -0.128,
+          0.017,
+          -0.009,
+          -0.091,
+          0.218
+        ],
+        [
+          14.09,
+          -3.153,
+          -1.842,
+          0.008,
+          -0.009,
+          0.02,
+          -0.172,
+          0.003,
+          -0.022,
+          -0.137,
+          0.216
+        ],
+        [
+          15.09,
+          -3.153,
+          -1.84,
+          0.006,
+          0.003,
+          -0.006,
+          -0.092,
+          -0.001,
+          0.027,
+          -0.172,
+          0.217
+        ],
+        [
+          16.09,
+          -3.154,
+          -1.84,
+          0.005,
+          -0.001,
+          -0.016,
+          -0.129,
+          -0.005,
+          -0.013,
+          -0.085,
+          0.217
+        ],
+        [
+          17.09,
+          -3.153,
+          -1.842,
+          0.004,
+          -0.007,
+          0.028,
+          -0.171,
+          0.011,
+          -0.012,
+          -0.145,
+          0.216
+        ],
+        [
+          18.09,
+          -3.155,
+          -1.839,
+          0.002,
+          0.001,
+          -0.014,
+          -0.074,
+          -0.003,
+          0.026,
+          -0.158,
+          0.217
+        ],
+        [
+          19.09,
+          -3.155,
+          -1.839,
+          0.0,
+          0.01,
+          -0.016,
+          -0.137,
+          -0.006,
+          -0.021,
+          -0.077,
+          0.217
+        ],
+        [
+          20.09,
+          -3.155,
+          -1.842,
+          -0.001,
+          -0.005,
+          0.03,
+          -0.159,
+          0.011,
+          -0.006,
+          -0.151,
+          0.214
+        ],
+        [
+          21.09,
+          -3.155,
+          -1.839,
+          -0.001,
+          -0.003,
+          -0.02,
+          -0.072,
+          0.011,
+          0.018,
+          -0.135,
+          0.217
+        ],
+        [
+          22.09,
+          -3.155,
+          -1.84,
+          -0.002,
+          0.013,
+          -0.007,
+          -0.147,
+          -0.015,
+          -0.024,
+          -0.09,
+          0.216
+        ],
+        [
+          23.09,
+          -3.156,
+          -1.841,
+          -0.002,
+          0.009,
+          0.021,
+          -0.14,
+          0.007,
+          0.008,
+          -0.155,
+          0.215
+        ],
+        [
+          24.09,
+          -3.154,
+          -1.838,
+          -0.003,
+          -0.012,
+          -0.023,
+          -0.088,
+          0.019,
+          0.009,
+          -0.103,
+          0.218
+        ],
+        [
+          25.09,
+          -3.155,
+          -1.84,
+          -0.004,
+          0.008,
+          0.004,
+          -0.155,
+          -0.016,
+          -0.024,
+          -0.104,
+          0.216
+        ],
+        [
+          26.09,
+          -3.155,
+          -1.839,
+          -0.004,
+          0.015,
+          0.014,
+          -0.114,
+          -0.002,
+          0.02,
+          -0.164,
+          0.217
+        ],
+        [
+          27.09,
+          -3.153,
+          -1.838,
+          -0.005,
+          -0.019,
+          -0.024,
+          -0.1,
+          0.016,
+          -0.006,
+          -0.084,
+          0.219
+        ],
+        [
+          28.09,
+          -3.155,
+          -1.839,
+          -0.005,
+          -0.002,
+          0.017,
+          -0.156,
+          -0.004,
+          -0.018,
+          -0.122,
+          0.217
+        ],
+        [
+          29.09,
+          -3.153,
+          -1.837,
+          -0.006,
+          0.015,
+          -0.002,
+          -0.085,
+          -0.004,
+          0.027,
+          -0.162,
+          0.219
+        ],
+        [
+          30.09,
+          -3.153,
+          -1.837,
+          -0.007,
+          -0.005,
+          -0.019,
+          -0.116,
+          -0.0,
+          -0.01,
+          -0.07,
+          0.219
+        ],
+        [
+          31.09,
+          -3.152,
+          -1.839,
+          -0.007,
+          -0.004,
+          0.026,
+          -0.161,
+          0.01,
+          -0.013,
+          -0.128,
+          0.219
+        ],
+        [
+          32.09,
+          -3.153,
+          -1.836,
+          -0.008,
+          0.002,
+          -0.011,
+          -0.069,
+          -0.001,
+          0.026,
+          -0.15,
+          0.22
+        ],
+        [
+          33.09,
+          -3.153,
+          -1.838,
+          -0.008,
+          0.009,
+          -0.013,
+          -0.128,
+          -0.006,
+          -0.019,
+          -0.073,
+          0.219
+        ],
+        [
+          34.09,
+          -3.153,
+          -1.839,
+          -0.008,
+          -0.003,
+          0.028,
+          -0.151,
+          0.012,
+          -0.002,
+          -0.142,
+          0.218
+        ],
+        [
+          35.09,
+          -3.152,
+          -1.836,
+          -0.009,
+          -0.006,
+          -0.018,
+          -0.071,
+          0.015,
+          0.017,
+          -0.12,
+          0.221
+        ],
+        [
+          36.09,
+          -3.152,
+          -1.837,
+          -0.009,
+          0.011,
+          -0.003,
+          -0.146,
+          0.0,
+          0.0,
+          0.0,
+          0.22
+        ]
+      ],
+      "trace_columns": "wall_seconds_since_goal,x,y,yaw,controller_vx,vy,wz,gate_vx,vy,wz,xy_error_m; latest available samples, asynchronous"
+    },
+    {
+      "reports": [
+        "sim_maps/repository_patrol_1798018628161173499.json",
+        "sim_maps/repository_patrol_1798018640036509399.json",
+        "sim_maps/repository_patrol_1798018651321500158.json",
+        "sim_maps/repository_patrol_1798018662779605586.json",
+        "sim_maps/repository_patrol_1798018674849898248.json"
+      ],
+      "round_status": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "scope": "Single isolated headless scene, Gazebo truth localization, five separate patrol clients, 100 s gate limit. No LIO/GICP.",
+      "stale_timestamp_events": 0,
+      "stale_input_s_after_last_completion": [
+        0.568,
+        0.493,
+        0.508,
+        0.549,
+        0.48
+      ],
+      "gate_transitions": [
+        "[WARN] [1798018619.051490147] [sim_navigation_gate]: SIMULATION ONLY: truth cross-check and short-distance watchdog enabled",
+        "[INFO] [1798018619.129672779] [sim_navigation_gate]: Navigation gate: waiting for inputs",
+        "[INFO] [1798018624.429021788] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018628.729169432] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018635.429195412] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018640.529585195] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018646.328699118] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018651.828809956] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018657.828742558] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018663.328610837] [sim_navigation_gate]: Navigation gate: stale input",
+        "[INFO] [1798018669.228552170] [sim_navigation_gate]: Navigation gate: active",
+        "[INFO] [1798018675.329625001] [sim_navigation_gate]: Navigation gate: stale input"
+      ],
+      "segments": [
+        {
+          "round": 1,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 0.053
+        },
+        {
+          "round": 1,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 1.652,
+          "last_xy_yaw": [
+            -3.403,
+            -2.033,
+            -0.042
+          ],
+          "last_error_m": 0.108,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.081
+        },
+        {
+          "round": 1,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 1.853,
+          "last_xy_yaw": [
+            -3.582,
+            -1.656,
+            -0.039
+          ],
+          "last_error_m": 0.159,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.081
+        },
+        {
+          "round": 2,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 1.653,
+          "last_xy_yaw": [
+            -3.937,
+            -1.855,
+            -0.023
+          ],
+          "last_error_m": 0.158,
+          "max_abs_odom_age_s": 0.011,
+          "max_abs_terrain_age_s": 0.111
+        },
+        {
+          "round": 2,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 1.253,
+          "last_xy_yaw": [
+            -3.444,
+            -1.933,
+            -0.01
+          ],
+          "last_error_m": 0.159,
+          "max_abs_odom_age_s": 0.011,
+          "max_abs_terrain_age_s": 0.111
+        },
+        {
+          "round": 2,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 1.452,
+          "last_xy_yaw": [
+            -3.501,
+            -1.639,
+            -0.007
+          ],
+          "last_error_m": 0.147,
+          "max_abs_odom_age_s": 0.001,
+          "max_abs_terrain_age_s": 0.101
+        },
+        {
+          "round": 3,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 1.253,
+          "last_xy_yaw": [
+            -3.867,
+            -1.965,
+            -0.023
+          ],
+          "last_error_m": 0.138,
+          "max_abs_odom_age_s": 0.041,
+          "max_abs_terrain_age_s": 0.041
+        },
+        {
+          "round": 3,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 2.053,
+          "last_xy_yaw": [
+            -3.314,
+            -2.134,
+            0.024
+          ],
+          "last_error_m": 0.135,
+          "max_abs_odom_age_s": 0.031,
+          "max_abs_terrain_age_s": 0.121
+        },
+        {
+          "round": 3,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 1.453,
+          "last_xy_yaw": [
+            -3.522,
+            -1.607,
+            0.006
+          ],
+          "last_error_m": 0.111,
+          "max_abs_odom_age_s": 0.021,
+          "max_abs_terrain_age_s": 0.121
+        },
+        {
+          "round": 4,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 1.653,
+          "last_xy_yaw": [
+            -3.885,
+            -1.918,
+            0.008
+          ],
+          "last_error_m": 0.141,
+          "max_abs_odom_age_s": 0.021,
+          "max_abs_terrain_age_s": 0.071
+        },
+        {
+          "round": 4,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 1.653,
+          "last_xy_yaw": [
+            -3.437,
+            -2.062,
+            0.01
+          ],
+          "last_error_m": 0.15,
+          "max_abs_odom_age_s": 0.011,
+          "max_abs_terrain_age_s": 0.161
+        },
+        {
+          "round": 4,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 1.453,
+          "last_xy_yaw": [
+            -3.548,
+            -1.639,
+            0.07
+          ],
+          "last_error_m": 0.139,
+          "max_abs_odom_age_s": 0.011,
+          "max_abs_terrain_age_s": 0.061
+        },
+        {
+          "round": 5,
+          "waypoint": 1,
+          "success": true,
+          "wall_s": 1.853,
+          "last_xy_yaw": [
+            -3.86,
+            -1.991,
+            0.043
+          ],
+          "last_error_m": 0.14,
+          "max_abs_odom_age_s": 0.001,
+          "max_abs_terrain_age_s": 0.101
+        },
+        {
+          "round": 5,
+          "waypoint": 2,
+          "success": true,
+          "wall_s": 1.852,
+          "last_xy_yaw": [
+            -3.314,
+            -1.843,
+            0.023
+          ],
+          "last_error_m": 0.158,
+          "max_abs_odom_age_s": 0.041,
+          "max_abs_terrain_age_s": 0.191
+        },
+        {
+          "round": 5,
+          "waypoint": 3,
+          "success": true,
+          "wall_s": 1.654,
+          "last_xy_yaw": [
+            -3.442,
+            -1.61,
+            0.016
+          ],
+          "last_error_m": 0.154,
+          "max_abs_odom_age_s": 0.041,
+          "max_abs_terrain_age_s": 0.091
+        }
+      ],
+      "segment_note": "5Hz observer, last sample before result is not the exact final pose. See individual waypoint reports for endpoint values.",
+      "nav": {
+        "clean": 16,
+        "abnormal": 0
+      },
+      "gz": {
+        "clean": 8,
+        "abnormal": 0
+      },
+      "goal_weight": 12,
+      "completed_waypoints": 15,
+      "distance_completed_rounds_m": 8.11240507838195,
+      "last_round_interrupted": false,
+      "round5_waypoint2_trace": [
+        [
+          0.11,
+          -3.861,
+          -1.946,
+          0.043,
+          0.239,
+          -0.044,
+          0.035,
+          0.239,
+          -0.044,
+          0.035,
+          0.564
+        ],
+        [
+          1.11,
+          -3.536,
+          -1.78,
+          0.038,
+          0.545,
+          0.071,
+          -0.281,
+          0.545,
+          0.071,
+          -0.281,
+          0.323
+        ]
+      ],
+      "trace_columns": "wall_seconds_since_goal,x,y,yaw,controller_vx,vy,wz,gate_vx,vy,wz,xy_error_m; latest available samples, asynchronous"
+    }
+  ]
+}

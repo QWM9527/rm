@@ -44,7 +44,15 @@ class Gate(Node):
         elif now-self.truth[0]>3 or now-self.clock[0]>3 or now-self.scan[0]>5 or now-self.cmd[0]>.5:why='stale input'
         else:
             m=self.truth[1];p=m.pose.pose.position;q=m.pose.pose.orientation;sim=self.clock[1]
-            if abs(sim-stamp(m.header.stamp))>0.8 or abs(sim-self.scan[1])>1.0:why='stale simulation timestamp'
+            odom_age=sim-stamp(m.header.stamp)
+            terrain_age=sim-self.scan[1]
+            if abs(odom_age)>0.8 or abs(terrain_age)>1.0:
+                why='stale simulation timestamp'
+                if self.reason!=why:
+                    self.get_logger().warning(
+                        f'clock={sim:.3f} odom_age={odom_age:.3f} terrain_age={terrain_age:.3f} '
+                        f'wall_age(clock/odom/terrain)={now-self.clock[0]:.3f}/'
+                        f'{now-self.truth[0]:.3f}/{now-self.scan[0]:.3f}')
             elif not all(math.isfinite(v) for v in (p.x,p.y,p.z,q.x,q.y,q.z,q.w)):why='invalid truth pose'
             else:
                 if self.initial is None:self.initial=(p.x,p.y)

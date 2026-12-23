@@ -41,6 +41,12 @@ controller_server:
       temperature: 0.3
       gamma: 0.015
       visualize: false
+      # Give planar convergence equal weight to heading near a waypoint.
+      GoalCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 12.0
+        threshold_to_consider: 1.4
       GoalAngleCritic:
         enabled: true
         cost_power: 1
