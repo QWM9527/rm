@@ -1,0 +1,118 @@
+{
+  "waypoint_endpoints": [
+    {
+      "index": 1,
+      "truth": [
+        -4.002162933349609,
+        -1.9999983310699463
+      ],
+      "goal": [
+        -4,
+        -2
+      ],
+      "xy_error_m": 0.00216,
+      "within_0.15m": true
+    },
+    {
+      "index": 2,
+      "truth": [
+        -3.2768187522888184,
+        -2.0425865650177
+      ],
+      "goal": [
+        -3.3,
+        -2
+      ],
+      "xy_error_m": 0.04849,
+      "within_0.15m": true
+    },
+    {
+      "index": 3,
+      "truth": [
+        -3.718130111694336,
+        -1.5836116075515747
+      ],
+      "goal": [
+        -3.55,
+        -1.5
+      ],
+      "xy_error_m": 0.18777,
+      "within_0.15m": false
+    }
+  ],
+  "path_length_m": 1.7672675732777905,
+  "completed_waypoints": 3,
+  "total_waypoints": 3,
+  "start": [
+    -4.001906871795654,
+    -2.000000238418579
+  ],
+  "end": [
+    -3.718130111694336,
+    -1.5836116075515747
+  ],
+  "scope": "Repository patrol plus Nav2 replan/follow tree, simplified Gazebo, no tunnel or tactical tree",
+  "nav2_status": "passed",
+  "status": "partial",
+  "localization": {
+    "truth_localization": false,
+    "pose_chain": "sim_lio_map -> sim_lio_odom (small_gicp_relocalization) -> sim_lio_imu (sim_lio_odom_tf from Point-LIO)",
+    "publishers": {
+      "/aft_mapped_to_init": [
+        "laserMapping"
+      ],
+      "/cloud_registered": [
+        "laserMapping"
+      ],
+      "/sim/nav_odom": [
+        "sim_velocity_odom"
+      ]
+    },
+    "prior": "sim_truth_3d_1797180979205357921.pcd",
+    "prior_points": 515631,
+    "init_pose": [
+      -4,
+      -2,
+      0.25,
+      0,
+      0,
+      0
+    ],
+    "truth_uses": "Prior map, velocity feedback, independent stop watchdog and evaluation. Not a truth-free stack."
+  },
+  "comparison": {
+    "method": "Latest available TF at each truth callback during patrol, not time-aligned ATE",
+    "n": 124,
+    "max_xy_difference_m": 0.38141,
+    "median_xy_difference_m": 0.145385,
+    "max_abs_stamp_gap_s": 0.2,
+    "settled_truth_xy": [
+      -3.69343,
+      -1.59084
+    ],
+    "settled_goal_error_m": 0.16978,
+    "stop_threshold_m": 0.25,
+    "stop_count": 4,
+    "stop_duration_s": [
+      0.2,
+      0.3,
+      0.4,
+      0.3
+    ]
+  },
+  "gate_log": [
+    "[WARN] [1798021963.787735572] [sim_navigation_gate]: SIMULATION ONLY: truth cross-check and short-distance watchdog enabled",
+    "[INFO] [1798021963.863591023] [sim_navigation_gate]: Navigation gate: waiting for inputs",
+    "[INFO] [1798021969.563746838] [sim_navigation_gate]: Navigation gate: active",
+    "[INFO] [1798021971.863896298] [sim_navigation_gate]: Navigation gate: localization differs from simulation truth",
+    "[INFO] [1798021972.064759117] [sim_navigation_gate]: Navigation gate: active",
+    "[INFO] [1798021972.264478216] [sim_navigation_gate]: Navigation gate: localization differs from simulation truth",
+    "[INFO] [1798021972.564798717] [sim_navigation_gate]: Navigation gate: active",
+    "[INFO] [1798021972.764217149] [sim_navigation_gate]: Navigation gate: localization differs from simulation truth",
+    "[INFO] [1798021973.164077606] [sim_navigation_gate]: Navigation gate: active",
+    "[INFO] [1798021973.363793282] [sim_navigation_gate]: Navigation gate: localization differs from simulation truth",
+    "[INFO] [1798021973.664289714] [sim_navigation_gate]: Navigation gate: active",
+    "[INFO] [1798021976.264128660] [sim_navigation_gate]: Navigation gate: stale input"
+  ],
+  "shutdown": "Gazebo launcher reported -2 after stop service and SIGINT."
+}
