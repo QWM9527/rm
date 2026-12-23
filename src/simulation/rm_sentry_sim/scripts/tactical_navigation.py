@@ -2,7 +2,9 @@
 """Simulation-only tactical intent to bounded route/PURSUE adapter."""
 import json,time,math
 from nav_msgs.msg import OccupancyGrid
+from rclpy.time import Time
 from std_msgs.msg import Bool,String
+from tf2_ros import Buffer,TransformException,TransformListener
 from sentry_interfaces.msg import TacticalIntent
 from rm_sentry_control.patrol import Patrol
 
@@ -31,6 +33,10 @@ class TacticalNavigation(Patrol):
         self.pursue_costmap_required=bool(self.declare_parameter('pursue_costmap_required',True).value)
         self.pursue_costmap_timeout_s=float(self.declare_parameter('pursue_costmap_timeout_s',1.0).value)
         if self.pursue_costmap_timeout_s<=0:raise ValueError('pursue_costmap_timeout_s must be positive')
+        self.pursue_robot_frame=str(self.declare_parameter('pursue_robot_frame','sim_lio_imu').value)
+        self.pursue_stop_distance_m=float(self.declare_parameter('pursue_stop_distance_m',1.0).value)
+        if not self.pursue_robot_frame:raise ValueError('pursue_robot_frame must be non-empty')
+        if self.pursue_stop_distance_m<0:raise ValueError('pursue_stop_distance_m must be non-negative')
         self._costmap=None
         self.create_subscription(OccupancyGrid,self.declare_parameter('pursue_costmap_topic','global_costmap/costmap').value,self._on_costmap,10)
         self._route_loop=self.loop
@@ -59,6 +65,30 @@ class TacticalNavigation(Patrol):
         if value<0:return False,'pursue_target_unknown'
         if value!=0:return False,'pursue_target_occupied'
         return True,None
+    def _pursue_robot_pose(self):
+        buffer=getattr(self,'tf_buffer',None)
+        if buffer is None:
+            buffer=getattr(self,'_pursue_tf_buffer',None)
+            if buffer is None:
+                self._pursue_tf_buffer=Buffer()
+                self._pursue_tf_listener=TransformListener(self._pursue_tf_buffer,self)
+                buffer=self._pursue_tf_buffer
+        try:
+            t=buffer.lookup_transform(self.frame,getattr(self,'base_frame',self.pursue_robot_frame),Time()).transform
+            return float(t.translation.x),float(t.translation.y)
+        except TransformException:
+            return None
+    def _pursue_goal(self,x,y):
+        if self.pursue_stop_distance_m<=0:return (x,y),None
+        pose=self._pursue_robot_pose()
+        if pose is None:return None,'pursue_pose_unavailable'
+        dx=x-pose[0];dy=y-pose[1];dist=math.hypot(dx,dy)
+        if dist<=self.pursue_stop_distance_m:return None,'pursue_stop_distance_reached'
+        gx=x-dx/dist*self.pursue_stop_distance_m
+        gy=y-dy/dist*self.pursue_stop_distance_m
+        ok,reason=self._costmap_ok(gx,gy)
+        if not ok:return None,reason
+        return (gx,gy),None
     def _inside_arena(self,x,y):
         if not self.pursue_arena:return False
         inside=False
@@ -66,11 +96,11 @@ class TacticalNavigation(Patrol):
             x1,y1=self.pursue_arena[i];x2,y2=self.pursue_arena[(i+1)%len(self.pursue_arena)]
             if (y1>y)!=(y2>y) and x<(x2-x1)*(y-y1)/(y2-y1)+x1:inside=not inside
         return inside
-    def _start_pursue_goal(self,m):
+    def _start_pursue_goal(self,m,target,goal):
         self.loop=False
-        self.points=[float(m.target_x_m),float(m.target_y_m),0.0]
+        self.points=[goal[0],goal[1],0.0]
         self.index=0;self.retries=0
-        self.pursue_goal_xy=(float(m.target_x_m),float(m.target_y_m))
+        self.pursue_goal_xy=target
         self.pursue_target_id=int(m.target_id)
         self._start_route()
 
@@ -106,14 +136,17 @@ class TacticalNavigation(Patrol):
         costmap_ok,reason=self._costmap_ok(target[0],target[1])
         if not costmap_ok:
             self.stop();self.task='PURSUE';self.error=reason;return
+        goal,reason=self._pursue_goal(target[0],target[1])
+        if goal is None:
+            self.stop();self.task='PURSUE';self.error=reason;return
         if self.task!='PURSUE':
             self.stop();self.task='PURSUE';self.error=None
             self.events.append(dict(task=m.task,route='PURSUE',at=time.monotonic()))
-            self._start_pursue_goal(m);return
+            self._start_pursue_goal(m,target,goal);return
         changed=(self.pursue_goal_xy is None or self.pursue_target_id!=target_id
                  or math.hypot(target[0]-self.pursue_goal_xy[0],target[1]-self.pursue_goal_xy[1])>self.pursue_goal_update_m)
         if changed:
-            self.stop();self._start_pursue_goal(m)
+            self.stop();self._start_pursue_goal(m,target,goal)
         self.error=None
     def stop(self):
         self.pursue_goal_xy=None;self.pursue_target_id=None;self._rearm=False

@@ -129,6 +129,9 @@ class StrategyAdapter(Node):
         self._target_lost_timeout_s = float(
             self.declare_parameter("target_lost_timeout_s", 0.5).value
         )
+        self._pursue_stop_distance_m = float(
+            self.declare_parameter("pursue_stop_distance_m", 1.0).value
+        )
         if (
             self._timeout_s <= 0
             or age_max <= 0
@@ -139,6 +142,7 @@ class StrategyAdapter(Node):
             or self._chase_max_target_range_m <= 0
             or self._chase_max_duration_s <= 0
             or self._target_lost_timeout_s < 0
+            or self._pursue_stop_distance_m < 0
         ):
             raise ValueError("invalid strategy input/limit parameters")
         if not 0.0 <= confidence <= 1.0:
@@ -390,6 +394,11 @@ class StrategyAdapter(Node):
             if (
                 math.hypot(robot[0] - contact.map_x_m, robot[1] - contact.map_y_m)
                 > self._chase_max_target_range_m
+            ):
+                continue
+            if (
+                math.hypot(robot[0] - contact.map_x_m, robot[1] - contact.map_y_m)
+                <= self._pursue_stop_distance_m
             ):
                 continue
             eligible[contact.contact_id] = (contact.map_x_m, contact.map_y_m)

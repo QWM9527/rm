@@ -59,6 +59,7 @@ def test_pursue_requires_arena_and_tracks_target():
     rclpy.init()
     n=TacticalNavigation()
     try:
+        n.pursue_stop_distance_m=0.
         m=TacticalIntent();m.source_version=1;m.sequence=1;m.valid_for_s=.3
         m.task='PURSUE';m.route_key='PURSUE';m.navigation_requested=True
         m.header.frame_id=n.frame
@@ -85,6 +86,7 @@ def test_pursue_rejects_invalid_costmap():
     rclpy.init()
     n=TacticalNavigation()
     try:
+        n.pursue_stop_distance_m=0.
         n.pursue_arena=[(-5.,-5.),(5.,-5.),(5.,5.),(-5.,5.)]
         m=TacticalIntent();m.source_version=1;m.sequence=1;m.valid_for_s=.3
         m.task='PURSUE';m.route_key='PURSUE';m.navigation_requested=True
@@ -110,6 +112,30 @@ def test_pursue_rejects_invalid_costmap():
         set_costmap(n,frame='other_frame')
         m.sequence=5;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
         assert n.error=='costmap_frame_mismatch'
+    finally:
+        n.destroy_node();rclpy.try_shutdown()
+
+
+def test_pursue_uses_standoff_goal_and_reports_arrival():
+    rclpy.init()
+    n=TacticalNavigation()
+    try:
+        n.pursue_arena=[(-5.,-5.),(5.,-5.),(5.,5.),(-5.,5.)]
+        n.pursue_stop_distance_m=.5
+        n._pursue_robot_pose=lambda:(0.,0.)
+        set_costmap(n)
+        m=TacticalIntent();m.source_version=1;m.sequence=1;m.valid_for_s=.3
+        m.task='PURSUE';m.route_key='PURSUE';m.navigation_requested=True
+        m.header.frame_id=n.frame;m.target_id=7;m.target_x_m=2.;m.target_y_m=2.
+        m.header.stamp=n.get_clock().now().to_msg()
+        n.intent(m)
+        assert n.active and n.error is None
+        assert abs(n.points[0]-2.+0.5/2**0.5)<1e-6
+        assert abs(n.points[1]-2.+0.5/2**0.5)<1e-6
+        m.sequence=2;m.target_x_m=.2;m.target_y_m=.2
+        m.header.stamp=n.get_clock().now().to_msg()
+        n.intent(m)
+        assert not n.active and n.error=='pursue_stop_distance_reached'
     finally:
         n.destroy_node();rclpy.try_shutdown()
 

@@ -26,3 +26,4 @@ strategy_adapter:
     chase_max_target_range_m: 8.0
     chase_max_duration_s: 8.0
     target_lost_timeout_s: 0.5
+    pursue_stop_distance_m: 1.0

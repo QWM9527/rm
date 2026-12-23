@@ -145,12 +145,15 @@ def main():
             and abs(m.pursue_target_x_m - 2.0) < 1e-6
             and abs(m.pursue_target_y_m) < 1e-6
         )
+        contacts.contacts[0].relative_x_m = 0.4
+        contacts.contacts[0].relative_y_m = 0.0
+        expect(lambda m: not m.pursue_valid)
         contacts.contacts[0].relative_x_m = 10.0
         contacts.contacts[0].relative_y_m = 10.0
         expect(lambda m: not m.pursue_valid)
         print(
             "PASS: strategy base-threat TF/radius, tunnel route request/confirmation, "
-            "completion latch, and bounded pursue target selection"
+            "completion latch, bounded pursue target selection and stop distance"
         )
     finally:
         process.terminate()
