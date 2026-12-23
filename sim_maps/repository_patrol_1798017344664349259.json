@@ -1,0 +1,372 @@
+{
+  "waypoint_endpoints": [
+    {
+      "index": 1,
+      "truth": [
+        -4.002694606781006,
+        -1.9999996423721313
+      ]
+    },
+    {
+      "index": 2,
+      "truth": [
+        -3.4083402156829834,
+        -1.9875863790512085
+      ]
+    },
+    {
+      "index": 3,
+      "truth": [
+        -3.557220220565796,
+        -1.6463701725006104
+      ]
+    }
+  ],
+  "path_length_m": 1.1503463864611925,
+  "status": "passed",
+  "completed_waypoints": 3,
+  "total_waypoints": 3,
+  "start": [
+    -4.002476215362549,
+    -1.9999992847442627
+  ],
+  "end": [
+    -3.557220220565796,
+    -1.6463701725006104
+  ],
+  "scope": "Repository patrol plus Nav2 replan/follow tree, simplified Gazebo, no tunnel or tactical tree",
+  "endpoint_errors_m": [
+    0.0027,
+    0.109,
+    0.1465
+  ],
+  "benchmark": {
+    "commit": "557e422",
+    "cpu": "AMD Ryzen 5 5500U",
+    "logical_cpus": 12,
+    "gui": false,
+    "rviz": false,
+    "localization": "Gazebo truth, no Point-LIO/GICP",
+    "window": "15 wall seconds including idle, patrol and stop, 0.5s intervals. Patrol client and samplers excluded. CPU 100% = one logical core. Summed RSS double counts shared pages.",
+    "sim": {
+      "cpu_percent": {
+        "mean": 203.21,
+        "peak": 228.4,
+        "samples": [
+          194.9,
+          226.6,
+          197.0,
+          228.4,
+          198.9,
+          210.7,
+          194.7,
+          210.6,
+          216.7,
+          200.8,
+          207.0,
+          196.9,
+          202.9,
+          210.9,
+          210.4,
+          196.4,
+          210.9,
+          190.9,
+          200.9,
+          202.8,
+          198.8,
+          207.1,
+          204.8,
+          200.8,
+          214.7,
+          202.8,
+          195.1,
+          187.1,
+          183.2,
+          192.5
+        ]
+      },
+      "rss_mib": {
+        "mean": 712.59,
+        "peak": 713.9,
+        "samples": [
+          707.92,
+          707.8,
+          709.86,
+          710.82,
+          711.29,
+          711.44,
+          711.82,
+          712.85,
+          713.08,
+          712.97,
+          712.97,
+          712.97,
+          712.97,
+          713.55,
+          713.72,
+          713.9,
+          713.9,
+          713.9,
+          713.71,
+          713.71,
+          713.65,
+          713.66,
+          713.66,
+          713.66,
+          713.43,
+          713.01,
+          712.91,
+          712.85,
+          712.85,
+          712.85
+        ]
+      },
+      "processes": [
+        {
+          "pid": 15963,
+          "name": "python3",
+          "cpu_percent": 0.0,
+          "rss_mib": 73.92
+        },
+        {
+          "pid": 15985,
+          "name": "sh",
+          "cpu_percent": 0.0,
+          "rss_mib": 1.8
+        },
+        {
+          "pid": 15986,
+          "name": "algorithm_gimbal.py",
+          "cpu_percent": 67.46,
+          "rss_mib": 75.13
+        },
+        {
+          "pid": 15987,
+          "name": "parameter_bridge",
+          "cpu_percent": 35.58,
+          "rss_mib": 61.49
+        },
+        {
+          "pid": 15988,
+          "name": "parameter_bridge",
+          "cpu_percent": 8.81,
+          "rss_mib": 64.53
+        },
+        {
+          "pid": 15989,
+          "name": "gz",
+          "cpu_percent": 82.57,
+          "rss_mib": 246.34
+        },
+        {
+          "pid": 15990,
+          "name": "static_transform_publisher",
+          "cpu_percent": 1.46,
+          "rss_mib": 37.08
+        },
+        {
+          "pid": 15991,
+          "name": "static_transform_publisher",
+          "cpu_percent": 1.59,
+          "rss_mib": 37.04
+        },
+        {
+          "pid": 15992,
+          "name": "static_transform_publisher",
+          "cpu_percent": 1.53,
+          "rss_mib": 37.17
+        },
+        {
+          "pid": 15993,
+          "name": "lio_cloud_adapter.py",
+          "cpu_percent": 4.2,
+          "rss_mib": 78.09
+        }
+      ]
+    },
+    "nav": {
+      "cpu_percent": {
+        "mean": 489.29,
+        "peak": 571.2,
+        "samples": [
+          514.6,
+          571.2,
+          428.5,
+          555.6,
+          504.2,
+          503.2,
+          528.8,
+          485.1,
+          538.9,
+          474.5,
+          485.2,
+          493.1,
+          487.0,
+          481.1,
+          485.3,
+          477.3,
+          467.7,
+          488.8,
+          469.4,
+          493.2,
+          477.0,
+          498.8,
+          474.9,
+          485.4,
+          496.0,
+          495.1,
+          462.2,
+          454.5,
+          441.7,
+          460.4
+        ]
+      },
+      "rss_mib": {
+        "mean": 1147.04,
+        "peak": 1154.87,
+        "samples": [
+          1100.27,
+          1127.61,
+          1133.94,
+          1138.21,
+          1142.53,
+          1142.9,
+          1146.3,
+          1147.78,
+          1149.11,
+          1149.25,
+          1149.21,
+          1149.31,
+          1149.64,
+          1149.69,
+          1150.94,
+          1151.54,
+          1151.36,
+          1152.56,
+          1154.2,
+          1154.67,
+          1154.75,
+          1154.75,
+          1154.87,
+          1154.85,
+          1152.8,
+          1148.75,
+          1151.34,
+          1149.06,
+          1150.57,
+          1148.32
+        ]
+      },
+      "processes": [
+        {
+          "pid": 16157,
+          "name": "python3",
+          "cpu_percent": 0.0,
+          "rss_mib": 40.82
+        },
+        {
+          "pid": 16203,
+          "name": "algorithm_localization.py",
+          "cpu_percent": 79.53,
+          "rss_mib": 103.64
+        },
+        {
+          "pid": 16204,
+          "name": "tunnel_detector.py",
+          "cpu_percent": 89.95,
+          "rss_mib": 113.89
+        },
+        {
+          "pid": 16205,
+          "name": "sim_velocity_odom.py",
+          "cpu_percent": 4.27,
+          "rss_mib": 76.18
+        },
+        {
+          "pid": 16206,
+          "name": "static_transform_publisher",
+          "cpu_percent": 1.52,
+          "rss_mib": 37.28
+        },
+        {
+          "pid": 16207,
+          "name": "loam_interface_node",
+          "cpu_percent": 24.08,
+          "rss_mib": 46.48
+        },
+        {
+          "pid": 16208,
+          "name": "terrainAnalysis",
+          "cpu_percent": 19.7,
+          "rss_mib": 52.57
+        },
+        {
+          "pid": 16209,
+          "name": "terrainAnalysisExt",
+          "cpu_percent": 19.3,
+          "rss_mib": 53.35
+        },
+        {
+          "pid": 16319,
+          "name": "map_server",
+          "cpu_percent": 16.99,
+          "rss_mib": 50.17
+        },
+        {
+          "pid": 16320,
+          "name": "planner_server",
+          "cpu_percent": 32.95,
+          "rss_mib": 63.96
+        },
+        {
+          "pid": 16321,
+          "name": "lifecycle_manager",
+          "cpu_percent": 17.68,
+          "rss_mib": 43.71
+        },
+        {
+          "pid": 16322,
+          "name": "start_planner_when_localized.py",
+          "cpu_percent": 6.17,
+          "rss_mib": 83.93
+        },
+        {
+          "pid": 16393,
+          "name": "controller_server",
+          "cpu_percent": 29.13,
+          "rss_mib": 61.78
+        },
+        {
+          "pid": 16394,
+          "name": "lifecycle_manager",
+          "cpu_percent": 16.57,
+          "rss_mib": 43.24
+        },
+        {
+          "pid": 16395,
+          "name": "start_planner_when_localized.py",
+          "cpu_percent": 6.16,
+          "rss_mib": 84.03
+        },
+        {
+          "pid": 16453,
+          "name": "bt_navigator",
+          "cpu_percent": 28.23,
+          "rss_mib": 68.92
+        },
+        {
+          "pid": 16454,
+          "name": "lifecycle_manager",
+          "cpu_percent": 16.52,
+          "rss_mib": 43.21
+        },
+        {
+          "pid": 16512,
+          "name": "sim_navigation_gate.py",
+          "cpu_percent": 80.53,
+          "rss_mib": 79.88
+        }
+      ]
+    }
+  }
+}
