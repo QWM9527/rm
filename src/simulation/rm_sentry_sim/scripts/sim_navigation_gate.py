@@ -48,8 +48,8 @@ class Gate(Node):
             self.estop_latched=False
     def on_safety(self,m):
         self.safety_seen=True
-        self.safety_ok=bool(m.source_version==1 and m.state=='NORMAL' and m.motion_permitted)
-        if self.await_safety and not self.estop_latched and self.safety_ok:
+        self.safety_ok=bool(m.source_version==1 and m.motion_permitted)
+        if self.await_safety and not self.estop_latched and self.safety_ok and m.state=='NORMAL':
             self.await_safety=False
     def odom(self,m):
         self.truth=(time.monotonic(),m)

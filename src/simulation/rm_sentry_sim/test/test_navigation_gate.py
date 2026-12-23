@@ -124,6 +124,10 @@ def test_estop_latches_until_safety_normal(monkeypatch):
         gate.tick();assert published[-1]==Twist()
         gate.on_safety(SafetyStatus(source_version=1,state='NORMAL',motion_permitted=True))
         gate.tick();assert published[-1]==cmd
+        gate.on_safety(SafetyStatus(source_version=1,state='APPROACH_TUNNEL',motion_permitted=True))
+        gate.tick();assert published[-1]==cmd
+        gate.on_safety(SafetyStatus(source_version=1,state='STOP_AND_FOLD',motion_permitted=False))
+        gate.tick();assert published[-1]==Twist()
     finally:
         gate.destroy_node()
         rclpy.try_shutdown()
