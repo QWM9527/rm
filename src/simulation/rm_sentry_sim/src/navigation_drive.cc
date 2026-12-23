@@ -4,6 +4,7 @@
 #include <cmath>
 #include <mutex>
 #include <gz/msgs/twist.pb.h>
+#include <gz/msgs/clock.pb.h>
 #include <gz/plugin/Register.hh>
 #include <gz/sim/Link.hh>
 #include <gz/sim/Model.hh>
@@ -17,7 +18,18 @@ class NavigationDrive final : public gz::sim::System,
   void Configure(const gz::sim::Entity &entity, const std::shared_ptr<const sdf::Element> &,
                  gz::sim::EntityComponentManager &ecm, gz::sim::EventManager &) override {
     body = gz::sim::Model(entity).LinkByName(ecm, "Chassis");
+    clockPub = node.Advertise<gz::msgs::Clock>("/sim/navigation_clock");
+    node.Subscribe("/world/rmul2027_assembled_physical/clock", &NavigationDrive::OnClock, this);
     node.Subscribe("/sim/cmd_vel", &NavigationDrive::OnCommand, this);
+  }
+  // Forward original Gazebo timestamps at 100 Hz without changing physics.
+  // Always forward a backward jump so ROS nodes can reset their time caches.
+  void OnClock(const gz::msgs::Clock &msg) {
+    using namespace std::chrono;
+    const auto now = seconds(msg.sim().sec()) + nanoseconds(msg.sim().nsec());
+    if (now >= lastClock && now - lastClock < milliseconds(10)) return;
+    clockPub.Publish(msg);
+    lastClock = now;
   }
   void OnCommand(const gz::msgs::Twist &msg) {
     std::lock_guard<std::mutex> lock(mutex);
@@ -37,6 +49,8 @@ class NavigationDrive final : public gz::sim::System,
     link.SetAngularVelocity(ecm, {0.0,0.0,c[2]});
   }
  private:
+  std::chrono::nanoseconds lastClock{-10000000};
+  gz::transport::Node::Publisher clockPub;
   gz::sim::Entity body{gz::sim::kNullEntity}; gz::transport::Node node;
   std::mutex mutex; std::array<double,3> command{}; bool valid{false};
   std::chrono::steady_clock::time_point last{};

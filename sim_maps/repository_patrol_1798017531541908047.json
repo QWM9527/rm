@@ -1,0 +1,388 @@
+{
+  "waypoint_endpoints": [
+    {
+      "index": 1,
+      "truth": [
+        -4.0021443367004395,
+        -1.9999955892562866
+      ]
+    },
+    {
+      "index": 2,
+      "truth": [
+        -3.4086217880249023,
+        -1.9890741109848022
+      ]
+    },
+    {
+      "index": 3,
+      "truth": [
+        -3.5737414360046387,
+        -1.6213130950927734
+      ]
+    }
+  ],
+  "path_length_m": 1.161463741971882,
+  "status": "passed",
+  "completed_waypoints": 3,
+  "total_waypoints": 3,
+  "start": [
+    -4.001878261566162,
+    -1.9999983310699463
+  ],
+  "end": [
+    -3.5737414360046387,
+    -1.6213130950927734
+  ],
+  "scope": "Repository patrol plus Nav2 replan/follow tree, simplified Gazebo, no tunnel or tactical tree",
+  "endpoint_errors_m": [
+    0.0021,
+    0.1092,
+    0.1236
+  ],
+  "benchmark": {
+    "cpu": "AMD Ryzen 5 5500U",
+    "logical_cpus": 12,
+    "gui": false,
+    "rviz": false,
+    "localization": "Gazebo truth, no Point-LIO/GICP",
+    "window": "15 wall seconds including idle, patrol and stop, 0.5s intervals. Patrol client and samplers excluded. CPU 100% = one logical core. Summed RSS double counts shared pages.",
+    "baseline": "dd3c252",
+    "change": "Forward simulation clock to ROS at 100 Hz in algorithm-only mode",
+    "startup_clock_hz_windows": [
+      96.213,
+      99.817,
+      99.993,
+      99.997,
+      99.537,
+      98.416,
+      99.993,
+      99.988,
+      99.978,
+      99.968,
+      99.07,
+      99.988
+    ],
+    "sim": {
+      "processes": [
+        {
+          "pid": 17012,
+          "name": "ros2",
+          "cpu_percent": 0.0,
+          "rss_mib": 73.97
+        },
+        {
+          "pid": 17035,
+          "name": "sh",
+          "cpu_percent": 0.0,
+          "rss_mib": 1.81
+        },
+        {
+          "pid": 17036,
+          "name": "algorithm_gimbal.py",
+          "cpu_percent": 10.21,
+          "rss_mib": 75.07
+        },
+        {
+          "pid": 17037,
+          "name": "parameter_bridge",
+          "cpu_percent": 6.09,
+          "rss_mib": 58.47
+        },
+        {
+          "pid": 17039,
+          "name": "parameter_bridge",
+          "cpu_percent": 6.76,
+          "rss_mib": 64.46
+        },
+        {
+          "pid": 17040,
+          "name": "static_transform_publisher",
+          "cpu_percent": 0.6,
+          "rss_mib": 37.09
+        },
+        {
+          "pid": 17041,
+          "name": "static_transform_publisher",
+          "cpu_percent": 0.67,
+          "rss_mib": 37.15
+        },
+        {
+          "pid": 17042,
+          "name": "static_transform_publisher",
+          "cpu_percent": 0.6,
+          "rss_mib": 37.31
+        },
+        {
+          "pid": 17043,
+          "name": "python3",
+          "cpu_percent": 4.14,
+          "rss_mib": 78.01
+        },
+        {
+          "pid": 17038,
+          "name": "ruby",
+          "cpu_percent": 56.52,
+          "rss_mib": 246.4
+        }
+      ],
+      "cpu_percent": {
+        "mean": 85.59,
+        "peak": 119.7,
+        "samples": [
+          93.6,
+          107.5,
+          119.7,
+          85.8,
+          83.6,
+          85.6,
+          93.7,
+          85.8,
+          87.8,
+          81.7,
+          79.7,
+          79.7,
+          79.8,
+          85.7,
+          81.8,
+          81.7,
+          79.7,
+          83.6,
+          79.6,
+          79.8,
+          83.8,
+          95.7,
+          85.6,
+          83.7,
+          81.7,
+          85.7,
+          75.8,
+          79.8,
+          81.7,
+          78.2
+        ]
+      },
+      "rss_mib": {
+        "mean": 709.75,
+        "peak": 711.91,
+        "samples": [
+          705.53,
+          705.47,
+          709.66,
+          711.91,
+          710.08,
+          710.08,
+          710.09,
+          710.09,
+          710.09,
+          710.09,
+          710.09,
+          710.09,
+          710.09,
+          710.35,
+          710.35,
+          710.37,
+          710.37,
+          710.37,
+          710.37,
+          710.38,
+          710.38,
+          710.38,
+          709.97,
+          709.75,
+          709.75,
+          709.45,
+          709.25,
+          709.25,
+          709.25,
+          709.25
+        ]
+      }
+    },
+    "nav": {
+      "processes": [
+        {
+          "pid": 17224,
+          "name": "ros2",
+          "cpu_percent": 0.07,
+          "rss_mib": 40.98
+        },
+        {
+          "pid": 17434,
+          "name": "algorithm_localization.py",
+          "cpu_percent": 19.54,
+          "rss_mib": 100.98
+        },
+        {
+          "pid": 17435,
+          "name": "tunnel_detector.py",
+          "cpu_percent": 51.82,
+          "rss_mib": 114.39
+        },
+        {
+          "pid": 17436,
+          "name": "sim_velocity_odom.py",
+          "cpu_percent": 3.41,
+          "rss_mib": 75.97
+        },
+        {
+          "pid": 17437,
+          "name": "static_transform_publisher",
+          "cpu_percent": 0.73,
+          "rss_mib": 37.21
+        },
+        {
+          "pid": 17438,
+          "name": "loam_interface_node",
+          "cpu_percent": 5.83,
+          "rss_mib": 44.78
+        },
+        {
+          "pid": 17439,
+          "name": "terrainAnalysis",
+          "cpu_percent": 6.95,
+          "rss_mib": 52.84
+        },
+        {
+          "pid": 17440,
+          "name": "terrainAnalysisExt",
+          "cpu_percent": 6.6,
+          "rss_mib": 53.87
+        },
+        {
+          "pid": 17553,
+          "name": "map_server",
+          "cpu_percent": 4.54,
+          "rss_mib": 49.83
+        },
+        {
+          "pid": 17554,
+          "name": "planner_server",
+          "cpu_percent": 8.33,
+          "rss_mib": 63.78
+        },
+        {
+          "pid": 17555,
+          "name": "lifecycle_manager",
+          "cpu_percent": 5.0,
+          "rss_mib": 43.45
+        },
+        {
+          "pid": 17556,
+          "name": "start_planner_when_localized.py",
+          "cpu_percent": 5.07,
+          "rss_mib": 83.74
+        },
+        {
+          "pid": 17640,
+          "name": "controller_server",
+          "cpu_percent": 8.38,
+          "rss_mib": 62.03
+        },
+        {
+          "pid": 17641,
+          "name": "lifecycle_manager",
+          "cpu_percent": 4.42,
+          "rss_mib": 43.12
+        },
+        {
+          "pid": 17642,
+          "name": "start_planner_when_localized.py",
+          "cpu_percent": 4.88,
+          "rss_mib": 83.63
+        },
+        {
+          "pid": 17696,
+          "name": "bt_navigator",
+          "cpu_percent": 8.97,
+          "rss_mib": 68.77
+        },
+        {
+          "pid": 17697,
+          "name": "lifecycle_manager",
+          "cpu_percent": 4.22,
+          "rss_mib": 43.27
+        },
+        {
+          "pid": 17731,
+          "name": "sim_navigation_gate.py",
+          "cpu_percent": 19.78,
+          "rss_mib": 80.33
+        }
+      ],
+      "cpu_percent": {
+        "mean": 168.53,
+        "peak": 300.6,
+        "samples": [
+          300.6,
+          212.7,
+          250.3,
+          127.2,
+          196.7,
+          125.3,
+          196.8,
+          141.3,
+          189.2,
+          121.3,
+          189.1,
+          117.5,
+          183.0,
+          125.2,
+          193.0,
+          127.4,
+          199.0,
+          137.2,
+          196.8,
+          131.4,
+          211.0,
+          158.2,
+          200.4,
+          110.6,
+          195.1,
+          117.7,
+          189.3,
+          113.4,
+          188.9,
+          110.4
+        ]
+      },
+      "rss_mib": {
+        "mean": 1142.97,
+        "peak": 1153.34,
+        "samples": [
+          1116.68,
+          1124.99,
+          1135.53,
+          1140.23,
+          1141.05,
+          1140.86,
+          1142.55,
+          1143.81,
+          1143.67,
+          1143.6,
+          1143.68,
+          1143.83,
+          1145.1,
+          1146.17,
+          1143.5,
+          1144.2,
+          1152.98,
+          1146.48,
+          1153.07,
+          1146.2,
+          1153.34,
+          1145.77,
+          1144.52,
+          1144.5,
+          1144.4,
+          1144.14,
+          1143.99,
+          1144.08,
+          1142.86,
+          1143.36
+        ]
+      }
+    }
+  },
+  "shutdown": "After mission and sampling, group SIGINT caused ROS context shutdown exceptions in terrain analysis and nonzero exits in several Python nodes."
+}

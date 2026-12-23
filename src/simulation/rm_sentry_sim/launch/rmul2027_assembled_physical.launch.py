@@ -14,7 +14,7 @@ from launch import LaunchDescription
 from launch.actions import AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
 from launch.conditions import IfCondition,UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, IfElseSubstitution
 from launch_ros.actions import Node
 
 
@@ -162,6 +162,8 @@ def make_world(context):
 
 
 def generate_launch_description():
+    clock_topic=IfElseSubstitution(LaunchConfiguration('algorithm_only'),
+        if_value='/sim/navigation_clock',else_value='/world/rmul2027_assembled_physical/clock')
     return LaunchDescription([
         DeclareLaunchArgument('algorithm_only',default_value='false',choices=['true','false']),
         DeclareLaunchArgument('fast',default_value='false',choices=['true','false']),
@@ -189,8 +191,8 @@ def generate_launch_description():
             '/sim/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
             '/sim/gimbal_pose_deg@geometry_msgs/msg/Vector3]gz.msgs.Vector3d',
             '/sim/gimbal_state_deg@geometry_msgs/msg/Vector3[gz.msgs.Vector3d',
-            '/world/rmul2027_assembled_physical/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
-            remappings=[('/world/rmul2027_assembled_physical/clock','/clock')]),
+            [clock_topic,'@rosgraph_msgs/msg/Clock[gz.msgs.Clock']],
+            remappings=[(clock_topic,'/clock')]),
         Node(package='ros_gz_bridge',executable='parameter_bridge',output='screen',
              condition=IfCondition(LaunchConfiguration('sensors')),arguments=[
                  '/sim/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
