@@ -256,6 +256,11 @@ class UnifiedTunnelNavigation(TacticalNavigation):
                 self._fail_tunnel('tactical preemption while safety state '+str(state)+': '+str(m.task))
                 return
             self._fail_tunnel('tactical task preemption: '+str(m.task),blocked=False)
+        if m.task=='PURSUE' and m.navigation_requested:
+            if self.tunnel_phase in ('DONE','FAILED'):self.tunnel_phase='IDLE'
+            self.tunnel_blocked=False
+            self._handle_pursue_intent(m);return
+        self.loop=self._route_loop
         if key!=self.task:
             self.stop();self.task=key
             self.events.append(dict(task=m.task,route=key,at=time.monotonic()))

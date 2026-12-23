@@ -41,3 +41,27 @@ def test_patrol_loop_restarts_after_last_waypoint():
         assert n.index==0 and n.active
     finally:
         n.destroy_node();rclpy.try_shutdown()
+
+
+def test_pursue_requires_arena_and_tracks_target():
+    rclpy.init()
+    n=TacticalNavigation()
+    try:
+        m=TacticalIntent();m.source_version=1;m.sequence=1;m.valid_for_s=.3
+        m.task='PURSUE';m.route_key='PURSUE';m.navigation_requested=True
+        m.target_id=7;m.target_x_m=1.;m.target_y_m=2.
+        m.header.stamp=n.get_clock().now().to_msg()
+        n.intent(m)
+        assert n.task=='PURSUE' and not n.active and n.error=='pursue_arena_unconfigured'
+
+        n.pursue_arena=[(-5.,-5.),(5.,-5.),(5.,5.),(-5.,5.)]
+        m.sequence=2;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
+        assert n.active and n.error is None and n.points==[1.,2.,0.]
+
+        m.sequence=3;m.target_x_m=50.;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
+        assert not n.active and n.error=='pursue_target_outside_arena'
+
+        m.sequence=4;m.target_x_m=2.;m.header.stamp=n.get_clock().now().to_msg();n.intent(m)
+        assert n.active and n.error is None and n.points==[2.,2.,0.]
+    finally:
+        n.destroy_node();rclpy.try_shutdown()
