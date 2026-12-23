@@ -26,7 +26,7 @@ def main():
     try:
         spin(2.);expect('PATROL');state.hp_ratio=.2;state.supply_available=True;expect('RESUPPLY')
         state.hp_ratio=.5;expect('RESUPPLY');state.hp_ratio=.9;state.at_supply=True;expect('PATROL')
-        state.base_threat=True;expect('DEFEND');state.base_threat=False;state.target_tracking=True;state.target_age_s=.1;state.target_confidence=.9;state.target_range_m=2.;expect('ENGAGE');assert result[-1].fire_permitted
+        state.base_threat=True;expect('DEFEND');state.base_threat=False;state.target_tracking=True;state.target_age_s=.1;state.target_confidence=.9;state.target_range_m=2.;spin(2.2);expect('ENGAGE');assert result[-1].fire_permitted
         state.ally_in_line_of_fire=True;expect('ENGAGE');assert not result[-1].fire_permitted
         state.ally_in_line_of_fire=False;state.heat_blocked=True;expect('ENGAGE');assert not result[-1].fire_permitted
         state.hp_ratio=float('nan');expect('SAFE_STOP');state.hp_ratio=.9

@@ -7,3 +7,4 @@ tactical_tree:
     hp_recover_ratio: 0.75
     ammo_resupply: 20
     ammo_recover: 50
+    defend_hold_s: 2.0

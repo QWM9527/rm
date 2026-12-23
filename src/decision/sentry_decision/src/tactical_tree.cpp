@@ -15,6 +15,7 @@
 #include <iostream>
 #include <limits>
 #include <stdexcept>
+#include <thread>
 using Clock=std::chrono::steady_clock;
 using Input=sentry_interfaces::msg::TacticalState;
 struct Engine {
@@ -23,6 +24,7 @@ struct Engine {
   bool allow_operator_goal=false;
   bool strategy_fresh=false,strategy_goal_valid=false;double strategy_goal_age_s=0.;std::string strategy_route_key;
   double hp_low=.30,hp_high=.75;int ammo_low=20,ammo_high=50;
+  double defend_hold_s=2.0;Clock::time_point defend_hold_until_{};
   BT::BehaviorTreeFactory factory;BT::Tree tree;
   explicit Engine(const std::string& xml) {
     auto condition=[this](const std::string& name,std::function<bool()> f){factory.registerSimpleCondition(name,[f](BT::TreeNode&){return f()?BT::NodeStatus::SUCCESS:BT::NodeStatus::FAILURE;});};
@@ -33,7 +35,14 @@ struct Engine {
     condition("ResourcesLow",[this]{return recover;});
     condition("OperatorGoal",[this]{return allow_operator_goal&&input.operator_goal_valid&&std::isfinite(input.operator_goal_age_s)&&input.operator_goal_age_s>=0&&input.operator_goal_age_s<1.;});
     condition("StrategyGoal",[this]{return strategy_fresh&&strategy_goal_valid&&std::isfinite(strategy_goal_age_s)&&strategy_goal_age_s>=0&&strategy_goal_age_s<.5&&!strategy_route_key.empty();});
-    condition("BaseThreat",[this]{return input.base_threat;});
+    condition("BaseThreat",[this]{
+      const auto now=Clock::now();
+      if(input.base_threat){
+        defend_hold_until_=now+std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(defend_hold_s));
+        return true;
+      }
+      return now<defend_hold_until_;
+    });
     condition("NeedsTunnel",[this]{return input.tunnel_required;});
     condition("PursueValid",[this]{return input.pursue_valid&&std::isfinite(input.pursue_target_x_m)&&std::isfinite(input.pursue_target_y_m);});
     condition("EnemyValid",[this]{return input.target_tracking&&std::isfinite(input.target_age_s)&&input.target_age_s>=0&&input.target_age_s<.3&&std::isfinite(input.target_confidence)&&input.target_confidence>=.7&&input.target_confidence<=1&&std::isfinite(input.target_range_m)&&input.target_range_m>=.5&&input.target_range_m<=8.;});
@@ -70,9 +79,11 @@ class Decision:public rclcpp::Node{
  public:Decision():Node("tactical_tree"),engine_(ament_index_cpp::get_package_share_directory("sentry_decision")+"/trees/rmul_3v3.xml"){
    engine_.hp_low=declare_parameter("hp_retreat_ratio",.30);engine_.hp_high=declare_parameter("hp_recover_ratio",.75);
    engine_.ammo_low=declare_parameter("ammo_resupply",20);engine_.ammo_high=declare_parameter("ammo_recover",50);
+   engine_.defend_hold_s=declare_parameter("defend_hold_s",2.0);
    const bool match_mode=declare_parameter("match_mode",true);engine_.allow_operator_goal=!match_mode;
    RCLCPP_INFO(get_logger(),"match_mode=%s; operator_goal=%s",match_mode?"true":"false",engine_.allow_operator_goal?"enabled":"disabled");
    if(!(0<engine_.hp_low&&engine_.hp_low<engine_.hp_high&&engine_.hp_high<=1&&engine_.ammo_low>=0&&engine_.ammo_high>engine_.ammo_low))throw std::invalid_argument("invalid recovery hysteresis");
+   if(!std::isfinite(engine_.defend_hold_s)||engine_.defend_hold_s<0)throw std::invalid_argument("invalid defend_hold_s");
    state_sub_=create_subscription<Input>("tactical/state",10,[this](Input::SharedPtr m){input_=*m;state_at_=Clock::now();});
    safe_sub_=create_subscription<sentry_interfaces::msg::SafetyStatus>("safety/status",10,[this](sentry_interfaces::msg::SafetyStatus::SharedPtr m){safety_=*m;safe_at_=Clock::now();});
    loc_sub_=create_subscription<sentry_interfaces::msg::LocalizationStatus>("localization/status",10,[this](sentry_interfaces::msg::LocalizationStatus::SharedPtr m){loc_=*m;loc_at_=Clock::now();});
@@ -91,7 +102,7 @@ class Decision:public rclcpp::Node{
  }
 };
 int scenarios(const std::string& xml){
- Engine e(xml);e.allow_operator_goal=true;int count=0;
+ Engine e(xml);e.allow_operator_goal=true;e.defend_hold_s=0;int count=0;
  auto expect=[&](const std::string& task){e.tick();++count;if(e.task!=task)throw std::runtime_error("expected "+task+", got "+e.task);};
  expect("SAFE_STOP");e.fresh=true;e.input.valid=true;e.input.hp_ratio=1;e.input.ammo_remaining=100;e.localized=true;e.motion=true;e.safety="NORMAL";
  expect("HOLD");e.input.match_active=true;e.input.alive=true;expect("PATROL");
@@ -115,6 +126,9 @@ int scenarios(const std::string& xml){
  e.input.pursue_target_x_m=1.;e.strategy_fresh=true;e.strategy_goal_valid=true;e.strategy_goal_age_s=.1;e.strategy_route_key="STRATEGY_GOAL";expect("PURSUE");
  e.input.pursue_valid=false;expect("STRATEGY_GOAL");
  e.strategy_goal_valid=false;expect("PATROL");
+ e.defend_hold_s=.05;e.input.base_threat=true;expect("DEFEND");
+ e.input.base_threat=false;expect("DEFEND");
+ std::this_thread::sleep_for(std::chrono::milliseconds(80));expect("PATROL");
  std::cout<<"PASS: "<<count<<" tactical scenarios plus firing interlock checks\n";return 0;
 }
 int main(int argc,char**argv){try{

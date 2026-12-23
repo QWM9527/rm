@@ -17,6 +17,10 @@ class Patrol(Node):
         self.frame=self.declare_parameter('global_frame','map').value
         self.timeout=self.declare_parameter('goal_timeout',60.).value
         self.max_retries=self.declare_parameter('max_retries',2).value
+        self.loop=bool(self.declare_parameter('loop',False).value)
+        self.patrol_restart_delay_s=float(self.declare_parameter('patrol_restart_delay_s',.5).value)
+        if self.patrol_restart_delay_s<0: raise ValueError('patrol_restart_delay_s must be non-negative')
+        self.restart_at=None
         self.client=ActionClient(self,NavigateToPose,'navigate_to_pose')
         self.cancel_future=None;self.active=False;self.goal_handle=None;self.pending=False;self.index=0;self.retries=0;self.epoch=0
         self.create_subscription(Bool,'mission/run',self.control,10)
@@ -28,15 +32,18 @@ class Patrol(Node):
     def estop(self,msg):
         if msg.data: self.stop()
     def stop(self):
-        self.active=False;self.epoch+=1
+        self.restart_at=None;self.active=False;self.epoch+=1
         if self.goal_handle:
             self.goal_handle.cancel_goal_async();self.cancel_future=self.goal_handle.get_result_async()
         self.goal_handle=None
     def control(self,msg):
         if not msg.data: self.stop()
         elif not self.pending and not self.goal_handle:
-            self.active=True;self.index=0;self.retries=0
+            self.restart_at=None;self.active=True;self.index=0;self.retries=0
     def tick(self):
+        if self.restart_at is not None:
+            if time.monotonic()<self.restart_at:return
+            self.restart_at=None;self.active=True
         if self.cancel_future is not None:
             if not self.cancel_future.done():return
             self.cancel_future=None
@@ -74,7 +81,15 @@ class Patrol(Node):
             self.retries=0;self.index+=1
             self.get_logger().info(f'Waypoint {self.index} succeeded')
             if self.index==len(self.points)//3:
-                self.active=False;self.get_logger().info('Mission completed')
+                if self.loop:
+                    self.index=0;self.retries=0
+                    if self.patrol_restart_delay_s<=0:
+                        self.active=True;self.get_logger().info('Mission completed; restarting patrol loop')
+                    else:
+                        self.active=False;self.restart_at=time.monotonic()+self.patrol_restart_delay_s
+                        self.get_logger().info('Mission completed; scheduling patrol loop restart')
+                else:
+                    self.active=False;self.get_logger().info('Mission completed')
         else: self.failure()
 
 def main():

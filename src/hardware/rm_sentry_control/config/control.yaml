@@ -10,3 +10,5 @@ patrol:
     waypoints: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
     goal_timeout: 60.0
     max_retries: 2
+    loop: false
+    patrol_restart_delay_s: 0.5

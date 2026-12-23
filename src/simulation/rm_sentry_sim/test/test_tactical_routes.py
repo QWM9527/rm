@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 import rclpy
+from action_msgs.msg import GoalStatus
 from sentry_interfaces.msg import TacticalIntent
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from tactical_navigation import TacticalNavigation
@@ -19,5 +20,24 @@ def test_known_strategy_route_runs_unknown_route_reports_error():
         m.sequence=2;m.route_key='MISSING';m.header.stamp=n.get_clock().now().to_msg()
         n.intent(m)
         assert not n.active and n.error=='unknown_route: MISSING'
+    finally:
+        n.destroy_node();rclpy.try_shutdown()
+
+
+def test_patrol_loop_restarts_after_last_waypoint():
+    rclpy.init()
+    n=TacticalNavigation()
+    try:
+        class Done:
+            def result(self):
+                class Result:
+                    status=GoalStatus.STATUS_SUCCEEDED
+                return Result()
+        n.points=[0.,0.,0.,1.,0.,0.]
+        n.loop=True;n.patrol_restart_delay_s=0.;n.active=True;n.epoch=0;n.index=0
+        n.done(Done(),0)
+        assert n.index==1 and n.active
+        n.done(Done(),0)
+        assert n.index==0 and n.active
     finally:
         n.destroy_node();rclpy.try_shutdown()
