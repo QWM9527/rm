@@ -229,7 +229,7 @@ class TacticalInputAdapter(Node):
             pursue_target_y_m = float(self._strategy.pursue_target_y_m)
         out = TacticalState()
         out.header.stamp = self.get_clock().now().to_msg()
-        out.header.frame_id = "map"
+        out.header.frame_id = self._strategy.header.frame_id if pursue_valid else "map"
         out.source_version = 1
         out.valid = snapshot.valid
         out.match_active = snapshot.match_active

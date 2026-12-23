@@ -166,7 +166,7 @@ class UnifiedTunnelNavigation(TacticalNavigation):
                     length=math.hypot(dx,dy)
             self.tunnel_approach_dir=[dx/length,dy/length] if length>1e-6 else None
             self.points=[float(v) for v in route]
-            self.control(Bool(data=True))
+            self._start_route()
             self._event('staging_goal',route=self.points,reference=self.tunnel_reference,
                         approach_direction=self.tunnel_approach_dir)
         else:
@@ -235,16 +235,14 @@ class UnifiedTunnelNavigation(TacticalNavigation):
         super().tick()
 
     # ---------- intent handling (overrides TacticalNavigation) ----------
-    def intent(self,m):
-        age=(self.get_clock().now().nanoseconds-(m.header.stamp.sec*1000000000+m.header.stamp.nanosec))*1e-9
-        if m.source_version!=1 or not math.isfinite(m.valid_for_s) or not 0<m.valid_for_s<=1 or not -.1<=age<m.valid_for_s:
-            if self.tunnel_active:self._fail_tunnel('invalid intent')
-            self.stop();return
-        if self.last_sequence is not None and m.sequence<=self.last_sequence:return
-        self.last_sequence=m.sequence;self.received=time.monotonic();self.validity=m.valid_for_s
+    def _invalidate(self,reason):
+        if self.tunnel_active:self._fail_tunnel(reason)
+        super()._invalidate(reason)
+
+    def _dispatch(self,m):
         key=m.route_key if m.navigation_requested else None
         if key=='TUNNEL_APPROACH':
-            self.task=key
+            self.task=key;self.error=None;self.loop=False
             if not self.tunnel_blocked and not self.tunnel_active:
                 self._start_tunnel()
             return
@@ -256,26 +254,13 @@ class UnifiedTunnelNavigation(TacticalNavigation):
                 self._fail_tunnel('tactical preemption while safety state '+str(state)+': '+str(m.task))
                 return
             self._fail_tunnel('tactical task preemption: '+str(m.task),blocked=False)
-        if m.task=='PURSUE' and m.navigation_requested:
-            if self.tunnel_phase in ('DONE','FAILED'):self.tunnel_phase='IDLE'
-            self.tunnel_blocked=False
-            self._handle_pursue_intent(m);return
-        self.loop=self._route_loop
-        if key!=self.task:
-            self.stop();self.task=key
-            self.events.append(dict(task=m.task,route=key,at=time.monotonic()))
-            if key in self.routes:
-                self.points=self.routes[key];self.control(Bool(data=True))
-        if key!='TUNNEL_APPROACH':
-            if self.tunnel_phase in ('DONE','FAILED'):self.tunnel_phase='IDLE'
-            self.tunnel_blocked=False
+        if self.tunnel_phase in ('DONE','FAILED'):self.tunnel_phase='IDLE'
+        self.tunnel_blocked=False
+        super()._dispatch(m)
 
     def watch(self):
-        if self.received and time.monotonic()-self.received>self.validity:
-            if self.tunnel_active:self._fail_tunnel('intent expired')
-            self.stop();self.task=None
-            if self.tunnel_phase in ('DONE','FAILED'):self.tunnel_phase='IDLE'
-            self.tunnel_blocked=False
+        if self._expired():
+            self._invalidate('intent expired')
         if self.tunnel_active:
             self.tunnel_control()
         elif time.monotonic()<self.false_until:
@@ -287,7 +272,7 @@ class UnifiedTunnelNavigation(TacticalNavigation):
                 'observed_cells','waypoints')}
         safety=self._latest_safety()
         self.status_pub.publish(String(data=json.dumps(dict(
-            route=self.task,index=self.index,active=self.active,pending=self.pending,
+            error=self.error,route=self.task,index=self.index,active=self.active,pending=self.pending,
             tunnel_phase=self.tunnel_phase,tunnel_active=self.tunnel_active,
             tunnel_blocked=self.tunnel_blocked,inputs=self.last_inputs,
             safety_state=safety.state if safety else None,plan=plan_summary,
@@ -322,7 +307,7 @@ class UnifiedTunnelNavigation(TacticalNavigation):
                 self.tunnel_plan=selected
                 yaw=selected['axis_yaw_rad']
                 self.points=[selected['near_goal'][0],selected['near_goal'][1],yaw]
-                self.control(Bool(data=True))
+                self._start_route()
                 self._enter_phase('APPROACH',candidate=dict(center=selected['center'],
                     clearance=selected['min_observed_clearance'],height_class=selected['height_class'],
                     distance_to_reference_m=selected.get('distance_to_reference_m')),

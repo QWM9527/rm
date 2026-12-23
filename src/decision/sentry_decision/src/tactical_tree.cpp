@@ -95,7 +95,7 @@ class Decision:public rclcpp::Node{
      engine_.localized=loc_.tracking_ok&&!loc_.relocalizing;engine_.safety=safety_.state;engine_.motion=safety_.motion_permitted;engine_.fire=safety_.fire_permitted;
      engine_.strategy_fresh=fresh(strategy_at_)&&current(strategy_.header)&&strategy_.source_version==1&&strategy_.valid;engine_.strategy_goal_valid=strategy_.strategy_goal_valid;engine_.strategy_goal_age_s=strategy_.strategy_goal_age_s;engine_.strategy_route_key=strategy_.strategy_goal_route_key;
      engine_.tick();
-     sentry_interfaces::msg::TacticalIntent m;m.header.stamp=now();m.header.frame_id="map";m.source_version=1;m.sequence=seq_++;m.task=engine_.task;m.route_key=engine_.task=="STRATEGY_GOAL"?engine_.strategy_route_key:m.task;m.reason="Reactive priority: "+m.task;m.valid_for_s=.3;m.navigation_requested=engine_.fresh&&engine_.nav();m.fire_permitted=engine_.fire_allowed();
+     sentry_interfaces::msg::TacticalIntent m;m.header.stamp=now();m.header.frame_id=engine_.task=="PURSUE"?input_.header.frame_id:"map";m.source_version=1;m.sequence=seq_++;m.task=engine_.task;m.route_key=engine_.task=="STRATEGY_GOAL"?engine_.strategy_route_key:m.task;m.reason="Reactive priority: "+m.task;m.valid_for_s=.3;m.navigation_requested=engine_.fresh&&engine_.nav();m.fire_permitted=engine_.fire_allowed();
      if(engine_.task=="PURSUE"){m.target_id=input_.pursue_target_id;m.target_x_m=input_.pursue_target_x_m;m.target_y_m=input_.pursue_target_y_m;}
      pub_->publish(m);
    });

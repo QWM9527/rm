@@ -28,12 +28,12 @@ class TacticalNavigation(Patrol):
         self.pursue_goal_update_m=float(self.declare_parameter('pursue_goal_update_m',.5).value)
         if self.pursue_goal_update_m<=0:raise ValueError('pursue_goal_update_m must be positive')
         self._route_loop=self.loop
-        self.pursue_goal_xy=None;self.pursue_target_id=None;self._pursue_rearm=False
-        self.error=None;self.task=None;self.received=0.;self.validity=0.;self.last_sequence=None;self.events=[]
+        self.pursue_goal_xy=None;self.pursue_target_id=None;self._rearm=False
+        self.error=None;self.task=None;self.deadline=None;self.ros_deadline_ns=None;self.last_sequence=None;self.events=[]
         self.status_pub=self.create_publisher(String,'/sim/tactical_execution',10)
         self.create_subscription(TacticalIntent,'tactical/intent',self.intent,10)
         self.create_timer(.1,self.watch)
-        self.create_timer(.1,self._pursue_rearm_tick)
+        self.create_timer(.1,self._rearm_tick)
     def _inside_arena(self,x,y):
         if not self.pursue_arena:return False
         inside=False
@@ -47,13 +47,26 @@ class TacticalNavigation(Patrol):
         self.index=0;self.retries=0
         self.pursue_goal_xy=(float(m.target_x_m),float(m.target_y_m))
         self.pursue_target_id=int(m.target_id)
-        self._pursue_rearm=True
-        self.control(Bool(data=True))
-        if self.active:self._pursue_rearm=False
-    def _pursue_rearm_tick(self):
-        if self._pursue_rearm and self.task=='PURSUE' and not self.pending and self.goal_handle is None:
-            self._pursue_rearm=False
+        self._start_route()
+
+    def _start_route(self):
+        # A late Nav2 acceptance must be cancelled before sending the next goal.
+        self._rearm=self.pending
+        if not self.pending:
             self.control(Bool(data=True))
+
+    def _rearm_tick(self):
+        if self._rearm and not self.pending and self.goal_handle is None and not self._expired():
+            self._rearm=False
+            self.control(Bool(data=True))
+
+    def tick(self):
+        if self._expired():
+            self._invalidate('intent expired')
+            return
+        self._rearm_tick()
+        super().tick()
+
     def _handle_pursue_intent(self,m):
         valid=math.isfinite(m.target_x_m) and math.isfinite(m.target_y_m)
         if not valid:
@@ -62,6 +75,8 @@ class TacticalNavigation(Patrol):
             self.stop();self.task='PURSUE';self.error='pursue_arena_unconfigured';return
         if not self._inside_arena(float(m.target_x_m),float(m.target_y_m)):
             self.stop();self.task='PURSUE';self.error='pursue_target_outside_arena';return
+        if m.header.frame_id!=self.frame:
+            self.stop();self.task='PURSUE';self.error='target_frame_mismatch';return
         target=(float(m.target_x_m),float(m.target_y_m));target_id=int(m.target_id)
         if self.task!='PURSUE':
             self.stop();self.task='PURSUE';self.error=None
@@ -73,14 +88,39 @@ class TacticalNavigation(Patrol):
             self.stop();self._start_pursue_goal(m)
         self.error=None
     def stop(self):
-        self.pursue_goal_xy=None;self.pursue_target_id=None;self._pursue_rearm=False
+        self.pursue_goal_xy=None;self.pursue_target_id=None;self._rearm=False
         super().stop()
-    def intent(self,m):
-        age=(self.get_clock().now().nanoseconds-(m.header.stamp.sec*1000000000+m.header.stamp.nanosec))*1e-9
+    def _invalidate(self,reason):
+        self.stop()
+        self.task=None
+        self.deadline=None
+        self.ros_deadline_ns=None
+        self.error=reason
+
+    def _expired(self):
+        return self.deadline is not None and (
+            time.monotonic()>=self.deadline or
+            self.get_clock().now().nanoseconds>=self.ros_deadline_ns)
+
+    def _accept_intent(self,m):
+        received=time.monotonic()
+        stamp=m.header.stamp.sec*1000000000+m.header.stamp.nanosec
+        age=(self.get_clock().now().nanoseconds-stamp)*1e-9
         if m.source_version!=1 or not math.isfinite(m.valid_for_s) or not 0<m.valid_for_s<=1 or not -.1<=age<m.valid_for_s:
-            self.stop();return
-        if self.last_sequence is not None and m.sequence<=self.last_sequence:return
-        self.last_sequence=m.sequence;self.received=time.monotonic();self.validity=m.valid_for_s
+            self._invalidate('invalid intent')
+            return False
+        if self.last_sequence is not None and m.sequence<=self.last_sequence:
+            return False
+        self.last_sequence=m.sequence
+        self.deadline=received+m.valid_for_s-max(0.,age)
+        self.ros_deadline_ns=stamp+round(m.valid_for_s*1e9)
+        return True
+
+    def intent(self,m):
+        if not self._accept_intent(m):return
+        self._dispatch(m)
+
+    def _dispatch(self,m):
         key=m.route_key if m.navigation_requested else None
         if m.task=='PURSUE' and m.navigation_requested:
             self._handle_pursue_intent(m);return
@@ -89,13 +129,13 @@ class TacticalNavigation(Patrol):
             self.stop();self.task=key;self.error=None
             self.events.append(dict(task=m.task,route=key,at=time.monotonic()))
             if key in self.routes:
-                self.points=self.routes[key];self.control(Bool(data=True))
+                self.points=self.routes[key];self._start_route()
             elif key is not None:
                 self.error=f"unknown_route: {key}"
                 self.get_logger().error(self.error)
     def watch(self):
-        if self.received and time.monotonic()-self.received>self.validity:
-            self.stop();self.task=None
+        if self._expired():
+            self._invalidate('intent expired')
         self.status_pub.publish(String(data=json.dumps(dict(error=self.error,route=self.task,index=self.index,active=self.active,pending=self.pending))))
 
 def main():

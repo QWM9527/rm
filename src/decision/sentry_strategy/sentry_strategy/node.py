@@ -489,7 +489,7 @@ class StrategyAdapter(Node):
         )
         out = StrategyState()
         out.header.stamp = self.get_clock().now().to_msg()
-        out.header.frame_id = "map"
+        out.header.frame_id = self._map_frame
         out.source_version = 1
         out.valid = decision.valid
         out.phase = decision.phase

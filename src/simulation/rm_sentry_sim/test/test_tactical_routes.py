@@ -49,6 +49,7 @@ def test_pursue_requires_arena_and_tracks_target():
     try:
         m=TacticalIntent();m.source_version=1;m.sequence=1;m.valid_for_s=.3
         m.task='PURSUE';m.route_key='PURSUE';m.navigation_requested=True
+        m.header.frame_id=n.frame
         m.target_id=7;m.target_x_m=1.;m.target_y_m=2.
         m.header.stamp=n.get_clock().now().to_msg()
         n.intent(m)
@@ -65,3 +66,77 @@ def test_pursue_requires_arena_and_tracks_target():
         assert n.active and n.error is None and n.points==[2.,2.,0.]
     finally:
         n.destroy_node();rclpy.try_shutdown()
+
+
+import pytest
+from rclpy.duration import Duration
+from unified_tunnel_navigation import UnifiedTunnelNavigation
+
+
+@pytest.fixture(params=[TacticalNavigation, UnifiedTunnelNavigation])
+def executor(request):
+    rclpy.init()
+    node=request.param()
+    node.routes={'PATROL':[0.,0.,0.], 'DEFEND':[1.,1.,0.]}
+    try:
+        yield node
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+def send_route(node,seq,key,age=0.,frame=''):
+    msg=TacticalIntent(sequence=seq,source_version=1,task=key,route_key=key,
+                       valid_for_s=.5,navigation_requested=True)
+    msg.header.stamp=(node.get_clock().now()-Duration(seconds=age)).to_msg()
+    msg.header.frame_id=frame
+    node.intent(msg)
+
+
+def test_remaining_lifetime_and_recovery(executor,monkeypatch):
+    n=executor
+    import tactical_navigation
+    from types import SimpleNamespace
+    clock=[100.]
+    monkeypatch.setattr(tactical_navigation,'time',SimpleNamespace(monotonic=lambda:clock[0]))
+    send_route(n,1,'PATROL',.35)
+    assert n.active
+    clock[0]+=.2
+    n.watch()
+    assert not n.active and n.task is None and n.error=='intent expired'
+    send_route(n,2,'PATROL')
+    assert n.active
+    send_route(n,3,'PATROL',1.)
+    assert not n.active
+    send_route(n,4,'PATROL')
+    assert n.active and n.error is None
+
+
+def test_pending_preemption_and_stop(executor):
+    n=executor
+    send_route(n,1,'PATROL')
+    n.pending=True
+    old=n.epoch
+    send_route(n,2,'DEFEND')
+    assert not n.active
+    from types import SimpleNamespace
+    n.accept(SimpleNamespace(result=lambda:SimpleNamespace(accepted=False)),old)
+    n._rearm_tick()
+    assert n.active and n.points==n.routes['DEFEND']
+    n.pending=True
+    send_route(n,3,'PATROL')
+    n.stop()
+    n.pending=False
+    n._rearm_tick()
+    assert not n.active
+
+
+def test_route_errors_and_frame_guard(executor):
+    n=executor
+    send_route(n,1,'MISSING')
+    assert n.error=='unknown_route: MISSING' and not n.active
+    n.pursue_arena=[(-2.,-2.),(2.,-2.),(2.,2.),(-2.,2.)]
+    send_route(n,2,'PURSUE',frame='map')
+    assert n.error=='target_frame_mismatch' and not n.active
+    send_route(n,3,'PATROL')
+    assert n.active and n.error is None
