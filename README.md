@@ -7,6 +7,8 @@ Ubuntu 24.04 的 Jazzy / Gazebo Harmonic 基础仿真入口见 [仿真说明](sr
 
 仿真专用的实验性 Point-LIO / GICP / 三维地形 / Smac / MPPI 短程导航入口与限制见 [仿真导航](docs/仿真导航.md)。它依赖 Gazebo 真值做交叉检查，并非实车导航验收。
 
+仿真与实车的验证边界、可复现对比结果和整机联调前置条件见 [仿真与实车边界](docs/仿真与实车边界.md)。
+
 方案：MID-360 → Point-LIO → small_gicp 重定位 → 三维地形分析 → Nav2（Smac 2D + MPPI Omni）→ 独立安全节点与速度门控 → 底盘接口。基于现有 Ubuntu 22.04 / ROS 2 Humble。Gazebo Fortress 为已有参考环境；不在此轮强制迁移 Jazzy/Harmonic。此仓库不包含 STM32 固件和自瞄。
 
 自有 ROS 包 rm_sentry_control 包含速度限制、超时停止、急停/使能、串口编解码、运动学 mock、Nav2 航点任务（取消/超时/有界重试）及实车导航装配入口。上游导航算法通过锁定提交的 dependencies.repos 获取，未重新实现 LIO。串口协议、雷达安装参数和地图需要实车对接。
