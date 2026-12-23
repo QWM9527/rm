@@ -3,7 +3,8 @@
 import json,sys,time
 from pathlib import Path
 import rclpy
-from rclpy.executors import SingleThreadedExecutor
+from rclpy.executors import SingleThreadedExecutor, ExternalShutdownException
+from rclpy._rclpy_pybind11 import RCLError
 from rclpy.qos import qos_profile_sensor_data
 from nav_msgs.msg import Odometry
 from std_msgs.msg import Bool
@@ -23,5 +24,13 @@ try:
             completed.append(dict(index=n.index,truth=positions[-1]));last_index=n.index
     report=dict(waypoint_endpoints=completed,path_length_m=sum(__import__('math').dist(a,b) for a,b in zip(positions,positions[1:])),status='passed' if n.index==3 and not n.active else 'failed',completed_waypoints=n.index,total_waypoints=3,start=positions[0],end=positions[-1],scope='Repository patrol plus Nav2 replan/follow tree, simplified Gazebo, no tunnel or tactical tree')
     path=Path('sim_maps')/f'repository_patrol_{time.time_ns()}.json';path.write_text(json.dumps(report,indent=2));print(json.dumps(report));print(path)
+    if report['status']!='passed':
+        raise SystemExit(1)
+except (KeyboardInterrupt, ExternalShutdownException, RCLError):
+    if rclpy.ok():
+        raise
+    sys.exit('Patrol interrupted by ROS shutdown')
 finally:
-    n.stop();ex.shutdown();n.destroy_node();probe.destroy_node();rclpy.try_shutdown()
+    if rclpy.ok():
+        n.stop()
+    ex.shutdown();n.destroy_node();probe.destroy_node();rclpy.try_shutdown()

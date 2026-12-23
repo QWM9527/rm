@@ -3,6 +3,7 @@
 import time
 import rclpy
 from rclpy.node import Node
+from rclpy._rclpy_pybind11 import RCLError
 from rclpy.time import Time
 from tf2_ros import Buffer,TransformListener,TransformException
 from nav2_msgs.srv import ManageLifecycleNodes
@@ -13,7 +14,7 @@ class Starter(Node):
         self.declare_parameter('manager_service','/lifecycle_manager_sim_planner/manage_nodes')
         self.manager_service=self.get_parameter('manager_service').value
         self.client=self.create_client(ManageLifecycleNodes,self.manager_service)
-        self.first=None;self.sent=False;self.create_timer(1.0,self.tick)
+        self.finished=False;self.first=None;self.sent=False;self.create_timer(1.0,self.tick)
     def tick(self):
         if self.sent:return
         try:self.tf.lookup_transform('sim_lio_map','sim_lio_imu',Time())
@@ -27,10 +28,16 @@ class Starter(Node):
             if future.result().success:self.get_logger().info(f'Simulation lifecycle startup for {self.manager_service} completed after localization TF became available')
             else:self.get_logger().error(f'Simulation lifecycle startup for {self.manager_service} failed; inspect lifecycle logs')
         except Exception as exc:self.get_logger().error(f'Lifecycle startup service {self.manager_service} failed: {exc}')
+        finally:self.finished=True
 
 def main():
     rclpy.init();n=Starter()
-    try:rclpy.spin(n)
-    except KeyboardInterrupt:pass
+    try:
+        while rclpy.ok() and not n.finished:
+            rclpy.spin_once(n)
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):pass
+    except RCLError:
+        if rclpy.ok():
+            raise
     finally:n.destroy_node();rclpy.try_shutdown()
 if __name__=='__main__':main()

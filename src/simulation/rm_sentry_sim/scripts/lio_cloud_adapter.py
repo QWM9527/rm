@@ -8,6 +8,7 @@ It is not a sensor firing time and must never be used with real lidar data.
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy._rclpy_pybind11 import RCLError
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import PointCloud2, PointField
 from sensor_msgs_py import point_cloud2
@@ -54,8 +55,11 @@ def main():
     node = LioCloudAdapter()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
         pass
+    except RCLError:
+        if rclpy.ok():
+            raise
     finally:
         node.destroy_node()
         if rclpy.ok():

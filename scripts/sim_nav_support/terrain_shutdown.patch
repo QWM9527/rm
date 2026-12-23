@@ -1,0 +1,51 @@
+diff --git a/terrain_analysis/src/terrainAnalysis.cpp b/terrain_analysis/src/terrainAnalysis.cpp
+index 2a537f0..80118c6 100644
+--- a/terrain_analysis/src/terrainAnalysis.cpp
++++ b/terrain_analysis/src/terrainAnalysis.cpp
+@@ -273,5 +273,6 @@ int main(int argc, char ** argv)
+   rclcpp::Rate rate(100);
+-  bool status = rclcpp::ok();
+-  while (status) {
+-    rclcpp::spin_some(nh);
++  rclcpp::executors::SingleThreadedExecutor executor;
++  executor.add_node(nh);
++  while (rclcpp::ok()) {
++    executor.spin_some();
+     if (newlaserCloud) {
+@@ -645,5 +646,8 @@ int main(int argc, char ** argv)
+
+-    // status = ros::ok();
+-    status = rclcpp::ok();
+-    rate.sleep();
++    try {
++      rate.sleep();
++    } catch (const std::runtime_error &) {
++      if (rclcpp::ok()) throw;
++      break;
++    }
+   }
+diff --git a/terrain_analysis_ext/src/terrainAnalysisExt.cpp b/terrain_analysis_ext/src/terrainAnalysisExt.cpp
+index 16dbeb4..f62e93e 100644
+--- a/terrain_analysis_ext/src/terrainAnalysisExt.cpp
++++ b/terrain_analysis_ext/src/terrainAnalysisExt.cpp
+@@ -241,5 +241,6 @@ int main(int argc, char **argv) {
+   rclcpp::Rate rate(100);
+-  bool status = rclcpp::ok();
+-  while (status) {
+-    rclcpp::spin_some(nh);
++  rclcpp::executors::SingleThreadedExecutor executor;
++  executor.add_node(nh);
++  while (rclcpp::ok()) {
++    executor.spin_some();
+
+@@ -565,4 +566,8 @@ int main(int argc, char **argv) {
+
+-    status = rclcpp::ok();
+-    rate.sleep();
++    try {
++      rate.sleep();
++    } catch (const std::runtime_error &) {
++      if (rclcpp::ok()) throw;
++      break;
++    }
+   }

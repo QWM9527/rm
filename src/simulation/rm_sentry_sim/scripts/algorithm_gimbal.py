@@ -3,6 +3,7 @@
 import math
 import rclpy
 from rclpy.node import Node
+from rclpy._rclpy_pybind11 import RCLError
 from geometry_msgs.msg import Vector3
 
 class Gimbal(Node):
@@ -18,6 +19,9 @@ class Gimbal(Node):
 def main():
     rclpy.init();n=Gimbal()
     try:rclpy.spin(n)
-    except KeyboardInterrupt:pass
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):pass
+    except RCLError:
+        if rclpy.ok():
+            raise
     finally:n.destroy_node();rclpy.try_shutdown()
 if __name__=='__main__':main()

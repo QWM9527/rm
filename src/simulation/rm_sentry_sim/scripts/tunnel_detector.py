@@ -4,6 +4,7 @@ import json
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy._rclpy_pybind11 import RCLError
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2
@@ -79,5 +80,9 @@ class Detector(Node):
 def main():
     rclpy.init();node=Detector()
     try:rclpy.spin(node)
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):pass
+    except RCLError:
+        if rclpy.ok():
+            raise
     finally:node.destroy_node();rclpy.try_shutdown()
 if __name__=='__main__':main()

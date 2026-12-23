@@ -3,6 +3,7 @@
 import math
 import rclpy
 from rclpy.node import Node
+from rclpy._rclpy_pybind11 import RCLError
 from rclpy.qos import qos_profile_sensor_data
 from nav_msgs.msg import Odometry
 
@@ -36,6 +37,9 @@ class VelocityOdom(Node):
 def main():
     rclpy.init();n=VelocityOdom()
     try:rclpy.spin(n)
-    except KeyboardInterrupt:pass
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):pass
+    except RCLError:
+        if rclpy.ok():
+            raise
     finally:n.destroy_node();rclpy.try_shutdown()
 if __name__=='__main__':main()

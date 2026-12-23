@@ -70,7 +70,12 @@ def stop_group(process):
     pgid = process.pid
     for sig, wait_seconds in ((signal.SIGINT, 10), (signal.SIGTERM, 5), (signal.SIGKILL, 5)):
         try:
-            os.killpg(pgid, sig)
+            # ros2 launch forwards SIGINT to children. Signalling the whole
+            # group here would interrupt their shutdown handlers a second time.
+            if sig == signal.SIGINT and process.poll() is None:
+                process.send_signal(sig)
+            else:
+                os.killpg(pgid, sig)
         except ProcessLookupError:
             pass
         end = time.monotonic() + wait_seconds
@@ -160,6 +165,18 @@ def run_one(index, total, base_domain, run_id):
         result['reason'] = f'{type(exc).__name__}: {exc}'
     finally:
         stop_group(nav)
+        if scene is not None and scene.poll() is None:
+            # Ask only this run's isolated Gazebo server to stop before
+            # falling back to signals for the launch process and bridges.
+            try:
+                subprocess.run(
+                    ['bash', '-c', 'source scripts/use_sim_nav.sh && '
+                     'gz service -s /server_control --reqtype gz.msgs.ServerControl '
+                     '--reptype gz.msgs.Boolean --timeout 1500 --req "stop: true"'],
+                    cwd=REPO, env=env, timeout=5, capture_output=True)
+                scene.wait(timeout=3)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
         stop_group(scene)
         time.sleep(1.0)
         leftovers = find_existing()

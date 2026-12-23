@@ -1,0 +1,190 @@
+{
+  "scenario": "Gazebo headless, truth localization, Nav2, five patrols in one scene; no LIO/GICP. Resource sample excludes patrol clients and samplers. 100% CPU = one logical core. Summed RSS includes shared pages.",
+  "nav": {
+    "pids": 18,
+    "elapsed_s": 90.003,
+    "cpu_percent": {
+      "mean": 162.58,
+      "max": 270.6,
+      "means_per_30_samples_at_2Hz": [
+        180.32,
+        153.64,
+        160.7,
+        164.05,
+        160.72,
+        155.83
+      ]
+    },
+    "rss_mib": {
+      "mean": 1147.52,
+      "max": 1155.51,
+      "means_per_30_samples_at_2Hz": [
+        1140.86,
+        1146.43,
+        1146.6,
+        1150.5,
+        1150.04,
+        1150.82
+      ]
+    }
+  },
+  "sim": {
+    "pids": 10,
+    "elapsed_s": 90.002,
+    "cpu_percent": {
+      "mean": 84.55,
+      "max": 125.5,
+      "means_per_30_samples_at_2Hz": [
+        89.1,
+        81.05,
+        84.23,
+        87.3,
+        83.88,
+        81.76
+      ]
+    },
+    "rss_mib": {
+      "mean": 710.58,
+      "max": 712.44,
+      "means_per_30_samples_at_2Hz": [
+        709.77,
+        710.42,
+        710.16,
+        711.49,
+        710.75,
+        710.86
+      ]
+    }
+  },
+  "gz_log": {
+    "clean_exit_lines": 8,
+    "process_deaths": 0,
+    "tracebacks": 0,
+    "uncaught_cpp": 0
+  },
+  "nav_log": {
+    "clean_exit_lines": 15,
+    "process_deaths": 1,
+    "tracebacks": 1,
+    "uncaught_cpp": 0
+  },
+  "gate_log": {
+    "clean_exit_lines": 0,
+    "process_deaths": 0,
+    "tracebacks": 0,
+    "uncaught_cpp": 0
+  },
+  "completed_reports": [
+    "sim_maps/repository_patrol_1798017707884765150.json",
+    "sim_maps/repository_patrol_1798017727963820167.json",
+    "sim_maps/repository_patrol_1798017747088685686.json",
+    "sim_maps/repository_patrol_1798017762099647832.json"
+  ],
+  "result": "partial",
+  "waypoints_completed": 13,
+  "waypoints_requested": 15,
+  "round_5": "First waypoint succeeded. 100 s speed gate limit reached on second waypoint, then 45 s client timeout. No final report for this round.",
+  "gate_stale_timestamp_transitions": 25,
+  "shutdown_note": "Initial long test: detector failed on invalid ROS wait set during shutdown. Added handling for invalidated ROS context and reran a short patrol separately.",
+  "short_retest": {
+    "gz": {
+      "clean_exit_lines": 7,
+      "process_deaths": 1,
+      "tracebacks": 0,
+      "uncaught_cpp": 0
+    },
+    "nav": {
+      "clean_exit_lines": 14,
+      "process_deaths": 1,
+      "tracebacks": 0,
+      "uncaught_cpp": 1
+    },
+    "gate": {
+      "clean_exit_lines": 0,
+      "process_deaths": 0,
+      "tracebacks": 0,
+      "uncaught_cpp": 0
+    },
+    "report": "sim_maps/repository_patrol_1798017901965827316.json",
+    "note": "Group SIGINT. Terrain ext failed during rate sleep. Gimbal process exited -11. Changed shutdown sequence and handled interrupted rate sleep."
+  },
+  "further_retests": [
+    {
+      "report": "sim_maps/repository_patrol_1798018009166880929.json",
+      "shutdown": "Launch parent SIGINT only, group TERM fallback. Launch exit logs missing, inconclusive.",
+      "nav": {
+        "finished cleanly": 0,
+        "process has died": 0,
+        "Traceback": 0,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      },
+      "gz": {
+        "finished cleanly": 0,
+        "process has died": 0,
+        "Traceback": 0,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      },
+      "gate": {
+        "finished cleanly": 0,
+        "process has died": 0,
+        "Traceback": 0,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      }
+    },
+    {
+      "report": "sim_maps/repository_patrol_1798018087212029745.json",
+      "shutdown": "Launch parent SIGINT only, group TERM fallback. Restored default SIGINT before launching from background shell.",
+      "nav": {
+        "finished cleanly": 15,
+        "process has died": 1,
+        "Traceback": 1,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      },
+      "gz": {
+        "finished cleanly": 7,
+        "process has died": 1,
+        "Traceback": 0,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      },
+      "gate": {
+        "finished cleanly": 0,
+        "process has died": 0,
+        "Traceback": 0,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      }
+    },
+    {
+      "report": "sim_maps/repository_patrol_1798018172929029172.json",
+      "shutdown": "Gazebo server_control stop followed by launcher SIGINT. Startup helpers exit after service response.",
+      "nav": {
+        "finished cleanly": 16,
+        "process has died": 0,
+        "Traceback": 0,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      },
+      "gz": {
+        "finished cleanly": 7,
+        "process has died": 1,
+        "Traceback": 0,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      },
+      "gate": {
+        "finished cleanly": 0,
+        "process has died": 0,
+        "Traceback": 0,
+        "terminate called": 0,
+        "stale simulation timestamp": 0
+      },
+      "note": "Harness sent SIGINT 1 s after stop request; Gazebo exited -2. All 16 navigation and 7 bridge/support processes exited cleanly."
+    }
+  ],
+  "isolated_scene_stop": "Waited for launch termination after server_control stop. All 8 processes exited cleanly. Repeat script waits up to 3 seconds before signal fallback."
+}
