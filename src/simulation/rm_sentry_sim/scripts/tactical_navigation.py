@@ -23,20 +23,22 @@ def _parse_arena(raw):
 class TacticalNavigation(Patrol):
     def __init__(self):
         super().__init__()
+        self._estopped=False
+        self._await_safety=False
         self.frame='sim_lio_map'
         self.routes=json.loads(self.declare_parameter('routes_json','{}').value)
         for route in self.routes.values():
             if not route or len(route)%3 or not all(math.isfinite(x) for x in route):raise ValueError('Invalid route')
         self.pursue_arena=_parse_arena(self.declare_parameter('pursue_arena_json','[]').value)
         self.pursue_goal_update_m=float(self.declare_parameter('pursue_goal_update_m',.5).value)
-        if self.pursue_goal_update_m<=0:raise ValueError('pursue_goal_update_m must be positive')
+        if not math.isfinite(self.pursue_goal_update_m) or self.pursue_goal_update_m<=0:raise ValueError('pursue_goal_update_m must be positive')
         self.pursue_costmap_required=bool(self.declare_parameter('pursue_costmap_required',True).value)
         self.pursue_costmap_timeout_s=float(self.declare_parameter('pursue_costmap_timeout_s',1.0).value)
-        if self.pursue_costmap_timeout_s<=0:raise ValueError('pursue_costmap_timeout_s must be positive')
+        if not math.isfinite(self.pursue_costmap_timeout_s) or self.pursue_costmap_timeout_s<=0:raise ValueError('pursue_costmap_timeout_s must be positive')
         self.pursue_robot_frame=str(self.declare_parameter('pursue_robot_frame','sim_lio_imu').value)
         self.pursue_stop_distance_m=float(self.declare_parameter('pursue_stop_distance_m',1.0).value)
         if not self.pursue_robot_frame:raise ValueError('pursue_robot_frame must be non-empty')
-        if self.pursue_stop_distance_m<0:raise ValueError('pursue_stop_distance_m must be non-negative')
+        if not math.isfinite(self.pursue_stop_distance_m) or self.pursue_stop_distance_m<0:raise ValueError('pursue_stop_distance_m must be non-negative')
         self._costmap=None
         self.create_subscription(OccupancyGrid,self.declare_parameter('pursue_costmap_topic','global_costmap/costmap').value,self._on_costmap,10)
         self._route_loop=self.loop
@@ -57,9 +59,18 @@ class TacticalNavigation(Patrol):
         if not 0.<=age<=self.pursue_costmap_timeout_s:return False,'pursue_costmap_stale'
         if msg.header.frame_id!=self.frame:return False,'costmap_frame_mismatch'
         info=msg.info
-        if info.resolution<=0 or info.width<=0 or info.height<=0:return False,'pursue_costmap_invalid'
-        mx=math.floor((x-info.origin.position.x)/info.resolution)
-        my=math.floor((y-info.origin.position.y)/info.resolution)
+        origin=info.origin.position
+        q=info.origin.orientation
+        if (not all(map(math.isfinite,(x,y,origin.x,origin.y,info.resolution,q.w)))
+                or info.resolution<=0 or not info.width or not info.height
+                or len(msg.data)!=info.width*info.height
+                or (q.x,q.y,q.z)!=(0.,0.,0.) or abs(abs(q.w)-1.)>1e-6):
+            return False,'pursue_costmap_invalid'
+        u=(x-origin.x)/info.resolution
+        v=(y-origin.y)/info.resolution
+        if not math.isfinite(u) or not math.isfinite(v):
+            return False,'pursue_costmap_invalid'
+        mx,my=math.floor(u),math.floor(v)
         if not (0<=mx<info.width and 0<=my<info.height):return False,'pursue_target_outside_costmap'
         value=int(msg.data[my*info.width+mx])
         if value<0:return False,'pursue_target_unknown'
@@ -79,7 +90,7 @@ class TacticalNavigation(Patrol):
         except TransformException:
             return None
     def _pursue_goal(self,x,y):
-        if self.pursue_stop_distance_m<=0:return (x,y),None
+        if not math.isfinite(self.pursue_stop_distance_m) or self.pursue_stop_distance_m<=0:return (x,y),None
         pose=self._pursue_robot_pose()
         if pose is None:return None,'pursue_pose_unavailable'
         dx=x-pose[0];dy=y-pose[1];dist=math.hypot(dx,dy)
@@ -146,7 +157,7 @@ class TacticalNavigation(Patrol):
         changed=(self.pursue_goal_xy is None or self.pursue_target_id!=target_id
                  or math.hypot(target[0]-self.pursue_goal_xy[0],target[1]-self.pursue_goal_xy[1])>self.pursue_goal_update_m)
         if changed:
-            self.stop();self._start_pursue_goal(m,target,goal)
+            self.stop();self.error=None;self._start_pursue_goal(m,target,goal)
         self.error=None
     def stop(self):
         self.pursue_goal_xy=None;self.pursue_target_id=None;self._rearm=False
@@ -177,7 +188,29 @@ class TacticalNavigation(Patrol):
         self.ros_deadline_ns=stamp+round(m.valid_for_s*1e9)
         return True
 
+    def estop(self,msg):
+        self._estopped=msg.data
+        if msg.data:
+            self._await_safety=True
+            self._invalidate('emergency stop')
+
+    def _safety_interlock(self,msg):
+        if self._await_safety and not self._estopped and msg.source_version==1 and (
+                msg.state=='NORMAL' and msg.motion_permitted):
+            self._await_safety=False
+            self.error=None
+        return self._await_safety
+
+    def safety(self,msg):
+        if not self._safety_interlock(msg):
+            super().safety(msg)
+
+    def control(self,msg):
+        if msg.data and (self._await_safety or self.task is None or self.error or self.deadline is None or self._expired()):return
+        super().control(msg)
+
     def intent(self,m):
+        if self._await_safety:return
         if not self._accept_intent(m):return
         self._dispatch(m)
 

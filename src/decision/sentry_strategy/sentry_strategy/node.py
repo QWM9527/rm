@@ -133,7 +133,13 @@ class StrategyAdapter(Node):
             self.declare_parameter("pursue_stop_distance_m", 1.0).value
         )
         if (
-            self._timeout_s <= 0
+            not all(map(math.isfinite, (
+                self._timeout_s, age_max, margin, lead_threshold, threat_radius,
+                self._chase_leash_m, self._chase_max_target_range_m,
+                self._chase_max_duration_s, self._target_lost_timeout_s,
+                self._pursue_stop_distance_m,
+            )))
+            or self._timeout_s <= 0
             or age_max <= 0
             or margin < 0
             or lead_threshold < 0

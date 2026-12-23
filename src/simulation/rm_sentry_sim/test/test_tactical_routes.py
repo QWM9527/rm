@@ -212,3 +212,47 @@ def test_route_errors_and_frame_guard(executor):
     assert n.error=='target_frame_mismatch' and not n.active
     send_route(n,3,'PATROL')
     assert n.active and n.error is None
+
+
+def test_estop_blocks_motion_until_release_and_normal(executor,monkeypatch):
+    from std_msgs.msg import Bool
+    from sentry_interfaces.msg import SafetyStatus
+    n=executor
+    commands=[]
+    if isinstance(n,UnifiedTunnelNavigation):
+        n.tunnel_active=True
+        n.tunnel_phase='PASSAGE'
+        n.tunnel_request_latched=True
+        monkeypatch.setattr(n.cmd_pub,'publish',commands.append)
+    n.estop(Bool(data=True))
+    if isinstance(n,UnifiedTunnelNavigation):
+        assert not n.tunnel_active and n.tunnel_blocked and not n.tunnel_request_latched
+        assert commands and commands[-1]==type(commands[-1])()
+    normal=SafetyStatus(source_version=1,state='NORMAL',motion_permitted=True)
+    n.safety(normal)
+    send_route(n,1,'PATROL')
+    n.control(Bool(data=True))
+    assert not n.active
+    n.estop(Bool(data=False))
+    send_route(n,2,'PATROL')
+    assert not n.active
+    n.safety(normal)
+    assert not n.active
+    n.control(Bool(data=True))
+    assert not n.active
+    send_route(n,3,'PATROL')
+    assert n.active
+
+
+def test_malformed_map_fails_closed(executor):
+    n=executor
+    for length in (0,99,101):
+        set_costmap(n,[0]*length)
+        assert n._costmap_ok(0.,0.)==(False,'pursue_costmap_invalid')
+    for value in (float('nan'),float('inf'),0.,-1.):
+        set_costmap(n)
+        n._costmap.info.resolution=value
+        assert n._costmap_ok(0.,0.)==(False,'pursue_costmap_invalid')
+    set_costmap(n)
+    n._costmap.info.origin.position.x=float('nan')
+    assert n._costmap_ok(0.,0.)==(False,'pursue_costmap_invalid')

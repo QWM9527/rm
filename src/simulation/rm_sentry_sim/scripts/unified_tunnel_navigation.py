@@ -54,7 +54,9 @@ class UnifiedTunnelNavigation(TacticalNavigation):
             cmd_topic='/sim/nav_cmd_vel_test',
         )
         for key,value in defaults.items():
-            self.declare_parameter(key,value)
+            param=self.declare_parameter(key,value)
+            if isinstance(value,float) and not math.isfinite(param.value):
+                raise ValueError(f'{key} must be finite')
         p=lambda k:self.get_parameter(k).value
         self.base_frame=str(p('base_frame'))
         self.assume_passable=bool(p('assume_passable_at_80'))
@@ -213,6 +215,7 @@ class UnifiedTunnelNavigation(TacticalNavigation):
 
     # ---------- safety callback (overrides Patrol) ----------
     def safety(self,msg):
+        if self._safety_interlock(msg):return
         self.safety_latest=(time.monotonic(),msg)
         if msg.source_version!=1:
             if self.tunnel_active:self._fail_tunnel('invalid safety status version')

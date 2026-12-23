@@ -19,7 +19,9 @@ class Patrol(Node):
         self.max_retries=self.declare_parameter('max_retries',2).value
         self.loop=bool(self.declare_parameter('loop',False).value)
         self.patrol_restart_delay_s=float(self.declare_parameter('patrol_restart_delay_s',.5).value)
-        if self.patrol_restart_delay_s<0: raise ValueError('patrol_restart_delay_s must be non-negative')
+        if not math.isfinite(self.timeout) or self.timeout<=0:
+            raise ValueError('goal_timeout must be finite and positive')
+        if not math.isfinite(self.patrol_restart_delay_s) or self.patrol_restart_delay_s<0: raise ValueError('patrol_restart_delay_s must be non-negative')
         self.restart_at=None
         self.client=ActionClient(self,NavigateToPose,'navigate_to_pose')
         self.cancel_future=None;self.active=False;self.goal_handle=None;self.pending=False;self.index=0;self.retries=0;self.epoch=0

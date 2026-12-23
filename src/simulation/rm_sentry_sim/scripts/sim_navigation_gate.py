@@ -52,7 +52,9 @@ class Gate(Node):
                 else:
                     try:
                         t=self.buffer.lookup_transform('sim_lio_map','sim_lio_imu',Time())
-                        if abs(sim-stamp(t.header.stamp))>1.0:why='stale localization transform'
+                        pos=t.transform.translation;rot=t.transform.rotation
+                        if not all(math.isfinite(v) for v in (pos.x,pos.y,pos.z,rot.x,rot.y,rot.z,rot.w)):why='invalid localization pose'
+                        elif abs(sim-stamp(t.header.stamp))>1.0:why='stale localization transform'
                         elif math.hypot(t.transform.translation.x-p.x,t.transform.translation.y-p.y)>.25:why='localization differs from simulation truth'
                         elif abs(math.atan2(math.sin(yaw(t.transform.rotation)-yaw(q)),math.cos(yaw(t.transform.rotation)-yaw(q))))>.35:why='heading differs from simulation truth'
                         else:
