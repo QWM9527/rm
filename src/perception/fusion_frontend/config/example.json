@@ -1,0 +1,13 @@
+{
+  "demo": true, "base": "base_link", "slop_ms": 15, "min_m": 0.2, "max_m": 30,
+  "topics": ["/lidar0/points", "/lidar1/points", "/cam0/image_rect", "/cam1/image_rect"],
+  "frames": ["lidar0", "lidar1", "cam0_optical", "cam1_optical"],
+  "lidars": [
+    [[1,0,0,0],[0,1,0,0.1],[0,0,1,0],[0,0,0,1]],
+    [[1,0,0,0],[0,1,0,-0.1],[0,0,1,0],[0,0,0,1]]
+  ],
+  "cameras": [
+    {"size":[640,480],"intrinsics":[400,400,320,240],"to_base":[[0,0,1,0],[-1,0,0,0],[0,-1,0,0],[0,0,0,1]]},
+    {"size":[640,480],"intrinsics":[400,400,320,240],"to_base":[[0,0,-1,0],[1,0,0,0],[0,-1,0,0],[0,0,0,1]]}
+  ]
+}
