@@ -1,0 +1,22 @@
+<package format="3">
+  <name>rm_fr_relocalization</name>
+  <version>0.1.0</version>
+  <description>FR-SLAM relocalization for the sentry</description>
+  <maintainer email="qwm9527@users.noreply.github.com">QWM9527</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>builtin_interfaces</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>libpcl-all-dev</depend>
+  <depend>eigen</depend>
+  <depend>liblz4-dev</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

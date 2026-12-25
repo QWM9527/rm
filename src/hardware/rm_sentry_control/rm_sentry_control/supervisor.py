@@ -4,7 +4,8 @@ import rclpy
 from rclpy.node import Node
 from rclpy.time import Time
 from tf2_ros import Buffer,TransformListener,TransformException
-from std_msgs.msg import Bool
+from std_msgs.msg import Bool, String
+from .fr_status import fr_ready
 from std_srvs.srv import Trigger
 from nav_msgs.msg import Odometry
 from sentry_interfaces.msg import LocalizationStatus,TunnelState,SafetyStatus,ChassisHealth
@@ -16,17 +17,29 @@ class LocalizationMonitor(Node):
         super().__init__('localization_monitor')
         self.buffer=Buffer();self.listener=TransformListener(self.buffer,self)
         self.pub=self.create_publisher(LocalizationStatus,'localization/status',10)
+        self.fr_status = ''
+        self.fr_at = -math.inf
+        self.create_subscription(String, '/fr_slam/relocalization/status', self.observe_fr, 1)
         self.create_timer(.1,self.tick)
+
+    def observe_fr(self, msg):
+        self.fr_status = msg.data
+        self.fr_at = time.monotonic()
+
     def tick(self):
         m=LocalizationStatus();m.header.stamp=self.get_clock().now().to_msg();m.header.frame_id='map';m.source_version=1;m.quality=-1.
         try:
             t=self.buffer.lookup_transform('map','base_link',Time())
             age=(self.get_clock().now()-Time.from_msg(t.header.stamp)).nanoseconds/1e9
-            m.tracking_ok=0<=age<.5;m.reason='TF freshness only; registration quality unknown'
+            m.tracking_ok=0<=age<.5;m.reason='TF current' if m.tracking_ok else 'stale TF'
         except TransformException:
             m.tracking_ok=False;m.reason='missing map-to-base_link TF'
-        # This adapter cannot infer algorithm confidence or active relocalization from TF.
-        m.relocalizing=False;self.pub.publish(m)
+        ready = fr_ready(self.fr_status, time.monotonic() - self.fr_at)
+        m.relocalizing = not ready
+        m.tracking_ok = m.tracking_ok and ready
+        if not ready:
+            m.reason = 'FR status stale or not ready: ' + self.fr_status[:180]
+        self.pub.publish(m)
 
 class SafetySupervisor(Node):
     def __init__(self):

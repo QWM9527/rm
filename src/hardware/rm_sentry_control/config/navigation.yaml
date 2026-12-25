@@ -154,26 +154,6 @@ terrain_analysis_ext:
     terrainConnThre: 0.5
     ceilingFilteringThre: 2.0
     localTerrainMapRadius: 4.0
-small_gicp_relocalization:
-  ros__parameters:
-    use_sim_time: false
-    num_threads: 4
-    num_neighbors: 20
-    global_leaf_size: 0.1
-    registered_leaf_size: 0.05
-    max_dist_sq: 3.0
-    map_frame: map
-    odom_frame: odom
-    base_frame: base_link
-    robot_base_frame: base_link
-    lidar_frame: front_mid360
-    init_pose:
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
 pointcloud_to_laserscan:
   ros__parameters:
     use_sim_time: false

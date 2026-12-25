@@ -9,7 +9,7 @@ Ubuntu 24.04 的 Jazzy / Gazebo Harmonic 基础仿真入口见 [仿真说明](sr
 
 仿真与实车的验证边界、可复现对比结果和整机联调前置条件见 [仿真与实车边界](docs/仿真与实车边界.md)。
 
-方案：MID-360 → Point-LIO → small_gicp 重定位 → 三维地形分析 → Nav2（Smac 2D + MPPI Omni）→ 独立安全节点与速度门控 → 底盘接口。基于现有 Ubuntu 22.04 / ROS 2 Humble。Gazebo Fortress 为已有参考环境；不在此轮强制迁移 Jazzy/Harmonic。此仓库不包含 STM32 固件和自瞄。
+方案：MID-360 → Point-LIO → FR-SLAM 重定位 → 三维地形分析 → Nav2（Smac 2D + MPPI Omni）→ 独立安全节点与速度门控 → 底盘接口。基于现有 Ubuntu 22.04 / ROS 2 Humble。Gazebo Fortress 为已有参考环境；不在此轮强制迁移 Jazzy/Harmonic。此仓库不包含 STM32 固件和自瞄。
 
 自有 ROS 包 rm_sentry_control 包含速度限制、超时停止、急停/使能、串口编解码、运动学 mock、Nav2 航点任务（取消/超时/有界重试）及实车导航装配入口。上游导航算法通过锁定提交的 dependencies.repos 获取，未重新实现 LIO。串口协议、雷达安装参数和地图需要实车对接。
 
@@ -48,9 +48,9 @@ bootstrap 会递归获取上游子模块，用 rosdep 安装依赖再构建。sm
 
 ## 实车定位导航
 
-先准备自己的地图 YAML、先验 PCD，复制 config/chassis.example.yaml 并填入四轮测量参数，geometry_confirmed 设为 true；再复制 config/navigation.yaml 到独立部署目录，填写 MID360 网络 JSON 路径，校准重力、LIO 外参、雷达到车体 TF、底盘轮廓、初始位姿。上游默认参数来自参考车，不能直接驱动车辆。由单独机器人描述节点发布静态/关节 TF。
+先按 [FR 重定位说明](src/navigation/README.md) 准备同坐标系的地图 YAML、先验 PCD 和关键帧数据库，复制 config/chassis.example.yaml 并填入四轮测量参数，geometry_confirmed 设为 true；再复制 config/navigation.yaml 到独立部署目录，填写 MID360 网络 JSON 路径，校准重力、LIO 外参、雷达到车体 TF、底盘轮廓、初始位姿。上游默认参数来自参考车，不能直接驱动车辆。由单独机器人描述节点发布静态/关节 TF。
 ```bash
-ros2 launch rm_sentry_control navigation.launch.py map:=/absolute/arena.yaml prior_pcd_file:=/absolute/arena.pcd params_file:=/absolute/calibrated.yaml chassis_params_file:=/absolute/chassis.yaml calibration_confirmed:=true
+ros2 launch rm_sentry_control navigation.launch.py map:=/absolute/arena.yaml prior_pcd_file:=/absolute/maps/refined_map.pcd database_dir:=/absolute/relocalization params_file:=/absolute/calibrated.yaml chassis_params_file:=/absolute/chassis.yaml calibration_confirmed:=true
 # 待双方确认协议后，单独启动串口；默认不会连接电机。
 ros2 run rm_sentry_control serial_bridge --ros-args -p protocol_confirmed:=true -p port:=/dev/ttyACM0
 ```
