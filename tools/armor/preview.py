@@ -1,6 +1,6 @@
 from time import monotonic
-from overlay import draw
-from armor import Tracker, cv
+from multi import MultiTracker, draw
+import cv2 as cv
 
 def main():
     title = 'RoboMaster | Camera 0 | ESC to exit'
@@ -8,7 +8,7 @@ def main():
     try:
         camera.set(3,1280)
         camera.set(4,720)
-        tracker = Tracker('red',fps=camera.get(5) or 30)
+        tracker = MultiTracker(fps=camera.get(5) or 30)
         cv.namedWindow(title,cv.WINDOW_NORMAL)
         cv.resizeWindow(title,960,540)
         first = True
@@ -22,7 +22,7 @@ def main():
             rate = 1 / max(now-last, 1e-6)
             fps = rate if first else .9*fps + .1*rate
             last = now
-            draw(frame, tracker, row, fps)
+            draw(frame, row, fps)
             cv.imshow(title,frame)
             if cv.waitKey(1) in (27,113) or cv.getWindowProperty(title,cv.WND_PROP_VISIBLE)<1:
                 break

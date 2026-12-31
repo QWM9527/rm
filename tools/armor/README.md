@@ -21,3 +21,17 @@ python3 -m pytest -q tools/armor/test_armor.py
 - `python3 tools/armor/live_test.py` 对红方 1 号做 15 秒测试，在当前目录覆盖写入 live.csv，输出实际帧率、连续锁定帧数和横向范围。程序不保存画面。
 
 绿色 QUAD 表示从 LED 外轮廓凸包拟合四角，橙色 BOX 表示拟合失败，回退到水平框。白点是原始交点，青点和坐标是自适应平滑结果。缺测清空滤波，位移超过框高约 27% 时直接更新。NCC 是模板相关度。视频文件显示源帧率，preview.py 显示实时处理帧率。CSV 保留 x/y 外接框中心，追加 mode、raw_x/raw_y 和 filtered_x/filtered_y。小目标和倒角会影响拟合，四角是灯框估计值，不能直接当作机械外壳角点测距。
+
+## 多装甲模式
+
+安装额外依赖 scipy（用于匈牙利匹配）。多目标摄像头预览已成为 preview.py 的默认模式，原单目标视频分析继续使用 armor.py。
+
+```sh
+python3 tools/armor/preview.py
+python3 tools/armor/multi.py ~/下载/160877939.mp4 --color both --output multi
+python3 -m pytest -q tools/armor
+```
+
+红蓝框分别对应检测的颜色。#8 R1 表示第 8 条局部轨迹，红方 1 号装甲。Panels 是本帧已确认且可见的板数，同一台车可以有多个框。每帧每块可见板在 CSV 中占一行，空帧 count 为 0。x/y 是滤波中心，raw_x/raw_y 为原始中心，均以像素计。
+
+新目标要求模板相关度至少 0.62，连续匹配三帧才显示。按颜色、图案、预测位置和尺寸做一对一分配。遮挡时不画预测框，约 0.15 秒后释放轨迹。长期遮挡、完全重叠或换面可能更换 ID。实拍回放只覆盖同车红方 1 号，另有红蓝四类合成图案和模拟交叉、遮挡测试。

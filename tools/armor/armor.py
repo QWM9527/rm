@@ -40,6 +40,18 @@ def panels(frame, color, geometry=False):
                 yield item
 
 
+def classify(templates, feat, corrected):
+    scores = (templates * feat).sum((1, 2))
+    if corrected is not None:
+        warped = (templates * corrected).sum((1, 2))
+        if warped.max() > scores.max() + .05:
+            scores = warped
+    i = scores.argmax()
+    score = float(scores[i])
+    label = LABELS[i] if score > .34 and score - sorted(scores)[-2] > .065 else None
+    return label, score
+
+
 class Tracker:
     def __init__(self, color='red', target=None, fps=60):
         self.templates = np.load(Path(__file__).with_name('templates.npy'))
@@ -53,14 +65,7 @@ class Tracker:
     def update(self, frame):
         choices = []
         for box, feat, q, corrected in panels(frame, self.color, geometry=True):
-            scores = (self.templates * feat).sum((1, 2))
-            if corrected is not None:
-                warped = (self.templates * corrected).sum((1, 2))
-                if warped.max() > scores.max() + .05:
-                    scores = warped
-            i = scores.argmax()
-            score = float(scores[i])
-            label = LABELS[i] if score > .34 and score - sorted(scores)[-2] > .065 else None
+            label, score = classify(self.templates, feat, corrected)
             quality = score - .25*abs(box[2]/box[3]-1.1)
             if self.box is None:
                 if not label or self.target and self.target != label:

@@ -1,0 +1,160 @@
+"""Track individual visible LED panels. IDs do not identify whole vehicles."""
+import argparse
+import csv
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import cv2 as cv
+import numpy as np
+from scipy.optimize import linear_sum_assignment
+
+import geometry as geo
+from armor import panels, classify
+
+
+@dataclass
+class Detection:
+    color: str
+    label: str
+    score: float
+    box: np.ndarray
+    quad: object = None
+
+
+@dataclass
+class Track:
+    uid: int
+    det: Detection
+    velocity: np.ndarray = field(default_factory=lambda: np.zeros(2))
+    hits: int = 0
+    missed: int = 0
+    center: object = None
+    raw: object = None
+
+    def accept(self, d):
+        if self.hits:
+            step = (d.box[:2] - self.det.box[:2]) / (1 + self.missed)
+            self.velocity = .65 * step + .35 * self.velocity
+        self.raw = geo.intersection(d.quad) if d.quad is not None else d.box[:2].copy()
+        self.center = geo.smooth(self.center, self.raw, d.box[3])
+        self.det = d
+        self.hits += 1
+        self.missed = 0
+
+    def cost(self, d):
+        if (d.color, d.label) != (self.det.color, self.det.label):
+            return 1e5
+        box = self.det.box
+        ratio = d.box[3] / box[3]
+        predicted = box[:2] + self.velocity * (1 + self.missed)
+        distance = np.linalg.norm(d.box[:2] - predicted) / box[3]
+        if not .55 < ratio < 1.8 or distance > 1.35 + .35*self.missed:
+            return 1e5
+        return distance + abs(np.log(ratio))
+
+
+class MultiTracker:
+    def __init__(self, fps=30, color='both'):
+        self.templates = np.load(Path(__file__).with_name('templates.npy'))
+        self.colors = ('red','blue') if color == 'both' else (color,)
+        self.limit = max(2, round(.15*fps))
+        self.tracks = []
+        self.next_id = 1
+
+    def update(self, frame):
+        detections = []
+        for color in self.colors:
+            for box, feat, quad, corrected in panels(frame, color, geometry=True):
+                label, score = classify(self.templates, feat, corrected)
+                if label and score >= .36:
+                    detections.append(Detection(color, label, score, box, quad))
+        return self.associate(detections)
+
+    def associate(self, detections):
+        matched = {}
+        if self.tracks and detections:
+            cost = np.array([[t.cost(d) for d in detections] for t in self.tracks])
+            rows, cols = linear_sum_assignment(cost)
+            matched = {i:j for i,j in zip(rows,cols) if cost[i,j] < 1e5}
+        for i,t in enumerate(self.tracks):
+            if i in matched:
+                t.accept(detections[matched[i]])
+            else:
+                t.missed += 1
+                t.raw = t.center = None
+        self.tracks = [t for t in self.tracks if not t.missed or
+                       (t.hits >= 3 and t.missed <= self.limit)]
+        for j,d in enumerate(detections):
+            if j not in matched.values() and d.score >= .62:
+                t = Track(self.next_id, d)
+                self.next_id += 1
+                t.accept(d)
+                self.tracks.append(t)
+        return [t for t in self.tracks if not t.missed and t.hits >= 3]
+
+
+def draw(frame, tracks, fps):
+    for t in tracks:
+        d = t.det
+        x,y,w,h = d.box
+        q = d.quad if d.quad is not None else np.array([
+            [x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]])
+        q = np.rint(q).astype(np.int32)
+        ink = (70,110,255) if d.color == 'red' else (255,190,40)
+        cv.polylines(frame,[q],True,ink,2)
+        for i in range(2):
+            cv.line(frame,q[i],q[i+2],(0,255,255),1,cv.LINE_AA)
+        center = tuple(np.rint(t.center).astype(int))
+        cv.circle(frame,center,4,(0,0,0),-1)
+        cv.circle(frame,center,3,(255,255,0),-1)
+        msg = f'#{t.uid} {d.color[0].upper()}{d.label}'
+        width = cv.getTextSize(msg,0,.48,1)[0][0]
+        pos = (max(0,min(frame.shape[1]-width-3,int(x)-width//2)),
+               max(18,min(frame.shape[0]-5,int(y-h/2)-8 if t.uid%2 else int(y+h/2)+19)))
+        cv.putText(frame,msg,pos,0,.48,(0,0,0),4,cv.LINE_AA)
+        cv.putText(frame,msg,pos,0,.48,ink,1,cv.LINE_AA)
+    cv.rectangle(frame,(0,0),(330,36),(20,20,20),-1)
+    cv.putText(frame,f'Panels: {len(tracks)}   {fps:.1f} FPS',(10,25),0,.66,(70,255,180),2)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('video')
+    parser.add_argument('--color',choices=['red','blue','both'],default='both')
+    parser.add_argument('--output',default='multi')
+    args = parser.parse_args()
+    cap = cv.VideoCapture(args.video)
+    if not cap.isOpened():
+        raise ValueError(args.video)
+    fps = cap.get(5) or 30
+    tracker = MultiTracker(fps,args.color)
+    out = cv.VideoWriter(args.output+'.mp4',cv.VideoWriter_fourcc(*'mp4v'),fps,
+                         (int(cap.get(3)),int(cap.get(4))))
+    try:
+        if not out.isOpened():
+            raise RuntimeError('VideoWriter failed')
+        with open(args.output+'.csv','w',newline='') as f:
+            writer = csv.writer(f)
+            writer.writerow('frame count id color label ncc mode raw_x raw_y x y'.split())
+            n = 0
+            while True:
+                ok,frame = cap.read()
+                if not ok:
+                    break
+                tracks = tracker.update(frame)
+                if not tracks:
+                    writer.writerow([n,0]+[None]*9)
+                for t in tracks:
+                    d = t.det
+                    writer.writerow([n,len(tracks),t.uid,d.color,d.label,d.score,
+                                     'quad' if d.quad is not None else 'box',*t.raw,*t.center])
+                draw(frame,tracks,fps)
+                out.write(frame)
+                n += 1
+    finally:
+        out.release()
+        cap.release()
+
+
+if __name__ == '__main__':
+    main()
