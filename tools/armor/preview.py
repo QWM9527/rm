@@ -1,3 +1,5 @@
+from time import monotonic
+from overlay import draw
 from armor import Tracker, cv
 
 def main():
@@ -10,25 +12,17 @@ def main():
         cv.namedWindow(title,cv.WINDOW_NORMAL)
         cv.resizeWindow(title,960,540)
         first = True
+        last, fps = monotonic(), 0.
         while True:
             ok, frame = camera.read()
             if not ok:
                 raise RuntimeError('Camera read failed')
-            state,label,obs,score,x,y,w,h = tracker.update(frame)
-            if x is not None:
-                left, right = round(x-w/2), round(x+w/2)
-                top, bottom = round(y-h/2), round(y+h/2)
-                center = (round(x), round(y))
-                cv.rectangle(frame,(left,top),(right,bottom),(0,255,0),2)
-                cv.line(frame,(left,top),(right,bottom),(0,255,255),1,cv.LINE_AA)
-                cv.line(frame,(left,bottom),(right,top),(0,255,255),1,cv.LINE_AA)
-                cv.circle(frame,center,5,(0,0,0),-1,cv.LINE_AA)
-                cv.circle(frame,center,3,(255,255,0),-1,cv.LINE_AA)
-                cv.putText(frame,f'({center[0]}, {center[1]})',
-                           (max(0,min(left,frame.shape[1]-150)),max(66,top-8)),
-                           0,.6,(255,255,0),2,cv.LINE_AA)
-            cv.rectangle(frame,(0,0),(560,46),(20,20,20),-1)
-            cv.putText(frame,f'RED  {state}  ID: {label or "-"}  Read: {obs or "-"}  ESC: exit',(12,31),0,.78,(70,255,180),2)
+            row = tracker.update(frame)
+            now = monotonic()
+            rate = 1 / max(now-last, 1e-6)
+            fps = rate if first else .9*fps + .1*rate
+            last = now
+            draw(frame, tracker, row, fps)
             cv.imshow(title,frame)
             if cv.waitKey(1) in (27,113) or cv.getWindowProperty(title,cv.WND_PROP_VISIBLE)<1:
                 break

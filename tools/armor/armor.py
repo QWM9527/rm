@@ -1,4 +1,5 @@
 """Image-space LED panel recognition and single target tracking."""
+import geometry as geo
 import argparse
 import csv
 from pathlib import Path
@@ -16,7 +17,7 @@ def feature(patch):
     return a / max(1., np.linalg.norm(a))
 
 
-def panels(frame, color):
+def panels(frame, color, geometry=False):
     b, g, r = cv.split(frame)
     if color == 'blue':
         b, r = r, b
@@ -30,7 +31,13 @@ def panels(frame, color):
         a = cv.resize(patch, (24, 24), interpolation=cv.INTER_AREA)
         edges = [a[:5].max(0), a[-5:].max(0), a[:, :5].max(1), a[:, -5:].max(1)]
         if sum(e.mean() > 145 for e in edges) >= 2:
-            yield np.array([x+w/2, y+h/2, w, h]), feature(patch)
+            item = (np.array([x+w/2, y+h/2, w, h]), feature(patch))
+            if geometry:
+                q = geo.corners(contour)
+                corrected = feature(geo.rectify(r, q)) if q is not None else None
+                yield (*item, q, corrected)
+            else:
+                yield item
 
 
 class Tracker:
@@ -38,14 +45,19 @@ class Tracker:
         self.templates = np.load(Path(__file__).with_name('templates.npy'))
         self.color, self.target = color, target
         self.limit = max(1, round(.12*fps))
+        self.quad = self.raw_center = self.center = None
         self.box = None
         self.hits = self.misses = 0
         self.label = None
 
     def update(self, frame):
         choices = []
-        for box, feat in panels(frame, self.color):
+        for box, feat, q, corrected in panels(frame, self.color, geometry=True):
             scores = (self.templates * feat).sum((1, 2))
+            if corrected is not None:
+                warped = (self.templates * corrected).sum((1, 2))
+                if warped.max() > scores.max() + .05:
+                    scores = warped
             i = scores.argmax()
             score = float(scores[i])
             label = LABELS[i] if score > .34 and score - sorted(scores)[-2] > .065 else None
@@ -60,13 +72,17 @@ class Tracker:
                 if label != self.label and score > .54:
                     continue
                 quality -= .085*abs(dx)+.3*abs(dy)
-            choices.append((quality, box, label, score))
+            choices.append((quality, box, label, score, q))
         if choices:
-            _, self.box, observed, score = max(choices, key=lambda c:c[0])
+            _, self.box, observed, score, self.quad = max(choices, key=lambda c:c[0])
+            self.raw_center = (geo.intersection(self.quad) if self.quad is not None
+                               else self.box[:2].copy())
+            self.center = geo.smooth(self.center, self.raw_center, self.box[3])
             self.label = self.label or observed
             self.hits += 1
             self.misses = 0
             return ('locked' if self.hits >= 3 else 'candidate', self.label, observed, score, *self.box)
+        self.quad = self.raw_center = self.center = None
         self.misses += 1
         if self.misses > self.limit or self.hits < 3:
             self.box = self.label = None
@@ -75,6 +91,7 @@ class Tracker:
 
 
 def main():
+    from overlay import draw
     p = argparse.ArgumentParser()
     p.add_argument('video')
     p.add_argument('--color', choices=['red','blue'], default='red')
@@ -92,19 +109,17 @@ def main():
         raise RuntimeError('VideoWriter failed')
     with open(args.output+'.csv','w') as f:
         writer = csv.writer(f)
-        writer.writerow('frame state track observed similarity x y w h'.split())
+        writer.writerow('frame state track observed similarity x y w h mode raw_x raw_y filtered_x filtered_y'.split())
         n = 0
         while True:
             ok, frame = cap.read()
             if not ok:
                 break
             row = tracker.update(frame)
-            writer.writerow([n,*row])
-            state, label, obs, score, x,y,w,h = row
-            if x is not None:
-                cv.rectangle(frame,(int(x-w/2),int(y-h/2),int(w),int(h)),(50,255,90),2)
-            cv.putText(frame,f'{state}  {label or "-"}   read: {obs or "?"}  {score:.2f}',
-                       (25,45),0,1,(50,255,90),2)
+            mode = 'quad' if tracker.quad is not None else 'box'
+            extra = [mode, *tracker.raw_center, *tracker.center] if tracker.center is not None else [None]*5
+            writer.writerow([n,*row,*extra])
+            draw(frame, tracker, row, fps)
             out.write(frame)
             n += 1
     out.release()

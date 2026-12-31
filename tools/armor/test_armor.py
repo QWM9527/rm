@@ -21,3 +21,22 @@ def test_recognition_and_timeout():
             for _ in range(t.limit):
                 row = t.update(blank)
             assert row[0] == 'lost' and row[4] is None
+
+
+def test_perspective_and_rejection():
+    import geometry as geo
+    q = np.float32([[30,10],[130,30],[110,95],[18,123]])
+    transform = cv.getPerspectiveTransform(geo.SQUARE,q)
+    truth = cv.perspectiveTransform(np.float32([[[15.5,15.5]]]), transform)[0,0]
+    fitted = geo.corners(q[::-1].copy().reshape(-1,1,2))
+    np.testing.assert_allclose(geo.intersection(fitted),truth,atol=.001)
+    assert np.linalg.norm(truth - (q.min(0)+q.max(0))/2) > 5
+    assert geo.corners(q[:3].copy()) is None
+    assert geo.corners(np.float32([[0,0],[100,0],[100,3],[0,3]])) is None
+
+
+def test_filter_switch():
+    from geometry import smooth
+    a = np.array([10.,20.])
+    assert 10 < smooth(a,a+1,25)[0] < 11
+    np.testing.assert_array_equal(smooth(a,a+60,25),a+60)
