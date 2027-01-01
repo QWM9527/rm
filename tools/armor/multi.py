@@ -9,6 +9,7 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 
 import geometry as geo
+from overlay import draw_border
 from armor import panels, classify
 
 
@@ -19,6 +20,7 @@ class Detection:
     score: float
     box: np.ndarray
     quad: object = None
+    contour: object = None
 
 
 @dataclass
@@ -30,13 +32,17 @@ class Track:
     missed: int = 0
     center: object = None
     raw: object = None
+    quad: object = None
 
-    def accept(self, d):
+    def accept(self, d, frame=None):
         if self.hits:
             step = (d.box[:2] - self.det.box[:2]) / (1 + self.missed)
             self.velocity = .65 * step + .35 * self.velocity
         self.raw = geo.intersection(d.quad) if d.quad is not None else d.box[:2].copy()
-        self.center = geo.smooth(self.center, self.raw, d.box[3])
+        fitted = geo.refine_panel(d.quad, d.contour, frame, d.color)
+        self.quad = geo.stabilize(self.quad, fitted, d.box[3])
+        self.center = (geo.intersection(self.quad) if self.quad is not None
+                       else geo.smooth(self.center, self.raw, d.box[3]))
         self.det = d
         self.hits += 1
         self.missed = 0
@@ -64,13 +70,13 @@ class MultiTracker:
     def update(self, frame):
         detections = []
         for color in self.colors:
-            for box, feat, quad, corrected in panels(frame, color, geometry=True):
+            for box, feat, quad, corrected, contour in panels(frame, color, geometry=True, with_contour=True):
                 label, score = classify(self.templates, feat, corrected)
                 if label and score >= .36:
-                    detections.append(Detection(color, label, score, box, quad))
-        return self.associate(detections)
+                    detections.append(Detection(color, label, score, box, quad, contour))
+        return self.associate(detections, frame)
 
-    def associate(self, detections):
+    def associate(self, detections, frame=None):
         matched = {}
         if self.tracks and detections:
             cost = np.array([[t.cost(d) for d in detections] for t in self.tracks])
@@ -78,32 +84,31 @@ class MultiTracker:
             matched = {i:j for i,j in zip(rows,cols) if cost[i,j] < 1e5}
         for i,t in enumerate(self.tracks):
             if i in matched:
-                t.accept(detections[matched[i]])
+                t.accept(detections[matched[i]], frame)
             else:
                 t.missed += 1
-                t.raw = t.center = None
+                t.raw = t.center = t.quad = None
         self.tracks = [t for t in self.tracks if not t.missed or
                        (t.hits >= 3 and t.missed <= self.limit)]
         for j,d in enumerate(detections):
             if j not in matched.values() and d.score >= .62:
                 t = Track(self.next_id, d)
                 self.next_id += 1
-                t.accept(d)
+                t.accept(d, frame)
                 self.tracks.append(t)
         return [t for t in self.tracks if not t.missed and t.hits >= 3]
 
 
-def draw(frame, tracks, fps):
+def draw(frame, tracks, fps, compare=False):
     for t in tracks:
         d = t.det
         x,y,w,h = d.box
-        q = d.quad if d.quad is not None else np.array([
+        if compare and d.quad is not None:
+            cv.polylines(frame,[np.rint(d.quad).astype(np.int32)],True,(255,0,255),1)
+        q = t.quad if t.quad is not None else np.array([
             [x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]])
-        q = np.rint(q).astype(np.int32)
         ink = (70,110,255) if d.color == 'red' else (255,190,40)
-        cv.polylines(frame,[q],True,ink,2)
-        for i in range(2):
-            cv.line(frame,q[i],q[i+2],(0,255,255),1,cv.LINE_AA)
+        draw_border(frame, q, ink)
         center = tuple(np.rint(t.center).astype(int))
         cv.circle(frame,center,4,(0,0,0),-1)
         cv.circle(frame,center,3,(255,255,0),-1)
@@ -122,6 +127,7 @@ def main():
     parser.add_argument('video')
     parser.add_argument('--color',choices=['red','blue','both'],default='both')
     parser.add_argument('--output',default='multi')
+    parser.add_argument('--compare', action='store_true', help='show original corners in magenta')
     args = parser.parse_args()
     cap = cv.VideoCapture(args.video)
     if not cap.isOpened():
@@ -148,7 +154,7 @@ def main():
                     d = t.det
                     writer.writerow([n,len(tracks),t.uid,d.color,d.label,d.score,
                                      'quad' if d.quad is not None else 'box',*t.raw,*t.center])
-                draw(frame,tracks,fps)
+                draw(frame,tracks,fps,args.compare)
                 out.write(frame)
                 n += 1
     finally:

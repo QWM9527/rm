@@ -17,13 +17,13 @@ def feature(patch):
     return a / max(1., np.linalg.norm(a))
 
 
-def panels(frame, color, geometry=False):
+def panels(frame, color, geometry=False, with_contour=False):
     b, g, r = cv.split(frame)
     if color == 'blue':
         b, r = r, b
     mask = cv.inRange(cv.subtract(r, cv.max(b, g)), 55, 255)
     mask = cv.morphologyEx(mask, cv.MORPH_CLOSE, np.ones((3, 3), np.uint8))
-    for contour in cv.findContours(mask, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)[0]:
+    for contour in cv.findContours(mask, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_NONE if with_contour else cv.CHAIN_APPROX_SIMPLE)[0]:
         x, y, w, h = cv.boundingRect(contour)
         if h < 12 or not .45 <= w/h <= 1.6 or cv.contourArea(contour) < .36*w*h:
             continue
@@ -35,7 +35,7 @@ def panels(frame, color, geometry=False):
             if geometry:
                 q = geo.corners(contour)
                 corrected = feature(geo.rectify(r, q)) if q is not None else None
-                yield (*item, q, corrected)
+                yield (*item, q, corrected, contour) if with_contour else (*item, q, corrected)
             else:
                 yield item
 
@@ -64,7 +64,7 @@ class Tracker:
 
     def update(self, frame):
         choices = []
-        for box, feat, q, corrected in panels(frame, self.color, geometry=True):
+        for box, feat, q, corrected, contour in panels(frame, self.color, geometry=True, with_contour=True):
             label, score = classify(self.templates, feat, corrected)
             quality = score - .25*abs(box[2]/box[3]-1.1)
             if self.box is None:
@@ -77,12 +77,14 @@ class Tracker:
                 if label != self.label and score > .54:
                     continue
                 quality -= .085*abs(dx)+.3*abs(dy)
-            choices.append((quality, box, label, score, q))
+            choices.append((quality, box, label, score, q, contour))
         if choices:
-            _, self.box, observed, score, self.quad = max(choices, key=lambda c:c[0])
-            self.raw_center = (geo.intersection(self.quad) if self.quad is not None
+            _, self.box, observed, score, q, contour = max(choices, key=lambda c:c[0])
+            self.raw_center = (geo.intersection(q) if q is not None
                                else self.box[:2].copy())
-            self.center = geo.smooth(self.center, self.raw_center, self.box[3])
+            self.quad = geo.stabilize(self.quad, geo.refine_panel(q, contour, frame, self.color), self.box[3])
+            self.center = (geo.intersection(self.quad) if self.quad is not None
+                           else geo.smooth(self.center, self.raw_center, self.box[3]))
             self.label = self.label or observed
             self.hits += 1
             self.misses = 0

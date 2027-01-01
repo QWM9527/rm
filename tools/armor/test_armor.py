@@ -40,3 +40,43 @@ def test_filter_switch():
     a = np.array([10.,20.])
     assert 10 < smooth(a,a+1,25)[0] < 11
     np.testing.assert_array_equal(smooth(a,a+60,25),a+60)
+
+
+def test_corner_stability_and_reset():
+    from geometry import stabilize
+    q = np.float32([[0,0],[40,0],[40,40],[0,40]])
+    np.testing.assert_allclose(stabilize(q, np.roll(q, 1, axis=0),40), q)
+    noisy = q.copy()
+    noisy[0] += [6,0]
+    assert np.linalg.norm(stabilize(q,noisy,40)-q) < 1
+    np.testing.assert_allclose(stabilize(q,q+50,40), q+50)
+    assert stabilize(q,None,40) is None
+    np.testing.assert_allclose(stabilize(None,noisy,40), noisy)
+
+
+def test_corner_deadband_does_not_freeze_slow_motion():
+    from geometry import stabilize
+    q = np.float32([[0,0],[40,0],[40,40],[0,40]])
+    filtered = q.copy()
+    for i in range(1,41):
+        moved = q + [i*.25,0]
+        filtered = stabilize(filtered,moved,40)
+        if i == 3:
+            np.testing.assert_allclose(filtered,q)
+    assert np.max(abs(filtered-moved)) < 1.5
+
+
+def test_intensity_edge_refinement():
+    from geometry import refine_border
+    # Pixel coverage of a square with outer boundaries between pixels.
+    axis = np.arange(48, dtype=np.float32)
+    covered = np.clip(np.minimum(axis-10.25, 32.75-axis)+.5, 0, 1)
+    image = (covered[:,None]*covered[None,:]*240).astype(np.uint8)
+    image[15:29,15:29] = 0
+    image = cv.GaussianBlur(image, (5,5), .8)
+    truth = np.float32([[10.25,10.25],[32.75,10.25],[32.75,32.75],[10.25,32.75]])
+    seed = np.float32([[11,11],[32,11],[32,32],[11,32]])
+    result = refine_border(seed, image)
+    np.testing.assert_allclose(result, truth, atol=.25)
+    np.testing.assert_array_equal(refine_border(seed, np.zeros_like(image)), seed)
+    np.testing.assert_array_equal(refine_border(seed-10, image), seed-10)
