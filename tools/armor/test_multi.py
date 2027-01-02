@@ -34,3 +34,20 @@ def test_multi_frame():
     assert len(tracks) == 4
     assert {(t.det.color,t.det.label) for t in tracks} == {
         ('blue','1'),('red','3'),('blue','base'),('red','outpost')}
+
+
+def test_prediction_motion_stop_and_reacquisition():
+    m = MultiTracker(fps=30)
+    def update(x):
+        return m.associate([Detection('red','1',.9,np.array([x,50.,20.,20.]))])
+    for x in range(10,51,8):
+        t = update(x)[0] if x >= 26 else update(x)
+    np.testing.assert_allclose(t.forecast(30), [24, 0])
+    assert t.forecast(30,0) is None
+    assert update(50)[0].forecast(30) is None
+    assert not m.associate([])
+    assert update(52)[0].forecast(30) is None
+    for x in [44,36,28,20]:
+        t = update(x)[0]
+    assert t.forecast(30)[0] < 0
+    assert update(28)[0].forecast(30) is None

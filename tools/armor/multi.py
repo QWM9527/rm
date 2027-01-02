@@ -34,6 +34,24 @@ class Track:
     raw: object = None
     quad: object = None
 
+    history: list = field(default_factory=list)
+
+    def forecast(self, fps, milliseconds=100):
+        """Screen-space translation for the display overlay only."""
+        if len(self.history) < 3 or self.missed or milliseconds <= 0:
+            return None
+        points = np.asarray(self.history[-max(3, round(.08*fps)):])
+        steps = np.diff(points, axis=0)
+        speed = np.mean(steps, axis=0)
+        shift = speed * (fps * milliseconds / 1000)
+        distance = np.linalg.norm(shift)
+        # Hide noisy, stopped or reversing tracks.
+        if (distance < max(3., .06*self.det.box[3]) or
+                np.dot(steps[-1], speed) <= 0 or
+                np.linalg.norm(steps[-1]) < .25*np.linalg.norm(speed)):
+            return None
+        return shift
+
     def accept(self, d, frame=None):
         if self.hits:
             step = (d.box[:2] - self.det.box[:2]) / (1 + self.missed)
@@ -43,6 +61,10 @@ class Track:
         self.quad = geo.stabilize(self.quad, fitted, d.box[3])
         self.center = (geo.intersection(self.quad) if self.quad is not None
                        else geo.smooth(self.center, self.raw, d.box[3]))
+        if self.missed:
+            self.history.clear()
+        self.history.append(self.center.copy())
+        self.history = self.history[-12:]
         self.det = d
         self.hits += 1
         self.missed = 0
@@ -99,7 +121,22 @@ class MultiTracker:
         return [t for t in self.tracks if not t.missed and t.hits >= 3]
 
 
-def draw(frame, tracks, fps, compare=False):
+def draw_prediction(frame, q, center, shift):
+    future = q + shift
+    ink = (60, 255, 130)
+    for a,b in zip(future, np.roll(future, -1, axis=0)):
+        count = max(2, round(np.linalg.norm(b-a)/9))
+        for i in range(count):
+            start = tuple(np.rint(a+(b-a)*i/count).astype(int))
+            end = tuple(np.rint(a+(b-a)*(i+.58)/count).astype(int))
+            cv.line(frame,start,end,(15,35,20),3,cv.LINE_AA)
+            cv.line(frame,start,end,ink,1,cv.LINE_AA)
+    cv.arrowedLine(frame,tuple(np.rint(center).astype(int)),
+                   tuple(np.rint(center+shift).astype(int)),ink,1,cv.LINE_AA,
+                   tipLength=min(.45,6/np.linalg.norm(shift)))
+
+
+def draw(frame, tracks, fps, compare=False, predict_ms=100):
     for t in tracks:
         d = t.det
         x,y,w,h = d.box
@@ -109,6 +146,9 @@ def draw(frame, tracks, fps, compare=False):
             [x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]])
         ink = (70,110,255) if d.color == 'red' else (255,190,40)
         draw_border(frame, q, ink)
+        shift = t.forecast(fps, predict_ms)
+        if shift is not None:
+            draw_prediction(frame, q, t.center, shift)
         center = tuple(np.rint(t.center).astype(int))
         cv.circle(frame,center,4,(0,0,0),-1)
         cv.circle(frame,center,3,(255,255,0),-1)
@@ -118,7 +158,9 @@ def draw(frame, tracks, fps, compare=False):
                max(18,min(frame.shape[0]-5,int(y-h/2)-8 if t.uid%2 else int(y+h/2)+19)))
         cv.putText(frame,msg,pos,0,.48,(0,0,0),4,cv.LINE_AA)
         cv.putText(frame,msg,pos,0,.48,ink,1,cv.LINE_AA)
-    cv.rectangle(frame,(0,0),(330,36),(20,20,20),-1)
+    cv.rectangle(frame,(0,0),(580,36),(20,20,20),-1)
+    if predict_ms:
+        cv.putText(frame,f'-- Forecast +{predict_ms} ms',(310,25),0,.62,(60,255,130),2)
     cv.putText(frame,f'Panels: {len(tracks)}   {fps:.1f} FPS',(10,25),0,.66,(70,255,180),2)
 
 
@@ -128,7 +170,10 @@ def main():
     parser.add_argument('--color',choices=['red','blue','both'],default='both')
     parser.add_argument('--output',default='multi')
     parser.add_argument('--compare', action='store_true', help='show original corners in magenta')
+    parser.add_argument('--predict-ms', type=int, default=100)
     args = parser.parse_args()
+    if not 0 <= args.predict_ms <= 500:
+        parser.error('predict-ms must be between 0 and 500')
     cap = cv.VideoCapture(args.video)
     if not cap.isOpened():
         raise ValueError(args.video)
@@ -154,7 +199,7 @@ def main():
                     d = t.det
                     writer.writerow([n,len(tracks),t.uid,d.color,d.label,d.score,
                                      'quad' if d.quad is not None else 'box',*t.raw,*t.center])
-                draw(frame,tracks,fps,args.compare)
+                draw(frame,tracks,fps,args.compare,args.predict_ms)
                 out.write(frame)
                 n += 1
     finally:
